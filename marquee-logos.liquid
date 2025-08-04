@@ -1,0 +1,402 @@
+{% style %}
+  .blocksy-logo-cloud_{{ section.id }} {
+    background:var(--logo-cloud-background-color);
+    padding-top:var(--logo-cloud-padding-top);
+    padding-bottom:var(--logo-cloud-padding-bottom);
+    margin-top:var(--logo-cloud-marquee-margin-top);
+    margin-bottom:var(--logo-cloud-marquee-margin-bottom);
+  }
+
+  .blocksy-logo-cloud-slider {
+    display: flex;
+    justify-content: var(--logo-cloud-marquee-alignment);
+    align-items: center;
+    gap: var(--logo-cloud-marquee-column-gap);
+    position: relative;
+  }
+
+  .blocksy-logo-cloud-slider-wrapper-outer {
+    overflow: hidden;
+    position: relative;
+  }
+
+  .blocksy-logo-cloud-slider.marquee-enabled {
+    display: flex;
+    animation: scroll var(--logo-cloud-marquee-speed) linear infinite;
+    animation-direction: var(--logo-cloud-marquee-direction);
+  }
+
+  .blocksy-logo-cloud-slider-wrapper {
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .blocksy-logo-cloud-slider-wrapper img {
+    height: var(--logo-cloud-marquee-logo-height);
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .blocksy-logo-cloud-slider-wrapper svg.placeholder-img {
+    height: var(--logo-cloud-marquee-logo-height);
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .blocksy-logo-cloud-slider.marquee-enabled.cloud_pause_on_hover:hover {
+    animation-play-state: paused;
+  }
+
+  /* Animation */
+  @keyframes scroll {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+{% endstyle %}
+
+<section
+  class="blocksy-logo-cloud_{{ section.id }} blocksy_logo_cloud_marquee"
+  style="
+    --logo-cloud-background-color: {{ section.settings.logo_cloud-background_color }};
+    --logo-cloud-padding-top: {{ section.settings.logo_cloud_padding_top }}px;
+    --logo-cloud-padding-bottom: {{ section.settings.logo_cloud_padding_bottom }}px;
+    --logo-cloud-marquee-margin-top:{{ section.settings.logo_cloud_margin_top}}px;
+    --logo-cloud-marquee-margin-bottom:{{ section.settings.logo_cloud_margin_bottom }}px;
+    --logo-cloud-marquee-column-gap:{{ section.settings.logo_cloud_column_gap }}px;
+    --logo-cloud-marquee-alignment:{{ section.settings.logo-cloud-alignment}};
+    --logo-cloud-marquee-logo-height:{{ section.settings.logo_cloud_image_height }}px;
+    --logo-cloud-marquee-speed: {{ section.settings.logo_cloud_marquee_speed }}s;
+    --logo-cloud-marquee-direction: {{ section.settings.logo_cloud_marquee_direction }};
+  "
+>
+  <div class="{% unless section.settings.blocksy_logo_cloud_layout == 'full' %}page-width{% endunless %}">
+    <div class="blocksy-logo-cloud-slider-wrapper-outer">
+      {% if section.settings.logo_cloud_animation %}
+        <div class="blocksy-logo-cloud-slider marquee-enabled{% if section.settings.cloud_pause_on_hover %} cloud_pause_on_hover{% endif %}">
+          {% for i in (1..20) %}
+            {% for block in section.blocks %}
+              {% if block.settings.logo_cloud_marquee_image != blank %}
+                <div class="blocksy-logo-cloud-slider-wrapper">
+                  {% if block.settings.logo_cloud_logo_list_link != blank %}
+                    <a
+                      {% if block.settings.logo_cloud_open_new_tab %}
+                        target="_blank"
+                      {% endif %}
+                      href="{{ block.settings.logo_cloud_logo_list_link }}"
+                    >
+                      {{ block.settings.logo_cloud_marquee_image | image_url: width: 600 | image_tag: loading: 'lazy' }}
+                    </a>
+                  {% else %}
+                    <a href="#">
+                      {{ block.settings.logo_cloud_marquee_image | image_url: width: 600 | image_tag: loading: 'lazy' }}
+                    </a>
+                  {% endif %}
+                </div>
+              {% else %}
+                <!-- Place holder -->
+                <div class="blocksy-logo-cloud-slider-wrapper">
+                  {% assign placeholder_index = forloop.index | modulo: 2 %}
+                  {% if placeholder_index == 1 %}
+                    {% if block.settings.logo_cloud_logo_list_link != blank %}
+                      <a
+                        {% if block.settings.logo_cloud_open_new_tab %}
+                          target="_blank"
+                        {% endif %}
+                        href="{{ block.settings.logo_cloud_logo_list_link }}"
+                      >
+                        {{ 'product-2' | placeholder_svg_tag: 'placeholder-img' }}
+                      </a>
+                    {% else %}
+                      <a href="#">
+                        {{ 'product-2' | placeholder_svg_tag: 'placeholder-img' }}
+                      </a>
+                    {% endif %}
+                  {% else %}
+                    {% if block.settings.link != blank %}
+                      <a
+                        {% if block.settings.logo_cloud_open_new_tab %}
+                          targer="_blank"
+                        {% endif %}
+                        href="{{ block.settings.logo_cloud_logo_list_link }}"
+                      >
+                        {{ 'product-1' | placeholder_svg_tag: 'placeholder-img' }}
+                      </a>
+                    {% else %}
+                      <a href="#">
+                        {{ 'product-1' | placeholder_svg_tag: 'placeholder-img' }}
+                      </a>
+                    {% endif %}
+                  {% endif %}
+                </div>
+              {% endif %}
+            {% endfor %}
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="blocksy-logo-cloud-slider">
+          {% for block in section.blocks %}
+            {% if block.settings.logo_cloud_marquee_image != blank %}
+              <div class="blocksy-logo-cloud-slider-wrapper">
+                {% if block.settings.logo_cloud_logo_list_link != blank %}
+                  <a
+                    {% if block.settings.logo_cloud_open_new_tab %}
+                      target="_blank"
+                    {% endif %}
+                    href="{{ block.settings.logo_cloud_logo_list_link }}"
+                  >
+                    {{ block.settings.logo_cloud_marquee_image | image_url: width: 600 | image_tag: loading: 'lazy' }}
+                  </a>
+                {% else %}
+                  <a href="#">
+                    {{ block.settings.logo_cloud_marquee_image | image_url: width: 600 | image_tag: loading: 'lazy' }}
+                  </a>
+                {% endif %}
+              </div>
+            {% else %}
+              <!-- Place holder -->
+              <div class="blocksy-logo-cloud-slider-wrapper">
+                {% assign placeholder_index = forloop.index | modulo: 2 %}
+                {% if placeholder_index == 1 %}
+                  {% if block.settings.logo_cloud_logo_list_link != blank %}
+                    <a
+                      {% if block.settings.logo_cloud_open_new_tab %}
+                        target="_blank"
+                      {% endif %}
+                      href="{{ block.settings.logo_cloud_logo_list_link }}"
+                    >
+                      {{ 'product-2' | placeholder_svg_tag: 'placeholder-img' }}
+                    </a>
+                  {% else %}
+                    <a href="#">
+                      {{ 'product-2' | placeholder_svg_tag: 'placeholder-img' }}
+                    </a>
+                  {% endif %}
+                {% else %}
+                  {% if block.settings.link != blank %}
+                    <a
+                      {% if block.settings.logo_cloud_open_new_tab %}
+                        targer="_blank"
+                      {% endif %}
+                      href="{{ block.settings.logo_cloud_logo_list_link }}"
+                    >
+                      {{ 'product-1' | placeholder_svg_tag: 'placeholder-img' }}
+                    </a>
+                  {% else %}
+                    <a href="#">
+                      {{ 'product-1' | placeholder_svg_tag: 'placeholder-img' }}
+                    </a>
+                  {% endif %}
+                {% endif %}
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Blocksy • Logo Cloud",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section setting"
+    },
+    {
+      "type": "color",
+      "id": "logo_cloud-background_color",
+      "label": "Background color",
+      "default": "#f8f8f8"
+    },
+    {
+      "type": "select",
+      "id": "blocksy_logo_cloud_layout",
+      "label": "Layout",
+      "default": "page",
+      "options": [
+        {
+          "value": "page",
+          "label": "Page Width"
+        },
+        {
+          "value": "full",
+          "label": "Full Width"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "logo-cloud-alignment",
+      "label": "Alignment",
+      "options": [
+        { "value": "flex-start", "label": "Start" },
+        { "value": "center", "label": "Center" },
+        { "value": "flex-end", "label": "End" },
+        { "value": "space-between", "label": "Space between" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "logo_cloud_image_height",
+      "min": 20,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "Image height",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "logo_cloud_column_gap",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Gap",
+      "default": 40
+    },
+    {
+      "type": "checkbox",
+      "id": "logo_cloud_animation",
+      "label": "Enable scroll animation",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "cloud_pause_on_hover",
+      "label": "Enable pause on hover",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "logo_cloud_marquee_speed",
+      "label": "Marquee speed",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "default": 20,
+      "unit": "s"
+    },
+    {
+      "type": "select",
+      "id": "logo_cloud_marquee_direction",
+      "label": "Marquee direction",
+      "options": [
+        {
+          "value": "normal",
+          "label": "Left to right"
+        },
+        {
+          "value": "reverse",
+          "label": "Right to left"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "header",
+      "content": "Section spacing"
+    },
+    {
+      "type": "range",
+      "id": "logo_cloud_padding_top",
+      "min": 2,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "logo_cloud_padding_bottom",
+      "min": 2,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "logo_cloud_margin_top",
+      "min": 2,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Margin top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "logo_cloud_margin_bottom",
+      "min": 2,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Margin bottom",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "logo-cloud",
+      "name": "Logo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo_cloud_marquee_image",
+          "label": "Logo image"
+        },
+        {
+          "type": "url",
+          "id": "logo_cloud_logo_list_link",
+          "label": "Link"
+        },
+        {
+          "type": "checkbox",
+          "id": "logo_cloud_open_new_tab",
+          "label": "Open link in new tab"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Blocksy • Logo Cloud",
+      "category": "Custom",
+      "blocks": [
+        {
+          "type": "logo-cloud"
+        },
+        {
+          "type": "logo-cloud"
+        },
+        {
+          "type": "logo-cloud"
+        },
+        {
+          "type": "logo-cloud"
+        },
+        {
+          "type": "logo-cloud"
+        },
+        {
+          "type": "logo-cloud"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
