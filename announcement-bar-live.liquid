@@ -1,0 +1,280 @@
+<style>
+  .blocksy-announcement-bar_{{section.id}} {
+    background-color: var(--announcement-background-color);
+    padding-top: var(--announcement-padding-top);
+    padding-bottom: var(--announcement-padding-bottom);
+    margin-top: var(--announcement-margin-top);
+    margin-bottom: var(--announcement-margin-bottom);
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+  }
+
+  .blocksy-announcement-not-animate{
+    display:flex;
+    gap:var(--announcement-blocks-gap);
+    justify-content: var(--announcement-justify-content);
+    align-items: center;
+  }
+  .blocksy-announcement-track {
+    display:flex;
+    gap:var(--announcement-blocks-gap);
+    justify-content: var(--announcement-justify-content);
+    align-items: center;
+    animation: marquee var(--announcement-bar-speed) linear infinite;
+    animation-direction: var(--announcement-bar-direction);
+  }
+
+  {% if section.settings.pause_on_hover %}
+  .blocksy-announcement-bar_{{section.id}}:hover .blocksy-announcement-track {
+    animation-play-state: paused;
+  }
+  {% endif %}
+
+  @keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  .blocksy-announcement-item {
+    display: flex;
+    align-items: center;
+    gap: var(--announcement-blocks-gap);
+    font-size:var(--announcement-blocks-title-size);
+    font-weight: 600;
+    color: #333;
+    flex-shrink: 0;
+  }
+
+  .blocksy-announcement-item img {
+    height:var(--announcement-blocks-image-height);
+    width: auto;
+  }
+</style>
+
+<div
+  class="blocksy-announcement-bar_{{section.id}}"
+  style="
+    --announcement-background-color:{{ section.settings.marquee-background_color }};
+    --announcement-padding-top:{{ section.settings.announcement_bar_padding_top }}px;
+    --announcement-padding-bottom:{{ section.settings.announcement_bar_padding_bottom }}px;
+    --announcement-margin-top:{{ section.settings.announcement_bar_margin_top }}px;
+    --announcement-margin-bottom:{{ section.settings.announcement_bar_margin_bottom }}px;
+    --announcement-blocks-gap:{{ section.settings.announcement_bar_column_gap }}px;
+    --announcement-justify-content:{{ section.settings.announcement_bar_alignment }};
+    --announcement-blocks-image-height:{{ section.settings.announcement_bar_image_height }}px;
+    --announcement-blocks-title-size:{{ section.settings.announcement_bar_block-title-size}}px;
+    --announcement-bar-direction:{{ section.settings.announcement_bar_direction }};
+    --announcement-bar-speed:{{ section.settings.announcement_bar_speed }}s;
+  "
+>
+  {% if section.settings.announcement_bar_animation %}
+    <div class="blocksy-announcement-track">
+      {% for i in (1..20) %}
+        {% for block in section.blocks %}
+          <div class="blocksy-announcement-item">
+            {% if block.settings.announcement_bar_image != blank %}
+              {{ block.settings.announcement_bar_image | image_url: width: 600 | image_tag: loading: 'lazy' }}
+            {% else %}
+              {{ 'product-2' | placeholder_svg_tag: 'placeholder-img' }}
+            {% endif %}
+            <span>{{ block.settings.announcement_bar_title }}</span>
+          </div>
+        {% endfor %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="blocksy-announcement-not-animate">
+      {% for block in section.blocks %}
+        <div class="blocksy-announcement-item">
+          {% if block.settings.announcement_bar_image != blank %}
+            {{ block.settings.announcement_bar_image | image_url: width: 600 | image_tag: loading: 'lazy' }}
+          {% endif %}
+          <p>{{ block.settings.announcement_bar_title }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Blocksy • Announcement",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section setting"
+    },
+    {
+      "type": "color",
+      "id": "marquee-background_color",
+      "label": "Background color",
+      "default": "#f8f8f8"
+    },
+    {
+      "type": "select",
+      "id": "announcement_bar_alignment",
+      "label": "Alignment",
+      "options": [
+        { "value": "flex-start", "label": "Start" },
+        { "value": "center", "label": "Center" },
+        { "value": "flex-end", "label": "End" },
+        { "value": "space-between", "label": "Space between" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "announcement_bar_column_gap",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Gap",
+      "default": 40
+    },
+    {
+      "type": "checkbox",
+      "id": "announcement_bar_animation",
+      "label": "Enable scroll animation",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "pause_on_hover",
+      "label": "Enable pause on hover",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "announcement_bar_speed",
+      "label": "Marquee speed",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "default": 20,
+      "unit": "s"
+    },
+    {
+      "type": "select",
+      "id": "announcement_bar_direction",
+      "label": "Marquee direction",
+      "options": [
+        {
+          "value": "normal",
+          "label": "Left to right"
+        },
+        {
+          "value": "reverse",
+          "label": "Right to left"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "header",
+      "content": "Block Setting"
+    },
+    {
+      "type": "range",
+      "id": "announcement_bar_image_height",
+      "min": 20,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "Image height",
+      "default": 100
+    },
+    {
+      "type": "number",
+      "id": "announcement_bar_block-title-size",
+      "label": "Title Font Size",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Section spacing"
+    },
+    {
+      "type": "range",
+      "id": "announcement_bar_padding_top",
+      "min": 2,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "announcement_bar_padding_bottom",
+      "min": 2,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "announcement_bar_margin_top",
+      "min": 2,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Margin top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "announcement_bar_margin_bottom",
+      "min": 2,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Margin bottom",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "text",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "announcement_bar_image",
+          "label": "Logo image"
+        },
+        {
+          "type": "text",
+          "id": "announcement_bar_title",
+          "label": "Title",
+          "default": "Title"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "Blocksy • Announcement",
+      "category": "Custom",
+      "blocks": [
+        {
+          "type": "text"
+        },
+        {
+          "type": "text"
+        },
+        {
+          "type": "text"
+        },
+        {
+          "type": "text"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
