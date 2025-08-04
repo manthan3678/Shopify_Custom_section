@@ -74,14 +74,15 @@
           z-index:10;
         }
         /*  */
-        .swiper-button-next, .swiper-button-prev {
+        .swiper-button-next-{{ section.id }}, .swiper-button-prev-{{ section.id }} {
           border: 1px solid #E6E6E6;
           height: 40px !important;
           width: 40px !important;
           border-radius: 50% !important;
-          color:var(--slider-arrow-color);
+          color:var(--slider-arrow-color) !important;
+          display:flex !important;
         }
-        .swiper-button-prev:after, .swiper-button-next:after {
+        .swiper-button-prev-{{ section.id }}:after, .swiper-button-next-{{ section.id }}:after {
           font-family: swiper-icons;
           font-size: 18px !important;
           font-weight:700;
@@ -91,7 +92,7 @@
           line-height: 1;
           color:var(--slider-arrow-color);
         }
-        .swiper-pagination-bullet-active {
+        .swiper-pagination-{{ section.id }} .swiper-pagination-bullet-active {
           opacity: var(--swiper-pagination-bullet-opacity, 1);
           background: var(--swiper-pagination-color, var(--slider-dots-color)) !important;
         }
@@ -292,7 +293,7 @@
       --slider-dots-color:{{section.settings.dots-color}};
     "
   >
-    <div class="page-width">
+    <div class="page-width container">
       <div>
         <div>
           {% render 'blocksy-heading',
@@ -386,11 +387,11 @@
             </div>
             <div class="swiper-btn-div">
               {% if section.settings.show_navigation %}
-                <div class="swiper-button-prev"></div>
-                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev swiper-button-prev-{{ section.id }}"></div>
+                <div class="swiper-button-next swiper-button-next-{{ section.id }}"></div>
               {% endif %}
             </div>
-            {% if section.settings.show_pagination %}<div class="swiper-pagination"></div>{% endif %}
+            {% if section.settings.show_pagination %}<div class="swiper-pagination  swiper-pagination-{{ section.id }}"></div>{% endif %}
           </div>
         </div>
       </div>
@@ -399,69 +400,64 @@
   
   <!-- Script Section -->
   <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
-  <script>
-    let columnDesktop = {{section.settings.column_visible_desktop}};
-    let columnTablet = {{section.settings.column_visible_tablet}}
-    let columnMobile = {{section.settings.column_visible_mobile }}
-    let view = {{ section.settings.enable_view | json}};
+ <script>
+  (function() {
+    let columnDesktop = {{ section.settings.column_visible_desktop }};
+    let columnTablet = {{ section.settings.column_visible_tablet }};
+    let columnMobile = {{ section.settings.column_visible_mobile }};
+    let view = {{ section.settings.enable_view | json }};
 
-    if(view == true) {
+    if (view === true) {
       columnDesktop = columnDesktop + 0.3;
-    }
-
-    if(view == true){
       columnTablet = columnTablet + 0.2;
-    }
-
-    if( view == true){
       columnMobile = columnMobile + 0.1;
     }
-    
-    let autoplayEnabled = {{ section.settings.show_autoplay | json}};
+
+    let autoplayEnabled = {{ section.settings.show_autoplay | json }};
     console.log(autoplayEnabled);
-    
+
     document.addEventListener('DOMContentLoaded', function () {
-        var swiper = new Swiper('.swiper.blocksy-swiper_{{ section.id }}', {
-          spaceBetween: 10,
-          loop: false,
-          speed: 600,
-          pagination: {
-            el: ".swiper-pagination",
-            clickable: true,
+      var swiper = new Swiper('.swiper.blocksy-swiper_{{ section.id }}', {
+        spaceBetween: 10,
+        loop: false,
+        speed: 600,
+        pagination: {
+          el: ".swiper-pagination-{{ section.id }}",
+          clickable: true,
+        },
+        navigation: {
+          nextEl: ".swiper-button-next-{{ section.id }}",
+          prevEl: ".swiper-button-prev-{{ section.id }}",
+        },
+        breakpoints: {
+          320: {
+            slidesPerView: columnMobile,
+            spaceBetween: 10,
           },
-          navigation: {
-              nextEl: ".swiper-button-next",
-              prevEl: ".swiper-button-prev",
-            },
-          breakpoints: {
-            320: {
-              slidesPerView:columnMobile,
-              spaceBetween: 10,
-            },
-            768: {
-              slidesPerView: columnTablet,
-              spaceBetween: 10,
-            },
-            1024: {
-              slidesPerView: columnDesktop,
-              spaceBetween: 10,
-            },
+          768: {
+            slidesPerView: columnTablet,
+            spaceBetween: 10,
           },
-           
-          autoplay: autoplayEnabled ? {
-            delay: 3000,
-            disableOnInteraction: false,
-          } : false,
-        
-        });
+          1024: {
+            slidesPerView: columnDesktop,
+            spaceBetween: 10,
+          },
+        },
+        autoplay: autoplayEnabled
+          ? {
+              delay: 3000,
+              disableOnInteraction: false,
+            }
+          : false,
       });
-  </script>
-  <!-- Script Section -->
+    });
+  })();
+</script>
+<!-- Script Section End -->
 {% endif %}
 {% schema %}
 {
   "name": "Blocksy • Image Slider",
-  "tag": "section",
   "settings": [
     {
       "type": "checkbox",
@@ -620,7 +616,7 @@
       "min": 1,
       "max": 6,
       "step": 1,
-      "default": 4
+      "default": 1
     },
     {
       "type": "range",
@@ -684,19 +680,19 @@
       "type": "range",
       "id": "padding-top",
       "label": "Padding top",
-      "min": 1,
+      "min": 0,
       "max": 100,
       "step": 1,
-      "default": 1
+      "default": 40
     },
     {
       "type": "range",
       "id": "padding-bottom",
       "label": "Padding bottom",
-      "min": 1,
+      "min": 0,
       "max": 100,
       "step": 1,
-      "default": 1
+      "default": 40
     },
     {
       "type": "textarea",
@@ -909,6 +905,9 @@
       "name": "Blocksy • Image Slider",
       "category": "Image",
       "blocks": [
+        {
+          "type": "slide"
+        },
         {
           "type": "slide"
         },

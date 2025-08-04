@@ -1,73 +1,168 @@
 {% style %}
-  .blocksy-feature-grid {
+  .blocksy-feature-grid_{{ section.id }} {
     background-color: {{ section.settings.blocksy-trust-section_bg }};
     padding-top:{{section.settings.blocksy-trust-padding-top}}px;
     padding-bottom:{{section.settings.blocksy-trust-padding-bottom}}px;
   }
-  .blocksy-feature-grid .blocksy-feature-grid-sub-heading{
+
+  .blocksy-feature-grid-sub-heading{
     text-align: center;
     font-size: {{ section.settings.blocksy-trust-subheading_font_size }}px;
     color: {{ section.settings.blocksy-trust-subheading_font_color}};
     font-weight: 400;
   }
-  .blocksy-feature-grid .blocksy-feature-grid-heading{
+
+  .blocksy-feature-grid-heading{
     text-align: center;
     font-size: {{ section.settings.blocksy-trust-heading_font_size }}px;
     color: {{ section.settings.blocksy-trust-heading_color }};
     font-weight: 600;
-    text-transform:capitalize;
     margin-bottom: 40px;
   }
-  .blocksy-feature-grid .blocksy-feature-grid-wrapper {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 40px;
+
+  .blocksy-feature-grid_{{ section.id }} h2 strong{
+    color:{{section.settings.blocksy-trust-heading_hightlight_color}};
+  }
+
+  .blocksy-feature-grid_{{ section.id }} .blocksy-feature-grid-wrapper {
+    display:grid;
+    grid-template-columns: repeat({{ section.settings.trust-badge-no-of-column-desktop}},1fr); 
+    column-gap:var(--blocksy-trust-blocks-column-gap);
+    row-gap:var(--blocksy-trust-blocks-row-gap);
     margin: 0 auto;
   }
-  .blocksy-feature-grid .blocksy-feature-grid-block {
+
+  .blocksy-feature-grid-block {
+    max-width: 100%;
     background-color: {{ section.settings.blocksy-trust-block_bg }};
     border-radius: {{ section.settings.block-trust-block_radius }}px;
     text-align:var(--blocksy-trust-badge-alignment);
+    padding:3rem 2rem;
   }
-  .blocksy-feature-grid .blocksy-feature-grid-block img {
-    width: 50px;
-    height: 50px;
-    margin-bottom: 20px;
+
+  .blocksy-feature-grid-block img {
+    width: var(--trust-block-img-height-width);
+    height: var(--trust-block-img-height-width);
   }
-  .blocksy-feature-grid .blocksy-feature-grid-block .blocksy_block_title {
-    font-size: var(--block-title-font);
-    color: var(--block-title-color);
+  .blocksy-feature-grid-block .placeholder-img{
+    width: var(--trust-block-img-height-width-placeholder);
+    height: var(--trust-block-img-height-width-placeholder);
+  }
+  
+  .blocksy-feature-grid-block .blocksy_block_title {
+    font-size: var(--trust-block-title-font);
+    color: var(--trust-block-title-color);
     font-weight: 600;
-    margin-bottom: 10px;
+    margin:2rem 0rem;
   }
-  .blocksy-feature-grid .blocksy-feature-grid-block .blocksy_block_description {
-    font-size: var(--block-desc-font);
-    color: var(--block-desc-color);
-    line-height: 1.6;
+
+  .blocksy-feature-grid-block .blocksy_block_description {
+    font-size: var(--trust-block-desc-font);
+    color: var(--trust-block-desc-color);
+    line-height: 24px;
+  }
+  
+  @media only screen and (max-width:1200px){
+  .blocksy-feature-grid_{{ section.id }} .blocksy-feature-grid-wrapper {
+    grid-template-columns: repeat({{ section.settings.trust-badge-no-of-column-tablet}},1fr); 
+  }
+   .blocksy-feature-grid-sub-heading{
+    font-size: {{ section.settings.blocksy-trust-subheading_font_size | minus: 3 | at_least: 11 }}px;
+  }
+
+  .blocksy-feature-grid-heading{
+    font-size: {{ section.settings.blocksy-trust-heading_font_size | minus: 6 | at_least: 20 }}px;
+    margin-bottom: 40px;
+  } 
+  }
+  
+  @media only screen and (max-width:768px){
+   {% if section.settings.trust-mobile-view-scroll-enable == true %}
+      /*Mobile Class  */
+    .blocksy-feature-grid_{{ section.id }} .blocksy-feature-grid-mobile-wrapper{
+      display: flex;
+      white-space: nowrap;
+      overflow: hidden;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: var(--blocksy-trust-blocks-row-gap) var(--blocksy-trust-blocks-column-gap);
+      margin: 0 auto;
+    }
+      
+    .blocksy-feature-grid-mobile-wrapper::-webkit-scrollbar {
+      display: none;
+    } 
+      
+    .blocksy-feature-grid-block {
+      flex: 0 0 80%;
+      max-width: 80%;
+      scroll-snap-align: start;
+      white-space: normal;
+      padding:3rem 2rem;
+    }
+    {% else %}
+     .blocksy-feature-grid_{{ section.id }} .blocksy-feature-grid-wrapper {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--blocksy-trust-blocks-row-gap) var(--blocksy-trust-blocks-column-gap);
+      margin: 0 auto;
+  }
+
+    .blocksy-feature-grid_{{ section.id }} .blocksy-feature-grid-block {
+      max-width: 100%;
+      padding: 2rem 1.5rem;
+    }
+   {% endif %}
+  .blocksy-feature-grid-sub-heading{
+    font-size: {{ section.settings.blocksy-trust-subheading_font_size | minus: 5 | at_least: 11 }}px;
+  }
+
+  .blocksy-feature-grid-heading{
+    font-size: {{ section.settings.blocksy-trust-heading_font_size | minus: 14 | at_least: 20 }}px;
+    margin-bottom: 40px;
+  }
+
+   .blocksy-feature-grid-block .blocksy_block_title {
+    font-size: 15px;
+  }
+    
+  .blocksy-feature-grid-block .blocksy_block_description {
+    font-size: 14px;
+    line-height: 24px;
+  }
   }
 {% endstyle %}
 
-<div class="blocksy-feature-grid" style="--blocksy-trust-badge-alignment:{{ section.settings.blocksy-trust-alignment }};">
+<div
+  class="blocksy-feature-grid_{{ section.id }}"
+  style="
+    --blocksy-trust-badge-alignment:{{ section.settings.blocksy-trust-alignment }};
+    --blocksy-trust-blocks-column-gap:{{ section.settings.blocksy-trust-block-column-gap }}px;
+    --blocksy-trust-blocks-row-gap:{{ section.settings.blocksy-trust-block-row-gap }}px;
+    --trust-block-img-height-width:{{ section.settings.trust-badge-icon-height}}px;
+    --trust-block-img-height-width-placeholder:{{ section.settings.trust-badge-icon-height | times: 3}}
+  "
+>
   <p class="blocksy-feature-grid-sub-heading">{{ section.settings['blocksy-trust-subheading'] }}</p>
   <h2 class="blocksy-feature-grid-heading">{{ section.settings['blocksy-trust-heading'] }}</h2>
-  <div class="page-width">
-    <div class="blocksy-feature-grid-wrapper">
+  <div class="page-width container">
+    <div class="{% if section.settings.trust-mobile-view-scroll-enable == true %} blocksy-feature-grid-mobile-wrapper {% endif %} blocksy-feature-grid-wrapper">
       {% for block in section.blocks %}
         <div
           class="blocksy-feature-grid-block"
           style="
-            --block-title-font: {{ block.settings.blocksy-trust-block-title }}px;
-            --block-title-color: {{ block.settings.blocksy-trust-heading_color}};
-            --block-desc-font: {{ block.settings.blocksy-trust-description_font_size }}px;
-            --block-desc-color: {{ block.settings.blocksy-trust-desc_color }};
+            --trust-block-title-font: {{ block.settings.trust-block-heading_font_size }}px;
+            --trust-block-title-color: {{ block.settings.trust-block-title_color}};
+            --trust-block-desc-font: {{ block.settings.blocksy-trust-description_font_size }}px;
+            --trust-block-desc-color: {{ block.settings.trust-block-desc_color}};
           "
         >
           {% if block.settings['blocksy-trust-icon'] %}
-            <div class="blcoksy-trust-block-img-div">
-              <img src="{{ block.settings.blocksy-trust-icon | image_url: width: 80 }}" alt="Icon">
+            <div class="blocksy-trust-block-img-div">
+              {{ block.settings['blocksy-trust-icon'] | image_url: width: 80 | image_tag: loading: 'lazy' }}
             </div>
           {% else %}
-            <div class="blcoksy-trust-block-img-div">
+            <div class="blocksy-trust-block-img-div">
               {% assign placeholder_index = forloop.index | modulo: 2 %}
               {% if placeholder_index == 1 %}
                 {{ 'product-2' | placeholder_svg_tag: 'placeholder-img' }}
@@ -78,7 +173,7 @@
           {% endif %}
 
           <h3 class="blocksy_block_title">{{ block.settings['blocksy-trust-block-title'] }}</h3>
-          <p class="blocky_block_description">{{ block.settings['blocksy-trust-block-description'] }}</p>
+          <p class="blocksy_block_description">{{ block.settings['blocksy-trust-block-description'] }}</p>
         </div>
       {% endfor %}
     </div>
@@ -102,13 +197,41 @@
     },
     {
       "type": "range",
-      "id": "blocksy-trust-block-gap",
-      "label": "Gap",
+      "id": "trust-badge-no-of-column-desktop",
+      "label": "No Of column desktop",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default":4
+    },
+    {
+      "type": "range",
+      "id": "trust-badge-no-of-column-tablet",
+      "label": "No of column tablet",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default":2
+    },
+    {
+      "type": "range",
+      "id": "blocksy-trust-block-column-gap",
+      "label": "Column gap",
       "min": 5,
       "max": 50,
       "step": 5,
       "unit": "px",
-      "default":40
+      "default":20
+    },
+     {
+      "type": "range",
+      "id": "blocksy-trust-block-row-gap",
+      "label": "Row gap",
+      "min": 5,
+      "max": 50,
+      "step": 5,
+      "unit": "px",
+      "default":20
     },
     {
       "type": "select",
@@ -122,6 +245,12 @@
       "default": "center"
     },
     {
+      "type": "checkbox",
+      "id": "trust-mobile-view-scroll-enable",
+      "label": "Enable Scroll On Mobile View",
+      "default":false
+    },
+    {
       "type": "header",
       "content": "Sub heading"
     },
@@ -129,7 +258,7 @@
       "type": "text",
       "id": "blocksy-trust-subheading",
       "label": "Section Heading",
-      "default": "sub heading"
+      "default": "SUH HEADING"
     },
     {
       "type": "number",
@@ -151,7 +280,7 @@
       "type": "inline_richtext",
       "id": "blocksy-trust-heading",
       "label": "Heading",
-      "default": "Why shop with Blocksy?"
+      "default": "Why shop with <strong>Blocksy?</strong>"
     },
     {
       "type": "number",
@@ -166,14 +295,30 @@
       "default": "#000000"
     },
     {
+      "type": "color",
+      "id": "blocksy-trust-heading_hightlight_color",
+      "label": "Highlight color",
+      "default":"#E9BE0B"
+    },
+    {
       "type": "header",
       "content": "Block Setting"
+    },
+    {
+      "type": "range",
+      "id": "trust-badge-icon-height",
+      "label": "Icon Height",
+      "min": 30,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "default":30
     },
     {
       "type": "color",
       "id": "blocksy-trust-block_bg",
       "label": "Block Background Color",
-      "default": "#ffffff"
+      "default": "#F3F3F3"
     },
     {
       "type": "range",
@@ -195,7 +340,7 @@
       "min": 0,
       "max": 100,
       "step": 1,
-      "default": 0
+      "default": 40
     },
     {
       "type": "range",
@@ -204,7 +349,7 @@
       "min": 0,
       "max": 100,
       "step": 1,
-      "default": 0
+      "default": 40
     },
   ],
   "blocks": [
