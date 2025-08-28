@@ -1,0 +1,674 @@
+{% style %}
+  .blocksy-countdown-banner-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding-top:{{section.settings.blocksy-countdown-padding-top}}px;
+    padding-bottom:{{section.settings.blocksy-countdown-padding-bottom}}px;
+    height:auto;
+    max-height:var(--countdown-section-height);
+    margin-top:{{section.settings.blocksy-countdown-margin-top}}px;
+    margin-bottom:{{section.settings.blocksy-countdown-margin-bottom}}px;
+  }
+   .blocksy-countdown-banner-grid {
+    display: grid;
+    position: relative;
+  }
+   .blocksy-countdown-banner-bg {
+    grid-area: 1/1 ;
+    z-index: 1;
+    display: flex;
+  }
+  .blocksy-countdown-banner-bg::after{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--countdown-opacity-color);
+    opacity: var(--countdonw-opacity);
+    pointer-events: none;
+  }
+
+  .blocksy-countdown-banner-{{ section.id }} .blocksy-countdown-banner-bg img,
+  .blocksy-countdown-banner-{{ section.id }} .blocksy-countdown-banner-bg .placeholder-img {
+    width: 100%;
+    height:auto;
+    max-height:var(--countdown-section-height);
+    object-fit: cover;
+  }
+
+  .blocksy-countdonwn-banner-content {
+    grid-area: 1/1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px;
+    position: relative;
+    z-index: 3;
+    gap: 2rem;
+  }
+    /*Position  */
+  .position-start .blocksy-countdown-banner-left {
+    order: 1;
+  }
+  .position-start .blocksy-countdown-banner-right {
+    order: 2;
+  }
+
+  .position-end .blocksy-countdown-banner-left {
+    order: 2;
+  }
+  .position-end .blocksy-countdown-banner-right {
+    order: 1;
+  }
+  /*Position  */
+  .blocksy-countdown-banner-left {
+    max-width: 600px;
+    text-align:var(--blocksy-countdown-text-alignment)
+  }
+
+  .blocksy-count-down-subheading{
+    font-size:var(--blocksy-countdown-subheading-font-size);
+    color:var(--blocksy-countdown-subheading-color);
+  }
+
+  .blocksy-countdown-heading{
+    font-size:var(--blocksy-countdown-heading-font-size);
+    color:var(--blocksy-countdown-heading-color)
+  }
+
+  .blocksy-countdown-description{
+    font-size:var(--blocksy-countdown-description-font-size);
+    color:var(--blocksy-countdown-description-color);
+  }
+
+  .blocksy-countdown-banner-right {
+    display: flex;
+    justify-content: center;
+  }
+
+  .blocksy-countdown-banner-button {
+    margin-top: 20px;
+    padding: 15px 30px;
+    border: none;
+    text-decoration: none;
+    background:var(--blocksy-countdown-button-bg-color);
+    color:var(--blocksy-countdown-button-color);
+    font-weight: bold;
+    display: inline-block;
+    border-radius: var(--blocksy-countdown-button-border-radius);
+    transition: background-color 0.4s ease-in-out, color 0.4s ease-in-out;
+  }
+
+  .blocksy-countdown-banner-button:hover{
+    background:var(--blocksy-countdown-button-hover-bg-color);
+    color:var(--blocksy-countdown-button-hover-color);
+  }
+
+  /* Countdown styles */
+  .blocksy-countdown {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .blcoksy-countdown-item {
+    text-align: center;
+  }
+  .blcoksy-countdown-item .blocksy-number {
+    font-size: 60px;
+    font-weight: bold;
+    color: var(--blocksy-countdown-timer-number-color);
+    line-height:calc(60px * 1.2);
+  }
+  .blcoksy-countdown-item .blocksy-label {
+    font-size: 20px;
+    color: var(--blocksy-countdown-timer-text-color);
+    line-height:calc(20px * 1.2);
+  }
+  .blocksy-separator {
+    color: var(--blocksy-countdown-timer-number-color);
+    font-size: 60px;
+    line-height:calc(60px * 1.2);
+    margin: 0 15px;
+  }
+
+  /* Responsive */
+  @media only screen and (max-width:1200px){
+    .blocksy-count-down-subheading{
+      font-size:16px;
+    }
+
+    .blocksy-countdown-heading{
+      font-size:40px;
+    }
+
+    .blocksy-countdown-description{
+      font-size:19px;
+    }
+
+     .blocksy-countdonwn-banner-content {
+      padding: 45px;
+    }
+
+    .blocksy-countdown-banner-button {
+      margin-top: 20px;
+      padding: 10px 20px;
+    }
+
+    .blcoksy-countdown-item .blocksy-number {
+      font-size: 45px;
+      line-height:calc(50px * 1.2);
+    }
+    .blcoksy-countdown-item .blocksy-label {
+      font-size: 16px;
+    }
+    .blocksy-separator {
+      font-size: 45px;
+      line-height:calc(50px * 1.2);
+    }
+  }
+  @media only screen and (max-width:990px){
+    .blocksy-countdown-banner-{{ section.id }} {
+      height:auto;
+      min-height:var(--countdown-section-tablet-height);
+    }
+    .blocksy-countdown-banner-bg img, .blocksy-countdown-banner-bg .placeholder-img {
+      width: 100%;
+      height:auto;
+      min-height:var(--countdown-section-tablet-height);
+      object-fit: cover;
+    }
+    .blocksy-count-down-subheading{
+      font-size:15px;
+    }
+
+    .blocksy-countdown-heading{
+      font-size:30px;
+    }
+
+    .blocksy-countdown-description{
+      font-size:17px;
+    }
+
+     .blocksy-countdonwn-banner-content {
+      padding: 40px;
+    }
+
+    .blocksy-countdown-banner-button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size:14.5px;
+    }
+
+    .blcoksy-countdown-item .blocksy-number {
+      font-size: 30px;
+      line-height:calc(30px * 1.2);
+    }
+    .blcoksy-countdown-item .blocksy-label {
+      font-size: 16px;
+    }
+    .blocksy-separator {
+      font-size: 30px;
+      line-height:calc(30px * 1.2);
+    }
+  }
+  @media only screen and (max-width: 768px){
+    .blocksy-countdown-banner-{{ section.id }} {
+      height:auto;
+      min-height:var(--countdown-section-mobile-height);
+    }
+    .blocksy-countdown-banner-bg img, .blocksy-countdown-banner-bg .placeholder-img {
+      width: 100%;
+      height:auto;
+      min-height:var(--countdown-section-mobile-height);
+      object-fit: cover;
+    }
+    .blocksy-count-down-subheading{
+      font-size:13px;
+    }
+
+    .blocksy-countdown-heading{
+      font-size:25px;
+    }
+
+    .blocksy-countdown-description{
+      font-size:14px;
+    }
+
+    .blocksy-countdonwn-banner-content {
+      grid-template-columns: 1fr;
+      text-align: center;
+      padding: 30px 15px;
+    }
+
+    .blocksy-countdown-banner-left, .blocksy-countdown-banner-right {
+      order: unset !important;
+      justify-self: center !important;
+      text-align:center;
+    }
+    .blocksy-countdown-banner-button {
+      margin: 20px auto 0 auto;
+      padding: 8px 16px;
+      font-size:13px;
+    }
+
+    .blcoksy-countdown-item .blocksy-number {
+      font-size: 30px;
+      line-height:calc(30px * 1.2);
+    }
+    .blcoksy-countdown-item .blocksy-label {
+      font-size: 14px;
+    }
+    .blocksy-separator {
+      font-size: 30px;
+      line-height:calc(30px * 1.2);
+    }
+
+  }
+{% endstyle %}
+
+<section
+  class="blocksy-countdown-banner-{{ section.id }}"
+  style="
+    --countdown-opacity-color: {{ section.settings.blocksy_countdown_opacity_color }};
+    --countdonw-opacity: {{ section.settings.blocksy_countdown_opacity }}%;
+    --countdown-section-height:{{ section.settings.blocksy-countdown-section-height }}px;
+    --countdown-section-tablet-height:{{ section.settings.blocksy-countdown-section-height-mobile }}px;
+    --countdown-section-mobile-height:{{ section.settings.blocksy-countdown-section-height-mobile }}px;
+  "
+>
+  <div class="blocksy-countdown-banner-grid">
+    <div class="blocksy-countdown-banner-bg">
+      {% if section.settings['blocksy-countdown-bg_image'] != blank %}
+        <img src="{{ section.settings.blocksy-countdown-bg_image | image_url: width: 2000 }}" alt="Banner Background">
+      {% else %}
+        {{ 'hero-apparel-1' | placeholder_svg_tag: 'placeholder-img' }}
+      {% endif %}
+    </div>
+    <div
+      class="blocksy-countdonwn-banner-content position-{{ section.settings.blocksy-countdown-position }}"
+      style="
+        --blocksy-countdown-subheading-font-size:{{ section.settings.blocksy-countdown-subheading_font_size }}px;
+        --blocksy-countdown-subheading-color:{{ section.settings.blocksy-countdown-subheading_color}};
+        --blocksy-countdown-heading-font-size:{{ section.settings.blocksy-countdown-heading_font_size }}px;
+        --blocksy-countdown-heading-color:{{ section.settings.blocksy-countdown-heading_color }};
+        --blocksy-countdown-description-font-size:{{ section.settings.blocksy-trust-description_font_size}}px;
+        --blocksy-countdown-description-color:{{ section.settings.blocksy-countdown-description_color }};
+        --blocksy-countdown-button-color:{{ section.settings.blocksy-countdown-button_color }};
+        --blocksy-countdown-button-bg-color:{{ section.settings.blocksy-countdown-button_bg }};
+        --blocksy-countdown-button-hover-bg-color:{{ section.settings.blocksy-countdown-hover-button_color }};
+        --blocksy-countdown-button-hover-color:{{ section.settings.blocksy-countdown-hover-text-button_color }};
+        --blocksy-countdown-button-border-radius:{{ section.settings.blocksy-coutndown-button-border-radius}}px;
+        --blocksy-countdown-timer-number-color:{{ section.settings.blocksy-countdown-timer-number-color}};
+        --blocksy-countdown-timer-text-color:{{ section.settings.blocksy-countdown-timer-text-color}};
+        --blocksy-countdown-text-alignment:{{ section.settings.blocksy-countdown-text-alignment }};
+      "
+    >
+      <div class="blocksy-countdown-banner-left">
+        {% if section.settings['blocksy-countdown-subheading'] != blank %}
+          <p
+            class="blocksy-count-down-subheading"
+          >
+            {{ section.settings['blocksy-countdown-subheading'] }}
+          </p>
+        {% endif %}
+
+        {% if section.settings['blocksy-countdown-heading'] != blank %}
+          <h2
+            class="blocksy-countdown-heading"
+          >
+            {{ section.settings['blocksy-countdown-heading'] }}
+          </h2>
+        {% endif %}
+
+        {% if section.settings['blocksy-countdown-description'] != blank %}
+          <p
+            class="blocksy-countdown-description"
+          >
+            {{ section.settings['blocksy-countdown-description'] }}
+          </p>
+        {% endif %}
+
+        {% if section.settings['blocksy-countdown-button_text'] %}
+          <a
+            href="{{ section.settings.button_link }}"
+            class="blocksy-countdown-banner-button"
+          >
+            {{ section.settings['blocksy-countdown-button_text'] }}
+          </a>
+        {% endif %}
+      </div>
+      <div class="blocksy-countdown-banner-right">
+        <div class="blocksy-countdown" data-end-date="{{ section.settings.countdown_end_date }}">
+          <div class="blcoksy-countdown-item">
+            <span class="blocksy-number" id="days">00</span>
+            <br>
+            <span class="blocksy-label">DAYS</span>
+          </div>
+          <span class="blocksy-separator">:</span>
+          <div class="blcoksy-countdown-item">
+            <span class="blocksy-number" id="hours">00</span>
+            <br>
+            <span class="blocksy-label">HRS</span>
+          </div>
+          <span class="blocksy-separator">:</span>
+          <div class="blcoksy-countdown-item">
+            <span class="blocksy-number" id="minutes">00</span>
+            <br>
+            <span class="blocksy-label">MIN</span>
+          </div>
+          <span class="blocksy-separator">:</span>
+          <div class="blcoksy-countdown-item">
+            <span class="blocksy-number" id="seconds">00</span>
+            <br>
+            <span class="blocksy-label">SEC</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!--  -->
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const countdowns = document.querySelectorAll(".blocksy-countdown");
+
+    countdowns.forEach(function (countdown) {
+      const endDateStr = countdown.dataset.endDate;
+      const endDate = new Date(endDateStr).getTime();
+
+      function updateCountdown() {
+        const now = new Date().getTime();
+        const timeLeft = endDate - now;
+
+        if (timeLeft <= 0) {
+          countdown.innerHTML = "<p style='color:white;'>Sale Ended</p>";
+          return;
+        }
+
+        const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+
+        countdown.querySelector("#days").innerText = String(days).padStart(2, "0");
+        countdown.querySelector("#hours").innerText = String(hours).padStart(2, "0");
+        countdown.querySelector("#minutes").innerText = String(minutes).padStart(2, "0");
+        countdown.querySelector("#seconds").innerText = String(seconds).padStart(2, "0");
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    });
+  });
+</script>
+
+<!--  -->
+{% schema %}
+{
+  "name": "Blocksy • Countdown Timer",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "blocksy-countdown-bg_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "color",
+      "id": "blocksy_countdown_opacity_color",
+      "label": "Opacity Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "blocksy_countdown_opacity",
+      "label": "Opacity",
+      "min": 0,
+      "max": 100,
+      "step":2 ,
+      "unit": "%",
+      "default":30
+    },
+    {
+      "type": "range",
+      "id": "blocksy-countdown-section-height",
+      "label": "Height (desktop)",
+      "min": 450,
+      "max": 750,
+      "unit": "px",
+      "step": 5,
+      "default":625
+    },
+    {
+      "type": "range",
+      "id": "blocksy-countdown-section-height-tablet",
+      "label": "Height (tablet)",
+      "min": 300,
+      "max": 750,
+      "unit": "px",
+      "step": 5,
+      "default":600
+    },
+    {
+      "type": "range",
+      "id": "blocksy-countdown-section-height-mobile",
+      "label": "Height (mobile)",
+      "min": 250,
+      "max": 550,
+      "unit": "px",
+      "step": 5,
+      "default":525
+    },
+    {
+      "type": "select",
+      "id": "blocksy-countdown-text-alignment",
+      "label": "Alignment",
+      "options": [
+        { "value": "start", "label": "Start" },
+        { "value": "center", "label": "Center" },
+        { "value": "end", "label": "End" },
+      ],
+      "default": "start"
+    },
+    {
+      "type": "select",
+      "id": "blocksy-countdown-position",
+      "label": "Content Position",
+      "options": [
+        { "value": "start", "label": "Left" },
+        { "value": "end", "label": "Right" },
+      ],
+      "default": "start"
+    },
+    {
+      "type": "header",
+      "content": "Sub heading"
+    },
+    {
+      "type": "text",
+      "id": "blocksy-countdown-subheading",
+      "label": "Subheading",
+      "default": "LIMITED TIME ONLY"
+    },
+    {
+      "type": "color",
+      "id": "blocksy-countdown-subheading_color",
+      "label": "Subheading Color",
+      "default": "#FFA500"
+    },
+     {
+      "type": "number",
+      "id": "blocksy-countdown-subheading_font_size",
+      "label": "Font Size",
+      "default": 18
+    },
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "blocksy-countdown-heading",
+      "label": "Main Heading",
+      "default": "Super Sale Upto 50% Off On Selected Brands"
+    },
+    {
+      "type": "color",
+      "id": "blocksy-countdown-heading_color",
+      "label": "Heading Color",
+      "default": "#ffffff"
+    },
+     {
+      "type": "number",
+      "id": "blocksy-countdown-heading_font_size",
+      "label": "Font Size",
+      "default": 18
+    },
+    {
+      "type": "header",
+      "content": "Description"
+    },
+    {
+      "type": "textarea",
+      "id": "blocksy-countdown-description",
+      "label": "Description",
+      "default": "Save even more on our seasonal sale with code SEASON20 + FREE SHIPPING on all orders of $50"
+    },
+    {
+      "type": "color",
+      "id": "blocksy-countdown-description_color",
+      "label": "Description Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "number",
+      "id": "blocksy-trust-description_font_size",
+      "label": "Font Size",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "blocksy-countdown-button_text",
+      "label": "Button Text",
+      "default": "Shop The Sale"
+    },
+    {
+      "type": "url",
+      "id": "blocksy-countdown-button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "color",
+      "id": "blocksy-countdown-button_bg",
+      "label": "Button Background",
+      "default": "#FFA500"
+    },
+    {
+      "type": "color",
+      "id": "blocksy-countdown-button_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "blocksy-countdown-hover-button_color",
+      "label": "Button Hover Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "blocksy-countdown-hover-text-button_color",
+      "label": "Button Text Hover Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "blocksy-coutndown-button-border-radius",
+      "label": "Button Border Radius",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "default":0
+    },
+    {
+      "type": "header",
+      "content": "Timer settings"
+    },
+    {
+      "type": "text",
+      "id": "countdown_end_date",
+      "label": "Countdown End Date (YYYY-MM-DDTHH:MM:SS)",
+      "default": "2025-12-31T23:59:59"
+    },
+    {
+      "type": "color",
+      "id": "blocksy-countdown-timer-number-color",
+      "label": "Timer number's color",
+      "default":"#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "blocksy-countdown-timer-text-color",
+      "label": "Timer text color",
+      "default":"#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "blocksy-countdown-padding-top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "blocksy-countdown-padding-bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 40
+    },
+     {
+      "type": "range",
+      "id": "blocksy-countdown-margin-bottom",
+      "label": "Margin bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "blocksy-countdown-margin-top",
+      "label": "Margin top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+  ],
+  "presets": [
+    {
+      "name": "Blocksy • Countdown Timer"
+    }
+  ]
+}
+{% endschema %}
+s
