@@ -1,0 +1,481 @@
+{% style %} 
+  .blocksy-multiimage-text--{{ section.id }}{
+    padding-top:{{ section.settings.multiple_image-padding_top }}px;
+    padding-bottom:{{ section.settings.multiple_image-padding_bottom }}px;
+    background-color:var(--multiple-image-background-color);
+    margin-top:{{ section.settings.multiple_image-margin_top }}px;
+    margin-bottom:{{ section.settings.multiple_image-margin_bottom }}px;
+  }
+  .blocksy-multiimage-text--{{ section.id }} .blocksy-multiple-image-container{
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: var(--mulitple-image-container-gap);
+    align-items: center;
+  }
+
+  .blocksy-multiimage-text--{{ section.id }} .blocksy-multiple-image-grid{
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: repeat(12, {{ section.settings['multiple-image-row-height'] }}px);
+    position: relative;
+  }
+  .blocksy-multiimage-text--{{ section.id }} .blocksy-multiple-image-card{
+    border-radius:var(--multiple-image-images-border-radius);
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0,0,0,.08);
+    background: #eee;
+    /* grid placement driven by inline variables from blocks */
+    grid-row: var(--row-start) / var(--row-end);
+    grid-column: var(--col-start) / var(--col-end);
+    z-index: var(--z, 1);
+  }
+  .blocksy-multiimage-text--{{ section.id }} .blocksy-multiple-image-card img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .blocksy-multiimage-text--{{ section.id }} .blocksy-multiple-imagei-text{
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    padding:0rem 5rem;
+  }
+  .blocksy-multiimage-text--{{ section.id }} .multiple-image-subheading{
+    text-transform: uppercase;
+    letter-spacing: .15em;
+    margin: 0 0 12px;
+    font-size: var(--multiple-image-subheading-size);
+    color: var(--multiple-image-subheading_color);
+    font-weight: 600;
+  }
+  .blocksy-multiimage-text--{{ section.id }} .multiple-image-title{
+    font-size:var(--multiple-image-heading_size);
+    color:var(--multiple-image-heading_color);
+    font-weight: 800;
+    line-height: 1.15;
+    margin: 0 0 20px;
+  }
+  .blocksy-multiimage-text--{{ section.id }} .multiple-image-desc{
+    font-size: var(--multiple-image-desc_size);
+    color: var(--multiple-image-desc_color);
+    line-height: 1.65;
+    margin-bottom: 20px;
+  }
+  .blocksy-multiimage-text--{{ section.id }} .blocksy-multiple-imagei-link{
+    font-size:14px;
+    color:var(--multiple-image-btn-color);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (max-width:1200px){
+    .blocksy-multiimage-text--{{ section.id }} .blocksy-multiple-image-container{
+      gap: var(--mulitple-image-container-gap-tablet);
+    }
+    .blocksy-multiimage-text--{{ section.id }} .blocksy-multiple-imagei-text{
+      padding:0rem;
+    }
+    .blocksy-multiimage-text--{{ section.id }} .multiple-image-title{
+      font-size:var(--multiple-image-heading_size-tablet);
+    }
+    .blocksy-multiimage-text--{{ section.id }} .multiple-image-desc{
+      font-size: var(--multiple-image-desc_size-tablet);
+    }
+  }
+
+  @media(max-width: 768px){
+    .blocksy-multiimage-text--{{ section.id }} .blocksy-multiple-image-container{
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+    .blocksy-multiimage-text--{{ section.id }} .blocksy-multiple-image-grid{
+      grid-template-rows: repeat(12, 24px);
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .blocksy-multiimage-text--{{ section.id }} .blocksy-multiple-imagei-text{
+      padding:0rem;
+    }
+    .blocksy-multiimage-text--{{ section.id }} .multiple-image-title{
+      font-size:var(--multiple-image-heading_size-mobile);
+    }
+    .blocksy-multiimage-text--{{ section.id }} .multiple-image-desc{
+      font-size: var(--multiple-image-desc_size-mobile);
+    }
+  }
+{% endstyle %}
+
+<section
+  class="blocksy-multiimage-text--{{ section.id }}"
+  style="
+    --multiple-image-background-color: {{ section.settings.section_bg }};
+    --multiple-image-images-border-radius:{{ section.settings.image_radius }}px;
+    --mulitple-image-container-gap:{{ section.settings.multiple-image-gap }}px;
+    --mulitple-image-container-gap-tablet:{{ section.settings.multiple-image-gap | minus: 14 }}px;
+    --multiple-image-subheading-size:{{ section.settings['multiple-images-subheading_size'] }}px;
+    --multiple-image-subheading_color:{{ section.settings.multiple-image-subheading_color }};
+    --multiple-image-heading_size:{{ section.settings['multiple-image-heading_size'] }}px;
+    --multiple-image-heading_size-tablet:{{ section.settings['multiple-image-heading_size'] | minus: 10 }}px;
+    --multiple-image-heading_size-mobile:{{ section.settings['multiple-image-heading_size'] | minus: 15 }}px;
+    --multiple-image-heading_color:{{ section.settings.multiple-image-heading_color }};
+    --multiple-image-desc_size:{{ section.settings['multiple-image-desc_size'] }}px;
+    --multiple-image-desc_size-mobile:{{ section.settings['multiple-image-desc_size'] | minus: 5 }}px;
+    --multiple-image-desc_size-tablet:{{ section.settings['multiple-image-desc_size'] | minus: 3 }}px;
+    --multiple-image-desc_color:{{ section.settings.multiple-image-desc_color }};
+    --multiple-image-btn-color:{{ section.settings.multiple-image-btn-color }};
+  "
+>
+  <div class="page-width container">
+    <div class="blocksy-multiple-image-container">
+      
+      <!-- Images -->
+      <div class="blocksy-multiple-image-grid">
+        {% for block in section.blocks %}
+          {% if block.type == 'image_block_one' %}
+            <div class="blocksy-multiple-image-card blocksy-multiple-image-card--1"
+              style="
+                --row-start: {{ block.settings.img1_row_start }};
+                --row-end: {{ block.settings.img1_row_end }};
+                --col-start: {{ block.settings.img1_col_start }};
+                --col-end: {{ block.settings.img1_col_end }};
+                --z: 2;
+              ">
+              {% if block.settings.image_one %}
+                {{ block.settings.image_one | image_url: width: 1000 | image_tag }}"
+                 
+              {% else %}
+                {{ 'image' | placeholder_svg_tag: 'mi-placeholder' }}
+              {% endif %}
+            </div>
+          {% elsif block.type == 'image_block_two' %}
+            <div class="blocksy-multiple-image-card blocksy-multiple-image-card--2"
+              style="
+                --row-start: {{ block.settings.img2_row_start }};
+                --row-end: {{ block.settings.img2_row_end }};
+                --col-start: {{ block.settings.img2_col_start }};
+                --col-end: {{ block.settings.img2_col_end }};
+                --z: 1;
+              ">
+              {% if block.settings.image_two %}
+                {{ block.settings.image_two | image_url: width: 1000 | image_tag}}
+                  
+              {% else %}
+                {{ 'image' | placeholder_svg_tag: 'mi-placeholder' }}
+              {% endif %}
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <!-- Text -->
+      <div class="blocksy-multiple-imagei-text">
+        {% if section.settings['multiple-image-subheading'] != blank %}
+          <p class="multiple-image-subheading">{{ section.settings['multiple-image-subheading'] }}</p>
+        {% endif %}
+
+        {% if section.settings['multiple-image-heading'] != blank %}
+          <h2 class="multiple-image-title">{{ section.settings['multiple-image-heading'] }}</h2>
+        {% endif %}
+
+        {% if section.settings['multiple-image-description'] != blank %}
+          <div class="multiple-image-desc">{{ section.settings['multiple-image-description'] }}</div>
+        {% endif %}
+
+        {% if section.settings.link_text != blank %}
+          <a class="blocksy-multiple-imagei-link" href="{{ section.settings.link_url }}">
+            {{- section.settings.link_text -}}
+          </a>
+        {% endif %}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+{% schema %}
+{
+  "name": "Blocksy • Multi",
+  "settings": [
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Background color",
+      "default": "#fbf4ef"
+    },
+    {
+      "type": "range",
+      "id": "image_radius",
+      "label": "Image border radius",
+      "min": 0,
+      "max": 48,
+      "step": 1,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "multiple-image-row-height",
+      "label": "Row height",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "multiple-image-gap",
+      "label": "Gap",
+      "min": 10,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "header",
+      "content": "Subheading"
+    },
+    {
+      "type": "text",
+      "id": "multiple-image-subheading",
+      "label": "Subheading",
+      "default": "Everyday essentials"
+    },
+    {
+      "type": "number",
+      "id": "multiple-images-subheading_size",
+      "label": "Subheading font size",
+      "default": 12
+    },
+    {
+      "type": "color",
+      "id": "multiple-image-subheading_color",
+      "label": "Subheading color",
+      "default": "#7a7571"
+    },
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "multiple-image-heading",
+      "label": "Heading",
+      "default": "Sustainable trends you'll love forever."
+    },
+    {
+      "type": "number",
+      "id": "multiple-image-heading_size",
+      "label": "Heading font size",
+      "default": 45
+    },
+    {
+      "type": "color",
+      "id": "multiple-image-heading_color",
+      "label": "Heading color",
+      "default": "#121212"
+    },
+    {
+      "type": "header",
+      "content": "Description"
+    },
+    {
+      "type": "richtext",
+      "id": "multiple-image-description",
+      "label": "Description",
+      "default": "<ul><li>✦ We believe that fashion should be stylish, affordable and accessible to everyone.</li><li>✦ Body positivity and inclusivity are values that are at the heart of our brand.</li><li>✦ We want everyone to look and feel good, while also doing our part to help the environment.</li></ul>"
+    },
+    {
+      "type": "number",
+      "id": "multiple-image-desc_size",
+      "label": "Description font size",
+      "default": 18
+    },
+    {
+      "type": "color",
+      "id": "multiple-image-desc_color",
+      "label": "Description color",
+      "default": "#2e2b29"
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "link_text",
+      "label": "Link text",
+      "default": "Our story"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link URL",
+      "default": "/"
+    },
+    {
+      "type": "color",
+      "id": "multiple-image-btn-color",
+      "label": "Button color"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "multiple_image-padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "multiple_image-padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "multiple_image-margin_top",
+      "label": "Margin top",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "multiple_image-margin_bottom",
+      "label": "Margin bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 40,
+      "unit": "px"
+    }
+  ],
+  "max_blocks": 2,
+  "blocks": [
+    {
+      "type": "image_block_one",
+      "name": "Image Block One",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image_one",
+          "label": "Image for Block One"
+        },
+        {
+          "type": "range",
+          "id": "img1_col_start",
+          "label": "Image 1 column start",
+          "min": 1,
+          "max": 12,
+          "step": 1,
+          "default": 1
+        },
+        {
+          "type": "range",
+          "id": "img1_col_end",
+          "label": "Image 1 column end",
+          "min": 2,
+          "max": 13,
+          "step": 1,
+          "default": 8
+        },
+        {
+          "type": "range",
+          "id": "img1_row_start",
+          "label": "Image 1 row start",
+          "min": 1,
+          "max": 12,
+          "step": 1,
+          "default": 4
+        },
+        {
+          "type": "range",
+          "id": "img1_row_end",
+          "label": "Image 1 row end",
+          "min": 2,
+          "max": 13,
+          "step": 1,
+          "default": 13
+        }
+      ]
+    },
+    {
+      "type": "image_block_two",
+      "name": "Image Block Two",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image_two",
+          "label": "Image for Block Two"
+        },
+        {
+          "type": "range",
+          "id": "img2_col_start",
+          "label": "Image 2 column start",
+          "min": 1,
+          "max": 12,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "range",
+          "id": "img2_col_end",
+          "label": "Image 2 column end",
+          "min": 2,
+          "max": 13,
+          "step": 1,
+          "default": 13
+        },
+        {
+          "type": "range",
+          "id": "img2_row_start",
+          "label": "Image 2 row start",
+          "min": 1,
+          "max": 12,
+          "step": 1,
+          "default": 1
+        },
+        {
+          "type": "range",
+          "id": "img2_row_end",
+          "label": "Image 2 row end",
+          "min": 2,
+          "max": 13,
+          "step": 1,
+          "default": 9
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blocksy • Multi (Overlap Grid)",
+      "blocks": [
+        {
+          "type": "image_block_one",
+        },
+        {
+          "type": "image_block_two",
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
