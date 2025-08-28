@@ -1,0 +1,983 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+<style>
+    .blocksy-collection-tabs-{{ section.id }} {
+      padding-top: var(--tab-section-padding-top);
+      padding-bottom: var(--tab-section-padding-bottom);
+    }
+
+    .blocksy-collection-tabs-{{ section.id }} .blocksy-coll-tabs-header h2 {
+      font-size:var(--tab-section-heading-size);
+      font-weight:400;
+      color:var(--tab-section-heading-color);
+      margin-bottom: 20px;
+    }
+    .blocksy-collection-tabs-{{ section.id }} .blocksy-coll-tab-btn-arrow{
+      display:flex;
+      justify-content:space-between;
+      align-items:end;
+      margin:2.5rem 0rem;
+    }
+
+    .blocksy-collection-tabs-{{ section.id }} .blocksy-coll-tab-buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+
+     .blocksy-collection-tabs-{{ section.id }} .blocksy-coll-tab-buttons button {
+       position: relative;
+       padding: 1.6rem 2.2rem;
+       border: none;
+       font-size: var(--tab-text-size);
+       background: var(--tab-background-color);
+       color: var(--tab-text-color);
+       border-radius: 30px;
+       cursor: pointer;
+       overflow: hidden;
+       z-index: 1;
+       transition: color 0.5s ease-in-out;
+     }
+
+     /* Liquid background layer */
+     .blocksy-collection-tabs-{{ section.id }} .blocksy-coll-tab-buttons button::before {
+       content: "";
+       position: absolute;
+       top: 100%;
+       left: 50%;
+       width: 300%;
+       height: 300%;
+       background: var(--tab-active-bg-color);
+       border-radius: 35%;
+       transform: translateX(-50%);
+       transition: top 0.6s ease-in-out, border-radius 0.6s ease-in-out;
+       z-index: -1;
+     }
+
+     /* Hover = liquid rises up */
+     .blocksy-collection-tabs-{{ section.id }} .blocksy-coll-tab-buttons button:hover::before {
+       top: -50%;
+       border-radius: 0;
+     }
+
+     .blocksy-collection-tabs-{{ section.id }} .blocksy-coll-tab-buttons button:hover {
+       color: var(--tab-active-text-color);
+     }
+
+     /* Active state */
+     .blocksy-collection-tabs-{{ section.id }} .blocksy-coll-tab-buttons button.active {
+       background: var(--tab-active-bg-color);
+       color: var(--tab-active-text-color);
+     }
+
+
+    .blocksy-collection-tabs-{{ section.id }} .blocksy-coll-tab-content {
+      display: none;
+    }
+
+    .blocksy-collection-tabs-{{ section.id }} .blocksy-coll-tab-content.active {
+      display: block;
+      animation: fadeIn 0.4s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .blocksy-collection-tabs-{{ section.id }} .blocksy-coll-tab-product-card {
+      border-radius: var(--tab-blocksy-coll-tab-product-card-border-radius);
+      overflow: hidden;
+      background-color:var(--tab-blocksy-coll-tab-product-card-bg);
+      position:relative;
+      height:100%;
+    }
+
+    .blocksy-collection-tabs-{{ section.id }} .coll-tab-product-image-wrapper {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .blocksy-collection-tabs-{{ section.id }} .coll-tab-product-image-wrapper img {
+      width: 100%;
+      height:auto;
+      display: block;
+      mix-blend-mode: Darken;
+      aspect-ratio: {% if section.settings.tab-block-image_aspect == "square" %}1/1{% elsif section.settings.tab-block-image_aspect == "portrait" %}2/3{% else %}auto{% endif %};
+      transition: opacity 0.5s ease-in-out;
+    }
+    .coll-tab-product-image-wrapper .secondary-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+    }
+
+    .blocksy-coll-tab-product-card:hover .primary-image {
+      opacity: 0;
+    }
+
+    .blocksy-coll-tab-product-card:hover .secondary-image {
+      opacity: 1;
+    }
+
+    .blocksy-collection-tabs-{{ section.id }} .tab-quick-view-btn {
+      position: absolute;
+      top:2.5%;
+      right:4.5%;
+      height:40px;
+      width:40px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      border:none;
+      background: var(--tab-quick-view-bg);
+      border-radius: 50%;
+      opacity: 0;
+      transition: opacity 0.6s ease-in-out;
+      cursor:pointer;
+    }
+
+    .blocksy-collection-tabs-{{ section.id }} .tab-quick-view-btn svg{
+      height:20px;
+      width:20px;
+    }
+
+    .blocksy-collection-tabs-{{ section.id }} .blocksy-coll-tab-product-card:hover .tab-quick-view-btn {
+      opacity: 1;
+    }
+    .blocksy-collection-tabs-{{ section.id }} .tab-quick-view-btn:hover{
+      background-color:white;
+    }
+    .blocksy-collection-tabs-{{ section.id }} .tab-quick-view-btn:hover svg{
+      fill:#000000;
+    }
+
+    .tab-product-rating-span{
+     position: absolute;
+     top:2.5%;
+     right:4.5%;
+     background-color:#ffffff;
+     padding: 0.2rem 0.9rem;
+     border-radius: 30px;
+     font-size: 1.4rem;
+     font-weight:500;
+     display: inline-flex;
+     align-items: center;
+     justify-content: center;
+     gap: 5px;
+     transition: opacity 0.1s ease-in-out;
+    }
+
+    .tab-product-rating-span svg{
+     height:19px;
+     width:13px;
+    }
+    .coll-tab-badge-span{
+      position: absolute;
+      top: 2.5%;
+      left: 3.5%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: none;
+      border-radius: 21px;
+      background: #4d7c0f;
+      color: #ffffff;
+      padding: 0.1rem 1rem;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .blocksy-collection-tabs-{{ section.id }} .blocksy-coll-tab-product-card:hover .tab-product-rating-span {
+      opacity: 0;
+    }
+
+    .blocksy-collection-tabs-{{ section.id }} .swiper-wrapper{
+      padding-bottom:5rem;
+      height:auto;
+    }
+    .blocksy-collection-tabs-{{ section.id }} .swiper-slide {
+      height: auto;
+      display: flex;
+    }
+    .blocksy-collection-tabs-{{ section.id }} .tab-collection-prod-card-wrapper{
+      height:auto;
+    }
+    .blocksy-header-arrow-div-coll-tab{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      position: relative;
+    }
+    .tab-swiper-button-custom {
+      border: 1px solid #E6E6E6;
+      height: 50px !important;
+      width: 50px !important;
+      border-radius: 50% !important;
+      color:var(--tab-arrow-color) !important;
+      background-color: var(--tab-arrow-bg-color) !important;
+      display:flex !important;
+      position:static !important;
+    }
+    .tab-swiper-button-custom:after{
+      font-family: swiper-icons;
+      font-size: 14px !important;
+      font-weight:600;
+      text-transform: none !important;
+      letter-spacing: 0;
+      font-variant: initial;
+      line-height: 1;
+      color:var(--coll-slider-arrow-color);
+    }
+    .tab-pagination-{{ section.id }} .swiper-pagination-bullet-active {
+      opacity: var(--swiper-pagination-bullet-opacity, 1);
+      background: var(--swiper-pagination-color, var(--tab-pagination-color)) !important;
+    }
+    .coll-tab-product-info{
+      margin:2rem;
+    }
+
+    .coll-tab-product-info .coll-tab-product-vendor{
+      font-size:var(--coll-tab-product-vendor-size);
+      font-weight:400;
+      color:var(--coll-tab-product-vendor-color);
+      display: inline-block;
+      position: relative;
+     }
+     /*effect-underline*/
+     .coll-tab-product-info .coll-tab-product-vendor:after {
+       content: '';
+       position: absolute;
+       left: 0;
+       height: 1em;
+       width: 100%;
+       border-bottom: 1px solid;
+       margin-top: 8px;
+       opacity: 0;
+       -webkit-transition: opacity 0.35s, -webkit-transform 0.35s;
+       transition: opacity 0.35s ease-in-out, transform 0.35s ease-in-out;
+       -webkit-transform: scale(0,1);
+       transform: scale(0,1);
+     }
+
+     .coll-tab-product-info .coll-tab-product-vendor:hover:after {
+       opacity: 1;
+       -webkit-transform: scale(1);
+       transform: scale(1);
+     }
+      .coll-tab-product-info .coll-tab-product-title{
+        font-size:var(--coll-tab-product-title-size);
+        font-weight:400;
+        margin:0.5rem 0rem;
+        color:var(--coll-tab-product-title-color);
+        position: relative;
+      }
+      .coll-tab-product-price-div{
+       display: flex;
+      justify-content: space-between;
+      align-items: center;
+      }
+     .coll-tab-product-info .coll-tab-product-title:after {
+       content: '';
+       position: absolute;
+       left: 0;
+       display: inline-block;
+       height: 1em;
+       width: 100%;
+       border-bottom: 1px solid;
+       margin-top: 8px;
+       opacity: 0;
+       -webkit-transition: opacity 0.35s, -webkit-transform 0.35s;
+       transition: opacity 0.35s ease-in-out, transform 0.35s ease-in-out;
+       -webkit-transform: scale(0,1);
+       transform: scale(0,1);
+     }
+
+     .coll-tab-product-info .coll-tab-product-title:hover:after {
+       opacity: 1;
+       -webkit-transform: scale(1);
+       transform: scale(1);
+     }
+    .coll-tab-product-price-div .tab-product-price{
+      font-size:var(--tab-product-price-size);
+      color:var(--tab-product-price-color);
+      font-weight:400;
+    }
+    .tab-collection-prod-card-wrapper {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .blocksy-coll-tab-content.active .tab-collection-prod-card-wrapper {
+      animation: blocksyFadeUp 0.66s ease-in-out forwards;
+      animation-delay: calc(var(--i, 0) * 80ms);
+    }
+
+    @keyframes blocksyFadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .coll-tab-product-swatches {
+      display: flex;
+      gap: 6px;
+      margin: 0.8rem 0rem;
+      align-items: center;
+    }
+
+    .coll-tab-variant-swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid #ddd;
+      padding: 0;
+      background: none;
+      cursor: pointer;
+    }
+
+    .coll-tab-variant-swatch img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .variant-more {
+      font-size: 12px;
+      color: #555;
+    }
+
+
+  @media screen and (max-width:990px){
+    .coll-tab-product-info {
+      flex-wrap:wrap;
+      gap: 0px;
+    }
+  }
+  {% comment %}  {% endcomment %}
+   @media screen and (max-width:760px){
+    .blocksy-collection-tabs-{{ section.id }} .blocksy-coll-tabs-header h2 {
+      text-align:center;
+    }
+    .blocksy-header-arrow-div-coll-tab {
+      display:none;
+    }
+    .blocksy-collection-tabs-{{ section.id }} .blocksy-coll-tab-buttons{
+      margin:0 auto;
+    }
+  }
+
+  @media screen and (max-width:520px){
+    .blocksy-collection-tabs-{{ section.id }} .blocksy-coll-tab-buttons{
+      flex: 1 1 auto;
+      min-width: 0;
+      max-width: 100%;
+      display: flex;
+      justify-content: flex-start !important;
+      flex-wrap: nowrap !important;
+      gap: 10px;
+      overflow-x: auto !important;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding: 0 12px;
+      scrollbar-width: none;
+    }
+    .blocksy-collection-tabs-{{ section.id }} .blocksy-coll-tab-buttons::-webkit-scrollbar{
+      display: none;
+    }
+
+    /* Buttons should not shrink */
+    .blocksy-collection-tabs-{{ section.id }} .blocksy-coll-tab-buttons button{
+      flex: 0 0 auto;
+      white-space: nowrap;
+      height: auto;
+      line-height: 1.4;
+    }
+    .coll-tab-product-info .coll-tab-product-title{
+      font-size:1.5rem;
+    }
+    .coll-tab-product-price-div .tab-product-price{
+      font-size:1.4rem;
+    }
+    .coll-tab-product-info .coll-tab-product-vendor{
+      font-size:1rem;
+    }
+
+  }
+</style>
+
+<div
+  class="blocksy-collection-tabs-{{ section.id }}"
+  style="
+    --tab-section-padding-top:{{ section.settings.padding_top }}px;
+    --tab-section-padding-bottom:{{section.settings.padding_bottom }}px;
+    --tab-section-heading-size:{{ section.settings.tab-heading-size }}px;
+    --tab-section-heading-color:{{ section.settings.heading_color }};
+    --tab-text-size:{{ section.settings.tab-text-font-size }}px;
+    --tab-text-color:{{ section.settings.tab_color }};
+    --tab-background-color:{{ section.settings.tab_bg }};
+    --tab-active-bg-color:{{ section.settings.tab_active_bg }};
+    --tab-blocksy-coll-tab-product-card-border-radius:{{ section.settings.tab-product-borde-radius }}px;
+    --tab-blocksy-coll-tab-product-card-bg:{{ section.settings.tab_product_bg_color }};
+    --tab-active-text-color:{{ section.settings.tab_active_color }};
+    --coll-tab-product-vendor-size:{{ section.settings.product-vendor-size }}px;
+    --coll-tab-product-vendor-color:{{ section.settings.product-vendor-color }};
+    --tab-product-bg-color:{{ section.settings.tab_product_bg_color}};
+    --coll-tab-product-title-size:{{ section.settings.product-title-size }}px;
+    --coll-tab-product-title-color:{{ section.settings.product-title-color }};
+    --tab-product-price-size:{{section.settings.product-price-size }}px;
+    --tab-product-price-color:{{ section.settings.product-price-color }};
+    --tab-arrow-color:{{section.settings.tab_arrow_color }};
+    --tab-arrow-bg-color:{{section.settings.tab_arrow_bg_color }};
+    --tab-pagination-color:{{ section.settings.tab_pagination_color }};
+    --tab-quick-view-bg:{{ section.settings.quickview_bg }};
+  "
+>
+  <div class="page-width container">
+    {% if section.settings.heading != blank %}
+      <div class="blocksy-coll-tabs-header">
+        <h2>{{ section.settings.heading }}</h2>
+      </div>
+    {% endif %}
+    <div class="blocksy-coll-tab-btn-arrow">
+      <div class="blocksy-coll-tab-buttons">
+        {% for block in section.blocks %}
+          <button
+            class="btn-6 {% if forloop.first %}active{% endif %}"
+            data-tab="tab-{{ section.id }}-{{ block.id }}"
+          >
+            {% if block.settings.custom_tab_name != blank %}
+              {{ block.settings.custom_tab_name }}
+            {% else %}
+              {{ block.settings.collection.title }}
+            {% endif %}
+            <span> </span>
+          </button>
+        {% endfor %}
+      </div>
+
+      {% if section.settings.show_arrows %}
+        <div class="blocksy-header-arrow-div-coll-tab">
+          <div class="swiper-button-prev tab-swiper-btn-prev-{{ section.id }} tab-swiper-button-custom"></div>
+          <div class="swiper-button-next tab-swiper-btn-next-{{ section.id }} tab-swiper-button-custom"></div>
+        </div>
+      {% endif %}
+    </div>
+
+    {% for block in section.blocks %}
+      <div
+        class="blocksy-coll-tab-content {% if forloop.first %}active{% endif %}"
+        id="tab-{{ section.id }}-{{ block.id }}"
+      >
+        <div class="swiper collection-swiper-{{ block.id }}">
+          <div class="swiper-wrapper tab-collection-{{ section.id }}">
+            {% assign collection_handle = block.settings.collection %}
+            {% assign collection_obj = collections[collection_handle] %}
+            {% comment %} if {% endcomment %}
+            {% if collection_obj != blank %}
+              {% for product in collection_obj.products %}
+                <div class="swiper-slide">
+                  <div class="tab-collection-prod-card-wrapper" style="--i: {{ forloop.index0 }};">
+                    <div class="blocksy-coll-tab-product-card">
+                      <div class="coll-tab-product-image-wrapper">
+                        <a href="{{ product.url }}">
+                          {% comment %}  {% endcomment %}
+                          {% if product.images.size > 1 %}
+                            {{ product.featured_image | image_url: width: 600 | image_tag: class: 'primary-image' }}
+                            {{ product.images[1] | image_url: width: 600 | image_tag: class: 'secondary-image' }}
+                          {% else %}
+                            {{ product.featured_image | image_url: width: 600 | image_tag }}
+                          {% endif %}
+                        </a>
+                      </div>
+                      {% if product.metafields.custom.is_new == true %}
+                        <span class="coll-tab-badge-span">New</span>
+                      {% endif %}
+
+                      <span class="tab-product-rating-span">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="11" viewBox="0 0 12 11" fill="none">
+                          <path d="M6 0V8.635L2.292 11L3.48 6.87L0 4.202L4.443 4.015L6 0ZM6 0V8.635L9.708 11L8.52 6.87L12 4.202L7.557 4.015L6 0Z" fill="#FAC12E"/>
+                        </svg>
+
+                        {{ product.metafields.custom.product_rating }}
+                      </span>
+
+                      {% form 'product', product %}
+                        <input type="hidden" name="quantity" value="1">
+                        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                        <button type="submit" class="tab-quick-view-btn">
+                          <svg
+                            fill="#ffffff"
+                            width="800px"
+                            height="800px"
+                            viewBox="0 0 1024 1024"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path d="M515.472 321.408c-106.032 0-192 85.968-192 192 0 106.016 85.968 192 192 192s192-85.968 192-192-85.968-192-192-192zm0 320c-70.576 0-129.473-58.816-129.473-129.393s57.424-128 128-128c70.592 0 128 57.424 128 128s-55.935 129.393-126.527 129.393zm508.208-136.832c-.368-1.616-.207-3.325-.688-4.91-.208-.671-.624-1.055-.864-1.647-.336-.912-.256-1.984-.72-2.864-93.072-213.104-293.663-335.76-507.423-335.76S95.617 281.827 2.497 494.947c-.4.897-.336 1.824-.657 2.849-.223.624-.687.975-.895 1.567-.496 1.616-.304 3.296-.608 4.928-.591 2.88-1.135 5.68-1.135 8.592 0 2.944.544 5.664 1.135 8.591.32 1.6.113 3.344.609 4.88.208.72.672 1.024.895 1.68.336.88.256 1.968.656 2.848 93.136 213.056 295.744 333.712 509.504 333.712 213.776 0 416.336-120.4 509.44-333.505.464-.912.369-1.872.72-2.88.224-.56.655-.976.848-1.6.496-1.568.336-3.28.687-4.912.56-2.864 1.088-5.664 1.088-8.624 0-2.816-.528-5.6-1.104-8.497zM512 800.595c-181.296 0-359.743-95.568-447.423-287.681 86.848-191.472 267.68-289.504 449.424-289.504 181.68 0 358.496 98.144 445.376 289.712C872.561 704.53 693.744 800.595 512 800.595z"/>
+                          </svg>
+                        </button>
+                      {% endform %}
+                      <div class="coll-tab-product-info">
+                        <p class="coll-tab-product-vendor">{{ product.vendor }}</p>
+
+                        <div class="coll-tab-product-price-div">
+                          <p class="coll-tab-product-title">{{ product.title }}</p>
+                          <h4 class="tab-product-price">{{ product.price | money }}</h4>
+                        </div>
+                        {% if product.variants.size > 1 %}
+                          <div class="coll-tab-product-swatches">
+                            {% assign swatch_limit = 4 %}
+                            {% for variant in product.variants limit: swatch_limit %}
+                              {% if variant.featured_image %}
+                                <button
+                                  class="coll-tab-variant-swatch"
+                                  type="button"
+                                  data-variant-image="{{ variant.featured_image | image_url: width: 600 }}"
+                                  data-variant-id="{{ variant.id }}"
+                                  data-variant-price="{{ variant.price | money }}"
+                                  aria-label="{{ variant.title }}"
+                                >
+                                  {{ variant.featured_image | image_url: width: 50 | image_tag }}
+                                </button>
+                              {% endif %}
+                            {% endfor %}
+
+                            {% if product.variants.size > swatch_limit %}
+                              <span class="variant-more">+{{ product.variants.size | minus: swatch_limit }}</span>
+                            {% endif %}
+                          </div>
+                        {% endif %}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              {% endfor %}
+            {% else %}
+              {% comment %}Placeholders {% endcomment %}
+              {% for i in (1..8) %}
+                <div class="swiper-slide">
+                  <div class="tab-collection-prod-card-wrapper" style="--i: {{ forloop.index0 }};">
+                    <div class="blocksy-coll-tab-product-card">
+                      <div class="coll-tab-product-image-wrapper">
+                        <a href="{{ product.url }}">
+                          {% assign placeholder_index = forloop.index %}
+                          {% if placeholder_index == 7 %}
+                            {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                          {% elsif placeholder_index == 8 %}
+                            {{ 'product-2' | placeholder_svg_tag: 'placeholder-svg' }}
+                          {% else %}
+                            {{ 'product-' | append: placeholder_index | placeholder_svg_tag: 'placeholder-svg' }}
+                          {% endif %}
+                        </a>
+                      </div>
+                      {% if product.metafields.custom.is_new == true %}
+                        <span class="coll-tab-badge-span">New</span>
+                      {% endif %}
+                      <button type="submit" class="tab-quick-view-btn">
+                        <svg
+                          fill="#ffffff"
+                          width="800px"
+                          height="800px"
+                          viewBox="0 0 1024 1024"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path d="M515.472 321.408c-106.032 0-192 85.968-192 192 0 106.016 85.968 192 192 192s192-85.968 192-192-85.968-192-192-192zm0 320c-70.576 0-129.473-58.816-129.473-129.393s57.424-128 128-128c70.592 0 128 57.424 128 128s-55.935 129.393-126.527 129.393zm508.208-136.832c-.368-1.616-.207-3.325-.688-4.91-.208-.671-.624-1.055-.864-1.647-.336-.912-.256-1.984-.72-2.864-93.072-213.104-293.663-335.76-507.423-335.76S95.617 281.827 2.497 494.947c-.4.897-.336 1.824-.657 2.849-.223.624-.687.975-.895 1.567-.496 1.616-.304 3.296-.608 4.928-.591 2.88-1.135 5.68-1.135 8.592 0 2.944.544 5.664 1.135 8.591.32 1.6.113 3.344.609 4.88.208.72.672 1.024.895 1.68.336.88.256 1.968.656 2.848 93.136 213.056 295.744 333.712 509.504 333.712 213.776 0 416.336-120.4 509.44-333.505.464-.912.369-1.872.72-2.88.224-.56.655-.976.848-1.6.496-1.568.336-3.28.687-4.912.56-2.864 1.088-5.664 1.088-8.624 0-2.816-.528-5.6-1.104-8.497zM512 800.595c-181.296 0-359.743-95.568-447.423-287.681 86.848-191.472 267.68-289.504 449.424-289.504 181.68 0 358.496 98.144 445.376 289.712C872.561 704.53 693.744 800.595 512 800.595z"/>
+                        </svg>
+                      </button>
+
+                      <div class="coll-tab-product-info">
+                        <p class="coll-tab-product-vendor">Vendor</p>
+
+                        <div class="coll-tab-product-price-div">
+                          <p class="coll-tab-product-title">Product Title</p>
+                          <h4 class="tab-product-price">Price</h4>
+                        </div>
+                        {% if product.variants.size > 1 %}
+                          <div class="coll-tab-product-swatches">
+                            {% assign swatch_limit = 4 %}
+                            {% for variant in product.variants limit: swatch_limit %}
+                              {% if variant.featured_image %}
+                                <button
+                                  class="coll-tab-variant-swatch"
+                                  type="button"
+                                  data-variant-image="{{ variant.featured_image | image_url: width: 600 }}"
+                                  data-variant-id="{{ variant.id }}"
+                                  aria-label="{{ variant.title }}"
+                                >
+                                  {{ 'collection-1' | placeholder_svg_tag: 'placeholder-img' }}
+                                </button>
+                              {% endif %}
+                            {% endfor %}
+
+                            {% if product.variants.size > swatch_limit %}
+                              <span class="variant-more">+{{ product.variants.size | minus: swatch_limit }}</span>
+                            {% endif %}
+                          </div>
+                        {% endif %}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              {% endfor %}
+            {% endif %}
+            {% comment %}  {% endcomment %}
+          </div>
+          {% if section.settings.show_dots %}
+            <div class="swiper-pagination tab-pagination-{{ section.id }}"></div>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function(){
+      // Tab switching
+      document.querySelectorAll('.blocksy-collection-tabs-{{ section.id }} .blocksy-coll-tab-buttons button').forEach(btn => {
+        btn.addEventListener('click', function(){
+          const parent = btn.closest('.blocksy-collection-tabs-{{ section.id }}');
+          parent.querySelectorAll('.blocksy-coll-tab-buttons button').forEach(b => b.classList.remove('active'));
+          parent.querySelectorAll('.blocksy-coll-tab-content').forEach(tc => tc.classList.remove('active'));
+
+          btn.classList.add('active');
+          parent.querySelector('#' + btn.dataset.tab).classList.add('active');
+        });
+      });
+
+      // Init Swipers
+      {% for block in section.blocks %}
+        new Swiper('.collection-swiper-{{ block.id }}', {
+          slidesPerView: 4,
+          spaceBetween: 20,
+          navigation: {
+            nextEl: '.tab-swiper-btn-next-{{ section.id }}',
+            prevEl: '.tab-swiper-btn-prev-{{ section.id }}',
+          },
+          pagination: {
+            el: '.collection-swiper-{{ block.id }} .swiper-pagination',
+            clickable: true,
+          },
+          autoplay: {{ section.settings.autoplay | json }},
+          breakpoints: {
+            1024:{
+                slidesPerView: {{ section.settings.desktop_per_view}},
+                spaceBetween: 20,
+            },
+            768: {
+               slidesPerView: {{ section.settings.tablet_per_view }},
+               spaceBetween: 20,
+            },
+            480:{
+              slidesPerView:2,
+              spaceBetween: 20,
+            },
+            320: {
+              slidesPerView: {{ section.settings.mobile_per_view }},
+              spaceBetween: 20,
+            }
+          }
+        });
+      {% endfor %}
+  {% comment %}  {% endcomment %}
+   document.addEventListener('click', function(e){
+        const swatch = e.target.closest('.coll-tab-variant-swatch');
+        if (!swatch) return;
+
+        const newUrl = swatch.getAttribute('data-variant-image');
+        const newPrice = swatch.getAttribute('data-variant-price');
+        const card   = swatch.closest('.blocksy-coll-tab-product-card');
+        if (!card || !newUrl) return;
+
+        // Find images in this card (primary, secondary, or fallback)
+        const targets = [
+          card.querySelector('img.primary-image'),
+          card.querySelector('img.secondary-image'),
+          card.querySelector('.coll-tab-product-image-wrapper img') // fallback if no classes
+        ].filter(Boolean);
+
+        // Force the browser to use the new URL even with srcset/lazy attrs
+        targets.forEach(function(img){
+          if (!img) return;
+          img.removeAttribute('srcset');
+          img.removeAttribute('sizes');
+          if (img.dataset) {
+            if (img.dataset.src)    delete img.dataset.src;
+            if (img.dataset.srcset) delete img.dataset.srcset;
+            if (img.dataset.widths) delete img.dataset.widths;
+          }
+          img.loading = 'eager';
+          img.src = newUrl;
+        });
+
+        // Optional: update the form's variant id so add-to-cart uses this variant
+        const idInput = card.querySelector('input[name="id"]');
+        const varId   = swatch.getAttribute('data-variant-id');
+        if (idInput && varId) idInput.value = varId;
+
+        // --- Update price ---
+        const priceEl = card.querySelector('.tab-product-price');
+        if (priceEl && newPrice) {
+          priceEl.textContent = newPrice;
+        }
+
+        // Visual active state for swatches
+        card.querySelectorAll('.coll-tab-variant-swatch').forEach(el => el.classList.remove('is-active'));
+        swatch.classList.add('is-active');
+      });
+      {% comment %}  {% endcomment %}
+    });
+</script>
+
+{% schema %}
+{
+  "name": "Blocksy • Collection Tabs",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "number",
+      "id": "tab-heading-size",
+      "label": "Heading size",
+      "default": 20
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Tab Button Setting"
+    },
+    {
+      "type": "number",
+      "id": "tab-text-font-size",
+      "label": "Tab text size",
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "tab_bg",
+      "label": "Tab Background",
+      "default": "#f2f2f2"
+    },
+    {
+      "type": "color",
+      "id": "tab_color",
+      "label": "Tab Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "tab_active_bg",
+      "label": "Active Tab Background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "tab_active_color",
+      "label": "Active Tab Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Product setting"
+    },
+    {
+      "type": "select",
+      "id": "tab-block-image_aspect",
+      "label": "Image Height",
+      "default": "square",
+      "options": [
+        { "value": "adapt", "label": "Adapt to image" },
+        { "value": "square", "label": "Square" },
+        { "value": "portrait", "label": "Portrait" }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "tab_product_bg_color",
+      "label": "Background Color",
+      "default": "#f6f6f6"
+    },
+    {
+      "type": "range",
+      "id": "tab-product-borde-radius",
+      "label": "Border-radius",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "product-vendor-size",
+      "label": "Product Vendor size",
+      "default": 12
+    },
+    {
+      "type": "color",
+      "id": "product-vendor-color",
+      "label": "Product Vendor color",
+      "default": "#000000"
+    },
+    {
+      "type": "number",
+      "id": "product-title-size",
+      "label": "Product title size",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "product-title-color",
+      "label": "Product title color",
+      "default": "#000000"
+    },
+    {
+      "type": "number",
+      "id": "product-price-size",
+      "label": "Price size",
+      "default": 17
+    },
+    {
+      "type": "color",
+      "id": "product-price-color",
+      "label": "Product price color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "quickview_bg",
+      "label": "Quick View Background",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Slider Settings"
+    },
+    {
+      "type": "range",
+      "id": "desktop_per_view",
+      "label": "Products per view (Desktop)",
+      "min": 4,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "tablet_per_view",
+      "label": "Products per view (Tablet)",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "mobile_per_view",
+      "label": "Products per view (Mobile)",
+      "min": 1,
+      "max": 3,
+      "default": 1
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "Show Navigation Arrows",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "tab_arrow_color",
+      "label": "Arrow color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "tab_arrow_bg_color",
+      "label": "Arrow background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dots",
+      "label": "Show Pagination Dots",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "tab_pagination_color",
+      "label": "Pagination color",
+      "default": "#000000"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Enable Autoplay",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection_tab",
+      "name": "Collection Tab",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Choose Collection"
+        },
+        {
+          "type": "text",
+          "id": "custom_tab_name",
+          "label": "Custom Tab Name"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blocksy • Collection Tabs",
+      "blocks": [{ "type": "collection_tab" }, { "type": "collection_tab" }, { "type": "collection_tab" }]
+    }
+  ]
+}
+{% endschema %}
