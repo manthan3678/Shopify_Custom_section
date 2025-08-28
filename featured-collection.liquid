@@ -1,0 +1,471 @@
+{% style %}
+  .blocksy-featured-collection-{{ section.id }} {
+    padding-top: {{ section.settings.pad_top }}px;
+    padding-bottom: {{ section.settings.pad_bottom }}px;
+  }
+
+  .blocksy-featured-collection-{{ section.id }} .blocksy-featured-coll-heading {
+    text-align: center;
+    font-size: var(--featured-coll-heading-size);
+    font-weight:400;
+    color: var(--featured-coll-heading-color);
+    margin-bottom: 32px;
+  }
+
+  .blocksy-featured-collection-{{ section.id }} .blocksy-featured-coll-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--featured-coll-gap);
+  }
+  .blocksy-featured-collection-{{ section.id }} .blocksy-featured-coll-products{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .blocksy-featured-collection-{{ section.id }} .blocksy-inner-coll-products{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:var(--featured-coll-gap);
+  }
+
+  .blocksy-featured-collection-{{ section.id }}.alignment-left .blocksy-featured-coll-products { order: 2; }
+  .blocksy-featured-collection-{{ section.id }}.alignment-left .blocksy-featured-coll-image { order: 1; }
+  .blocksy-featured-collection-{{ section.id }}.alignment-right .blocksy-featured-coll-products { order: 1; }
+  .blocksy-featured-collection-{{ section.id }}.alignment-right .blocksy-featured-coll-image { order: 2; }
+
+  .blocksy-featured-collection-{{ section.id }} .blocksy-featured-coll-cards {
+    background-color:var(--featured-coll-product-background);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-width:auto; /* Full width on mobile slider */
+    scroll-snap-align: start;
+  }
+
+  .blocksy-featured-collection-{{ section.id }} .blocksy-featured-coll-media {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: {% if section.settings.featured-coll-product-image_aspect == "square" %}1/1{% elsif section.settings.featured-coll-product-image_aspect == "portrait" %}2/3{% else %}auto{% endif %};
+  }
+  .blocksy-featured-collection-{{ section.id }} .blocksy-featured-coll-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .blocksy-featured-collection-{{ section.id }} .blocksy-featured-coll-meta {
+    padding: 12px;
+    text-align:center;
+  }
+  .blocksy-featured-collection-{{ section.id }} .featured-coll-title {
+    font-size: var(--featured-coll-title-size);
+    color: var(--featured-coll-title-color);
+    margin-bottom: 6px;
+  }
+  .blocksy-featured-collection-{{ section.id }} .featured-coll-price {
+    font-size: var(--featured-coll-price-size);
+    color: var(--featured-coll-price-color);
+    font-weight: 600;
+  }
+
+  .blocksy-featured-collection-{{ section.id }} .blocksy-featured-coll-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    aspect-ratio: {% if section.settings.featured-coll-image_aspect == "square" %}1/1{% elsif section.settings.featured-coll-image_aspect == "portrait" %}2/3{% else %}auto{% endif %};
+  }
+  .blocksy-featured-collection-{{ section.id }} .blocksy-featured-coll-image .placeholder-img, .blocksy-featured-collection-{{ section.id }} .blocksy-featured-coll-cards .placeholder-img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background-color:#f6f6f6;
+  }
+
+  .blocksy-featured-collection-{{ section.id }} .featured-coll-cta {
+    text-align: center;
+    margin-top: 30px;
+  }
+  .blocksy-featured-collection-{{ section.id }} .featured-coll-btn {
+    display: inline-block;
+    padding: 12px 20px;
+    background-color: var(--featured-coll-btn-bg);
+    color: var(--featured-coll-btn-text);
+    font-weight: 600;
+    text-decoration:none;
+    transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out;
+  }
+  .blocksy-featured-collection-{{ section.id }} .featured-coll-btn:hover{
+    background-color: var(--featured-coll-btn-hover-bg);
+    color: var(--featured-coll-btn-hover-text);
+  }
+  @media screen and (max-width:1024px){
+      .blocksy-featured-collection-{{ section.id }} .blocksy-featured-coll-heading {
+          text-align: center;
+          font-size:var(--featured-coll-heading-tablet-size);
+          margin-bottom: 28px;
+      }
+      .blocksy-featured-collection-{{ section.id }} .featured-coll-title {
+        font-size: var(--featured-coll-title-tablet-size);
+      }
+      .blocksy-featured-collection-{{ section.id }} .featured-coll-price {
+        font-size: var(--featured-coll-price-tablet-size);
+      }
+      .blocksy-featured-collection-{{ section.id }} .blocksy-inner-coll-products{
+        gap:2.4rem;
+      }
+  }
+  @media (max-width: 900px) {
+      .blocksy-featured-collection-{{ section.id }} .blocksy-featured-coll-wrapper{
+        grid-template-columns: 1fr;
+      }
+      .blocksy-featured-collection-{{ section.id }} .featured-coll-title {
+        font-size: var(--featured-coll-title-size);
+      }
+      .blocksy-featured-collection-{{ section.id }} .featured-coll-price {
+        font-size: var(--featured-coll-price-size);
+      }
+      .blocksy-featured-collection-{{ section.id }} .blocksy-inner-coll-products{
+        gap:3rem;
+      }
+  }
+  @media (max-width:500px){
+      .blocksy-inner-coll-products{
+        display: flex;
+        white-space: nowrap;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+      }
+      .blocksy-inner-coll-products::-webkit-scrollbar {
+        display: none;
+      }
+      .blocksy-featured-coll-cards{
+        scroll-snap-align: start;
+        white-space: normal;
+      }
+      .blocksy-featured-collection-{{ section.id }} .blocksy-featured-coll-meta{
+        padding:1rem 0.8rem;
+      }
+      .blocksy-featured-collection-{{ section.id }} .blocksy-featured-coll-heading {
+          text-align: center;
+          font-size:var(--featured-coll-heading-mobile-size);
+          margin-bottom: 28px;
+      }
+      .blocksy-featured-collection-{{ section.id }} .featured-coll-title {
+        font-size: var(--featured-coll-title-mobile-size);
+      }
+      .blocksy-featured-collection-{{ section.id }} .featured-coll-price {
+        font-size: var(--featured-coll-price-mobile-size);
+      }
+      .blocksy-featured-collection-{{ section.id }} .blocksy-inner-coll-products{
+        gap:2rem;
+      }
+      .blocksy-featured-collection-{{ section.id }} .featured-coll-btn {
+        display: inline-block;
+        padding: 8px 16px;
+        font-size:1.29rem;
+        text-decoration:none;
+        transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out;
+      }
+  }
+{% endstyle %}
+{% liquid
+  assign the_collection = collections[section.settings.collection]
+%}
+
+<section
+  class="blocksy-featured-collection-{{ section.id }} alignment-{{ section.settings.image_alignment }}"
+  style="
+    --featured-coll-gap:{{ section.settings.featured-coll-gap }}px;
+    --featured-coll-product-background:{{ section.settings.featured-coll-product-bg }};
+    --featured-coll-heading-size: {{ section.settings.heading_size }}px;
+    --featured-coll-heading-tablet-size:{{ section.settings.heading_size | minus: 8 }}px;
+    --featured-coll-heading-mobile-size:{{ section.settings.heading_size | minus: 11 }}px;
+    --featured-coll-heading-color: {{ section.settings.heading_color }};
+    --featured-coll-title-size: {{ section.settings.product_title_size }}px;
+    --featured-coll-title-tablet-size: {{ section.settings.product_title_size | minus: 3 }}px;
+    --featured-coll-title-mobile-size: {{ section.settings.product_title_size | minus: 4 }}px;
+    --featured-coll-title-color: {{ section.settings.product_title_color }};
+    --featured-coll-price-size: {{ section.settings.price_size }}px;
+    --featured-coll-price-tablet-size: {{ section.settings.price_size | minus: 3}}px;
+    --featured-coll-price-mobile-size: {{ section.settings.price_size | minus: 4}}px;
+    --featured-coll-price-color: {{ section.settings.price_color }};
+    --featured-coll-btn-text: {{ section.settings.button_text_color }};
+    --featured-coll-btn-bg: {{ section.settings.button_bg_color }};
+    --featured-coll-btn-hover-text:{{ section.settings.button_hover_text }};
+    --featured-coll-btn-hover-bg:{{ section.settings.button_hover_bg_color }};
+  "
+>
+  <div class="page-width container">
+    <div class="blocksy-featured-coll-wrapper">
+      <div class="blocksy-featured-coll-products">
+        {%- comment -%} Heading {%- endcomment -%}
+        {% assign display_heading = section.settings.custom_heading %}
+        {% if display_heading == blank and the_collection %}
+          {% assign display_heading = the_collection.title %}
+        {% endif %}
+        {% if display_heading %}
+          <h2 class="blocksy-featured-coll-heading">{{ display_heading }}</h2>
+        {% endif %}
+
+        {% if the_collection %}
+          {% assign product_count = the_collection.products_count | plus: 0 %}
+          {% if product_count > 0 %}
+            <div class="blocksy-inner-coll-products">
+              {% for product in the_collection.products limit: 2 %}
+                <div class="blocksy-featured-coll-cards">
+                  <a href="{{ product.url }}" class="blocksy-featured-coll-media">
+                    {% if product.featured_media %}
+                      {{
+                        product.featured_media
+                        | image_url: width: 800
+                        | image_tag: loading: 'lazy', alt: product.title
+                      }}
+                    {% else %}
+                      {{ 'product-1' | placeholder_svg_tag: 'placeholder-img' }}
+                    {% endif %}
+                  </a>
+                  <div class="blocksy-featured-coll-meta">
+                    <p class="featured-coll-title">{{ product.title }}</p>
+                    <h4 class="featured-coll-price">{{ product.price | money }}</h4>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <div class="blocksy-inner-coll-products">
+              {% for i in (1..2) %}
+                <div class="blocksy-featured-coll-cards">
+                  <div class="blocksy-featured-coll-media">
+                    {{ 'product-1' | placeholder_svg_tag: 'placeholder-img' }}
+                  </div>
+                  <div class="blocksy-featured-coll-meta">
+                    <h3 class="featured-coll-title">Product Title</h3>
+                    <span class="featured-coll-price">{{ 4000 | money }}</span>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endif %}
+
+        <!-- CTA Button -->
+        {% assign btn_url = section.settings.button_url %}
+        {% if btn_url == blank and the_collection %}
+          {% assign btn_url = the_collection.url %}
+        {% endif %}
+        {% if section.settings.button_label != blank and btn_url %}
+          <div class="featured-coll-cta">
+            <a
+              href="{{ btn_url }}"
+              class="featured-coll-btn"
+              {% if section.settings.button_newtab %}
+                target="_blank" rel="noopener"
+              {% endif %}
+            >
+              {{ section.settings.button_label }}
+            </a>
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Side Image -->
+      <div class="blocksy-featured-coll-image">
+        {% if section.settings.side_image != blank %}
+          {{ section.settings.side_image | image_url: width: 1400 | image_tag: loading: 'lazy', alt: display_heading }}
+        {% else %}
+          {{ 'collection-1' | placeholder_svg_tag: 'placeholder-img' }}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Blocksy • Collection",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "text",
+      "id": "custom_heading",
+      "label": "Custom heading",
+      "default": "Permanent Jewelry"
+    },
+    {
+      "type": "image_picker",
+      "id": "side_image",
+      "label": "Side image"
+    },
+    {
+      "type": "select",
+      "id": "image_alignment",
+      "label": "Image alignment",
+      "default": "right",
+      "options": [
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "featured-coll-image_aspect",
+      "label": "Image Height",
+      "default": "adapt",
+      "options": [
+        { "value": "adapt", "label": "Adapt to image" },
+        { "value": "square", "label": "Square" },
+        { "value": "portrait", "label": "Portrait" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "featured-coll-gap",
+      "label": "Gap",
+      "min": 10,
+      "max": 100,
+      "unit": "px",
+      "step": 2,
+      "default": 30
+    },
+    {
+      "type": "color",
+      "id": "featured-coll-product-bg",
+      "label": "Product backround color",
+      "default": "#f6f6f6"
+    },
+    {
+      "type": "select",
+      "id": "featured-coll-product-image_aspect",
+      "label": "Product Image Height",
+      "default": "adapt",
+      "options": [
+        { "value": "adapt", "label": "Adapt to image" },
+        { "value": "square", "label": "Square" },
+        { "value": "portrait", "label": "Portrait" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "number",
+      "id": "heading_size",
+      "label": "Heading size",
+      "default": 40
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#000000"
+    },
+    {
+      "type": "number",
+      "id": "product_title_size",
+      "label": "Product title size",
+      "default": 18
+    },
+    {
+      "type": "color",
+      "id": "product_title_color",
+      "label": "Product title color",
+      "default": "#000000"
+    },
+    {
+      "type": "number",
+      "id": "price_size",
+      "label": "Price size",
+      "default": 18
+    },
+    {
+      "type": "color",
+      "id": "price_color",
+      "label": "Price color",
+      "default": "#000000"
+    },
+
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "+ See All Products"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "checkbox",
+      "id": "button_newtab",
+      "label": "Open in new tab",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Button background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_text",
+      "label": "Button Hover text color"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_bg_color",
+      "label": "Button Hover background"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "pad_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "pad_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blocksy • Featured Collection"
+    }
+  ]
+}
+{% endschema %}
