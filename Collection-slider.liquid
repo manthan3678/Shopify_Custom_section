@@ -1,0 +1,540 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+{% style %}
+  .blocksy-collection-slider-{{ section.id }} {
+    padding-top:var(--coll-slider-padding-top);
+    padding-bottom:var(--coll-slider-padding-bottom);
+  }
+  .blocksy-coll-slider-header{
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction:var(--blocksy-coll-slider-heading-alignment);
+  }
+  .blocksy-header-arrow-div{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    position: relative;
+  }
+  .blocksy-coll-slider-heading {
+    margin-bottom: 25px;
+    font-size:var(--blocksy-coll-slider-heading-font-size);
+    color: var(--blocksy-coll-slider-heading-font-color);
+  }
+  .blocksy-coll-slider-swiper-{{ section.id }} .swiper-slide {
+    text-align: center;
+  }
+  .blocksy-coll-slider-block-cards {
+    position: relative;
+    overflow: hidden;
+  }
+  .blocksy-coll-slider-img-wrapper{
+    position:relative;
+    overflow:hidden;
+  }
+  .blocksy-coll-slider-swiper-{{ section.id }} .blocksy-coll-slider-img-wrapper img{
+    width:100%;
+    display:block;
+    object-fit:cover;
+    border-radius: var(--coll-slider-block-border-radius);
+    aspect-ratio: {% if section.settings.coll-slider-block-image_aspect == "square" %}1/1; {% elsif section.settings.coll-slider-block-image_aspect == "portrait"%}3/4;{% else %}auto;{% endif %}
+  }
+  .blocksy-coll-slider-swiper-{{ section.id }} .blocksy-coll-slider-img-wrapper .placeholder-img{
+    height:100%;
+    width:100%;
+    object-fit:cover;
+    object-position:center;
+    background-color:#f8f8f8;
+  }
+  .blocksy-coll-slider-overlay{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(255,255,255,.3);
+    opacity:0;
+    transition:.5s ease-in-out;
+  }
+  .blocksy-coll-slider-img-wrapper:hover .blocksy-coll-slider-overlay{
+    opacity:1;
+  }
+
+  .blocksy-coll-slider-overlay a {
+    background: var(--coll-slider-block-btn-bg);
+    color:var(--coll-slider-block-btn-font-color);
+    padding: 8px 20px;
+    font-size: 1.2rem;
+    letter-spacing:1px;
+    border-radius: 6px;
+    text-decoration:none;
+    text-transform:uppercase;
+  }
+  .blocksy-coll-slider-card-title {
+    margin-top: 8px;
+    font-size: var(--coll-slider-card-title-size);
+    color: var(--coll-slider-card-title-color);
+  }
+  .swiper-button-custom {
+    border: 1px solid #E6E6E6;
+    height: 35px !important;
+    width: 35px !important;
+    border-radius: 50% !important;
+    color:var(--coll-slider-arrow-color) !important;
+    background-color: var(--coll-slider-arrow-bg) !important;
+    display:flex !important;
+    position:static !important;
+  }
+  .swiper-button-custom:after{
+    font-family: swiper-icons;
+    font-size: 16px !important;
+    font-weight:700;
+    text-transform: none !important;
+    letter-spacing: 0;
+    font-variant: initial;
+    line-height: 1;
+    color:var(--coll-slider-arrow-color);
+  }
+  .bocksy-coll-slider-sec-btn{
+    text-align:center;
+    margin-top:25px;
+  }
+  .bocksy-coll-slider-sec-btn a{
+    text-decoration:none;
+    background:var(--coll-slider-sec-btn-bg);
+    color:var(--coll-slider-sec-btn-font-color);
+    padding:10px 25px;
+    font-size:1.6rem;
+    letter-spacing:1px;
+    border-radius:4px;
+    display:inline-block;
+    transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out;
+  }
+  .bocksy-coll-slider-sec-btn a:hover{
+    background-color:var(--coll-slider-sec-btn-hover);
+    color:var(--coll-slider-sec-btn-hover-font);
+  }
+  @media screen and (max-width:1024px){
+    .blocksy-coll-slider-heading {
+      font-size:var(--blocksy-coll-slider-heading-font-respon);
+    }
+    .blocksy-coll-slider-overlay a {
+      padding: 0.8rem 1.7rem;
+      font-size: 1rem;
+    }
+    .bocksy-coll-slider-sec-btn a{
+      padding:0.8rem 2rem;
+      font-size:1.4rem;
+    }
+    .blocksy-coll-slider-card-title {
+      font-size: var(--coll-slider-card-title-tablet);
+    }
+    .swiper-button-custom {
+      height: 30px !important;
+      width: 30px !important;
+      display:flex !important;
+      position:static !important;
+    }
+    .swiper-button-custom:after{
+      font-size: 12px !important;
+      font-weight:700;
+    }
+  }
+  @media screen and (max-width:768px){
+    .blocksy-header-arrow-div{
+      gap: 5px;
+    }
+    .blocksy-coll-slider-heading {
+      font-size:var( --blocksy-coll-slider-heading-font-mobile);
+    }
+    .blocksy-coll-slider-overlay a {
+      padding: 0.7rem 1.8rem;
+      font-size: 1rem;
+    }
+    .bocksy-coll-slider-sec-btn a{
+      padding:0.8rem 2rem;
+      font-size:1.2rem;
+    }
+    .blocksy-coll-slider-card-title {
+      font-size: var(--coll-slider-card-title-mobile);
+    }
+    .swiper-button-custom {
+      border: 1px solid #E6E6E6;
+      height: 28px !important;
+      width: 28px !important;
+      display:flex !important;
+      position:static !important;
+    }
+    .swiper-button-custom:after{
+      font-size: 10px !important;
+      font-weight:700;
+    }
+  }
+{% endstyle %}
+
+<div
+  class="blocksy-collection-slider-{{ section.id }}"
+  style="
+    --coll-slider-padding-top:{{ section.settings.coll_slider_padding_bottom }}px;
+    --coll-slider-padding-bottom:{{ section.settings.coll_slider_padding_bottom }}px;
+    --blocksy-coll-slider-heading-font-size:{{ section.settings.heading_size }}px;
+    --blocksy-coll-slider-heading-font-respon:{{ section.settings.heading_size | minus:9 }}px;
+    --blocksy-coll-slider-heading-font-mobile:{{ section.settings.heading_size | minus:11 }}px;
+    --blocksy-coll-slider-heading-font-color:{{ section.settings.heading_color }};
+    --blocksy-coll-slider-heading-alignment:{{ section.settings.heading_align }};
+    --coll-slider-sec-btn-bg:{{ section.settings.coll-slider-button-color }};
+    --coll-slider-sec-btn-font-color:{{ section.settings.coll-slider-button-font-color }};
+    --coll-slider-sec-btn-hover:{{section.settings.coll-slider-button-hover-color }};
+    --coll-slider-sec-btn-hover-font:{{ section.settings.coll-slider-button-font-hover-color }};
+    --coll-slider-block-btn-bg:{{ section.settings.block-button-color }};
+    --coll-slider-block-btn-font-color:{{ section.settings.block-button-font-color }};
+    --coll-slider-block-border-radius:{{ section.settings.coll-slider-block-radius }}px;
+    --coll-slider-block-height:{{ section.settings.coll-slider-block-height }}px;
+    --coll-slider-block-height-mobile:{{ section.settings.coll-slider-block-height-mobile }}px;
+    --coll-slider-arrow-bg:{{ section.settings.arrow_bg }};
+    --coll-slider-arrow-color:{{ section.settings.arrow_color }};
+    --coll-slider-image-aspecti-ratio:{{ section.settings.coll-slider-block-image_aspect }};
+  "
+>
+  <div class="page-width container">
+    <div class="blocksy-coll-slider-header">
+      {% if section.settings.heading != blank %}
+        <h2 class="blocksy-coll-slider-heading">
+          {{ section.settings.heading }}
+        </h2>
+      {% endif %}
+      <div class="blocksy-header-arrow-div">
+        {% if section.settings.show_arrows %}
+          <div class="swiper-button-prev swiper-button-prev-btn-{{ section.id }} swiper-button-custom"></div>
+          <div class="swiper-button-next swiper-button-next-btn-{{ section.id }} swiper-button-custom"></div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="swiper blocksy-coll-slider-swiper-{{ section.id }}">
+      <div class="swiper-wrapper">
+        {% for block in section.blocks %}
+          {% assign col = collections[block.settings.collection] %}
+          <div class="swiper-slide">
+            <div
+              class="blocksy-coll-slider-block-cards"
+              style="
+                --coll-slider-card-title-size:{{ block.settings.coll_slider_title_size }}px;
+                --coll-slider-card-title-color:{{ block.settings.coll_slider_title_color }};
+                --coll-slider-card-title-tablet:{{ block.settings.coll_slider_title_size | minus:4  }}px;
+                --coll-slider-card-title-mobile:{{ block.settings.coll_slider_title_size | minus:5  }}px;
+              "
+            >
+              <div class="blocksy-coll-slider-img-wrapper">
+                {% if block.settings.custom_img != blank %}
+                  {{ block.settings.custom_img | image_url: width: 600 | image_tag }}
+                {% elsif col.image != blank %}
+                  {{ col.image | image_url: width: 600 | image_tag }}
+                {% else %}
+                  {{ 'collection-1' | placeholder_svg_tag: 'placeholder-img' }}
+                {% endif %}
+
+                <div class="blocksy-coll-slider-overlay">
+                  <a href="{{ col.url }}">Shop Collection</a>
+                </div>
+              </div>
+
+              <div class="blocksy-coll-slider-card-title">
+                {% if block.settings.custom_title != blank %}
+                  {{ block.settings.custom_title }}
+                {% else %}
+                  {{ col.title }}
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    {% if section.settings.show_cta %}
+      <div class="bocksy-coll-slider-sec-btn" style="">
+        <a
+          href="{{ section.settings.collection-slider-view-all-btn }}"
+          style=""
+        >
+          {{ section.settings['collection-slider-view-all-btn-text'] }}
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Swiper -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    new Swiper('.blocksy-coll-slider-swiper-{{ section.id }}', {
+      slidesPerView: 1.3,
+      spaceBetween: 15,
+      speed: 500,
+      navigation: {
+        nextEl: '.swiper-button-next-btn-{{ section.id }}',
+        prevEl: '.swiper-button-prev-btn-{{ section.id }}',
+      },
+      breakpoints: {
+         320: {
+            slidesPerView: {{ section.settings.coll_slider_column_visible_mobile }},
+            spaceBetween: 10,
+          },
+          500:{
+            slidesPerView: 2,
+            spaceBetween: 10,
+          },
+          768: {
+            slidesPerView: {{ section.settings.coll_slider_column_visible_tablet }},
+            spaceBetween: 10,
+          },
+          1024: {
+            slidesPerView: {{ section.settings.coll_slider_column_visible_desktop }},
+            spaceBetween: 30,
+          },
+      },
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Blocksy • Coll Slider",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop By Top Category"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading Font Size",
+      "min": 12,
+      "max": 50,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#000"
+    },
+    {
+      "type": "select",
+      "id": "heading_align",
+      "label": "Heading Alignment",
+      "default": "row",
+      "options": [
+        { "value": "row", "label": "Left" },
+        { "value": "row-reverse", "label": "Right" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Slider Settings"
+    },
+    {
+      "type": "range",
+      "id": "coll_slider_column_visible_desktop",
+      "label": "Slides Visible (Desktop)",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "coll_slider_column_visible_tablet",
+      "label": "Slides Visible (Tablet)",
+      "min": 1,
+      "max": 7,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "coll_slider_column_visible_mobile",
+      "label": "Slides Visible (Mobile)",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "Show arrows",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "arrow_bg",
+      "label": "Arrow BG Color",
+      "default": "#18b38d"
+    },
+    {
+      "type": "color",
+      "id": "arrow_color",
+      "label": "Arrow Icon Color",
+      "default": "#fff"
+    },
+    {
+      "type": "header",
+      "content": "Button Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cta",
+      "label": "Show bottom button",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "collection-slider-view-all-btn",
+      "label": "Collection button Link"
+    },
+    {
+      "type": "text",
+      "id": "collection-slider-view-all-btn-text",
+      "label": "Collection button text",
+      "default": "View All Categories"
+    },
+    {
+      "type": "color",
+      "id": "coll-slider-button-color",
+      "label": "Buttom color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "coll-slider-button-font-color",
+      "label": "Button font color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "coll-slider-button-hover-color",
+      "label": "Hover button color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "coll-slider-button-font-hover-color",
+      "label": "Hover button font color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "label": "Border radius",
+      "id": "coll-slider-btn-border-radius",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Block Setting"
+    },
+    {
+      "type": "select",
+      "id": "coll-slider-block-image_aspect",
+      "label": "Image",
+      "default": "square",
+      "options": [
+        { "value": "adapt", "label": "Adapt to image" },
+        { "value": "square", "label": "Square" },
+        { "value": "portrait", "label": "Portrait" }
+      ]
+    },
+    {
+      "type": "range",
+      "label": "Block Border Radius",
+      "id": "coll-slider-block-radius",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "block-button-color",
+      "label": "Overlay Button color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "block-button-font-color",
+      "label": "Overlay Button Font color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "coll_slider_padding_top",
+      "min": 2,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "coll_slider_padding_bottom",
+      "min": 2,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 10
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection Slide",
+      "settings": [
+        { "type": "header", "content": "Collection" },
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "image_picker", "id": "custom_img", "label": "Custom Image(optional)" },
+        {
+          "type": "header",
+          "content": "Collection title"
+        },
+        { "type": "text", "id": "custom_title", "label": "Custom Title" },
+        { "type": "number", "id": "coll_slider_title_size", "label": "Title Font Size", "default": 22 },
+        { "type": "color", "id": "coll_slider_title_color", "label": "Title Color", "default": "#000" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blocksy • Collection Slider",
+      "blocks": [
+        { "type": "collection" },
+        { "type": "collection" },
+        { "type": "collection" },
+        { "type": "collection" },
+        { "type": "collection" }
+      ]
+    }
+  ]
+}
+{% endschema %}
