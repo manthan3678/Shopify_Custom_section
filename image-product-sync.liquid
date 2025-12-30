@@ -1,0 +1,989 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+
+<div class="lookbook-desktop">
+  <div
+    class="lookbook-wrapper"
+    style="
+      padding-top: {{ section.settings.padding_top_desktop }}px;
+      padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+    "
+  >
+    <div class="lookbook-stage">
+      {% for block in section.blocks %}
+        {% assign coll = collections[block.settings.linked_collection] %}
+
+        <div class="lookbook-item{% if forloop.first %} is-active{% endif %}">
+          <div class="lookbook-left">
+            {% if block.settings.lookbook_image %}
+              <img
+                src="{{ block.settings.lookbook_image | image_url: width: 1200 }}"
+                class="lookbook-img"
+                alt=""
+              >
+            {% else %}
+              {% comment %} {{ 'image' | placeholder_svg_tag: 'lookbook-img placeholder-svg' }} {% endcomment %}
+              {{ 'collection-1' | placeholder_svg_tag: 'lookbook-img placeholder-svg' }}
+            {% endif %}
+          </div>
+
+          <div class="lookbook-right" style="--right-side-bg-color:{{section.settings.right_side_bg_color }}">
+            {% if coll and coll.products.size > 0 %}
+              <div class="swiper lookbook-swiper-{{ block.id }}">
+                <div class="swiper-wrapper">
+                  {% for product in coll.products %}
+                    <div class="swiper-slide">
+                      <div
+                        class="lookbook-product-card"
+                        style="--product-text-alingment:{{ section.settings.product-text-alignment }};"
+                      >
+                        <a href="{{ product.url }}">
+                          {% assign price = product.price %}
+                          {% assign compare_price = product.compare_at_price %}
+                          <div
+                            class="product-image-wrapper"
+                            style="
+                              --product-image-height:{{section.settings.product-image_aspect-ratio}};
+                              --product-image-height-mobile:{{section.settings.product-image_aspect-ratio-mob }};
+                            "
+                          >
+                            <img src="{{ product.featured_image | image_url: width: 600 }}">
+
+                            {% if compare_price > price %}
+                              {% if section.settings.show_sale_badge %}
+                                <span
+                                  class="lookbook-product-sale-badge"
+                                  style="
+                                    --sale-badge-bg:{{section.settings.sale_badge_bg_color }};
+                                    --sale-badge-font-color:{{section.settings.sale_badge_font_color }};
+                                  "
+                                  >Sale</span
+                                >
+                              {% endif %}
+                              {% assign discount = compare_price | minus: price %}
+                              {% assign percent_off = discount | times: 100 | divided_by: compare_price %}
+                              {% if section.settings.show_discount_price_badge %}
+                                <span
+                                  class="lookbook-product-discount"
+                                  style="
+                                    --discount-badge-bg:{{section.settings.price_badge_bg_color }};
+                                    --discount-badge-font-color:{{section.settings.price_badge_font_color }};
+                                  "
+                                >
+                                  {{- discount | money }} OFF
+                                </span>
+                              {% endif %}
+                            {% endif %}
+                          </div>
+                          <h4
+                            class="lookbook-product-title"
+                            style="
+                              --right-product-title-size:{{ section.settings.product-title-size }}px;
+                              --right-product-title-size-tab:{{ section.settings.product-title-size-tablet }}px;
+                              --right-product-title-size-mob:{{ section.settings.product-title-size-mob }}px;
+                              --right-product-title-font-weight:{{ section.settings.product_title_font_weight }};
+                              --right-product-title-line-height:{{ section.settings.product_title_line_height }};
+                              --right-product-title-color:{{section.settings.product-title-color }};
+                            "
+                          >
+                            {{ product.title }}
+                          </h4>
+
+                          <div class="lookbook-product-price-wrap">
+                            <!-- SALE PRICE -->
+                            <p
+                              class="lookbook-product-price"
+                              style="
+                                --right-product-price-size: {{ section.settings.product-price-size }}px;
+                                --right-product-price-tab-size: {{ section.settings.product-price-size-tab }}px;
+                                --right-product-price-mob-size: {{ section.settings.product-price-size-mob }}px;
+                                --right-product-price-weight: {{ section.settings.product_price_font_weight }};
+                                --right-product-price-color: {{ section.settings.product-price-color }};
+                              "
+                            >
+                              {{ price | money }}
+                            </p>
+
+                            {% if compare_price > price %}
+                              <!-- COMPARE PRICE -->
+                              <p class="lookbook-product-compare-price">
+                                {{ compare_price | money }}
+                              </p>
+                            {% endif %}
+                          </div>
+                        </a>
+                      </div>
+                    </div>
+                  {% endfor %}
+                </div>
+
+                <div class="lookbok-swiper-button-custom swiper-button-prev prev-{{ block.id }}">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2"/>
+                  </svg>
+                </div>
+                <div class="lookbok-swiper-button-custom swiper-button-next next-{{ block.id }}">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/>
+                  </svg>
+                </div>
+              </div>
+            {% else %}
+              <!-- PLACEHOLDER PRODUCTS -->
+              <div class="swiper lookbook-swiper-{{ block.id }}">
+                <div class="swiper-wrapper">
+                  {% for i in (1..4) %}
+                    <div class="swiper-slide">
+                      <div
+                        class="lookbook-product-card is-placeholder"
+                        style="--product-text-alingment:{{ section.settings.product-text-alignment }};"
+                      >
+                        <div class="product-image-wrapper">
+                          {{ 'product-' | append: i | placeholder_svg_tag: 'placeholder-svg product-placeholder' }}
+                        </div>
+
+                        <h4 class="lookbook-product-title placeholder-text">Product title</h4>
+
+                        <div class="lookbook-product-price-wrap">
+                          <p class="lookbook-product-price placeholder-text">
+                            {{ 0 | money }}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  {% endfor %}
+                </div>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% comment %} Mobile View Swipe {% endcomment %}
+<div class="lookbook-mobile">
+  <div class="swiper lookbook-mobile-swiper">
+    <div class="swiper-wrapper">
+      {% for block in section.blocks %}
+        {% assign coll = collections[block.settings.linked_collection] %}
+
+        <div class="swiper-slide">
+          <!-- IMAGE -->
+          <div class="mobile-lookbook-image">
+            {% if block.settings.lookbook_image %}
+              <img
+                src="{{ block.settings.lookbook_image | image_url: width: 1200 }}"
+                class="lookbook-img"
+                alt=""
+              >
+            {% else %}
+              {% comment %} {{ 'image' | placeholder_svg_tag: 'lookbook-img placeholder-svg' }} {% endcomment %}
+              {{ 'collection-1' | placeholder_svg_tag: 'lookbook-img placeholder-svg' }}
+            {% endif %}
+          </div>
+
+          <!-- MOBILE PRODUCTS -->
+          <div class="mobile-lookbook-products" style="--right-side-bg-color:{{section.settings.right_side_bg_color }}">
+            {% if coll and coll.products.size > 0 %}
+              <div class="swiper mobile-product-swiper mobile-product-swiper-{{ block.id }}">
+                <div class="swiper-wrapper">
+                  {% for product in coll.products %}
+                    <div class="swiper-slide">
+                      <div
+                        class="lookbook-product-card"
+                        style="--product-text-alingment:{{ section.settings.product-text-alignment }};"
+                      >
+                        <a href="{{ product.url }}" class="product-card-mobile">
+                          {% assign price = product.price %}
+                          {% assign compare_price = product.compare_at_price %}
+                          <div
+                            class="product-image-wrapper product-image-wrapper-mob"
+                            style="
+                              --product-image-height:{{section.settings.product-image_aspect-ratio}};
+                              --product-image-height-mobile:{{section.settings.product-image_aspect-ratio-mob }};
+                            "
+                          >
+                            <img src="{{ product.featured_image | image_url: width: 600 }}">
+
+                            {% if compare_price > price %}
+                              {% if section.settings.show_sale_badge %}
+                                <span
+                                  class="lookbook-product-sale-badge "
+                                  style="
+                                    --sale-badge-bg:{{section.settings.sale_badge_bg_color }};
+                                    --sale-badge-font-color:{{section.settings.sale_badge_font_color }};
+                                  "
+                                  >Sale</span
+                                >
+                              {% endif %}
+                              {% assign discount = compare_price | minus: price %}
+                              {% assign percent_off = discount | times: 100 | divided_by: compare_price %}
+                              {% if section.settings.show_discount_price_badge %}
+                                <span
+                                  class="lookbook-product-discount"
+                                  style="
+                                    --discount-badge-bg:{{section.settings.price_badge_bg_color }};
+                                    --discount-badge-font-color:{{section.settings.price_badge_font_color }};
+                                  "
+                                >
+                                  {{- discount | money }} OFF
+                                </span>
+                              {% endif %}
+                            {% endif %}
+                          </div>
+
+                          {% comment %} <img src="{{ product.featured_image | image_url: width: 500 }}"> {% endcomment %}
+
+                          <h4
+                            class="lookbook-product-title"
+                            style="
+                              --right-product-title-size:{{ section.settings.product-title-size }}px;
+                              --right-product-title-size-tab:{{ section.settings.product-title-size-tablet }}px;
+                              --right-product-title-size-mob:{{ section.settings.product-title-size-mob }}px;
+                              --right-product-title-font-weight:{{ section.settings.product_title_font_weight }};
+                              --right-product-title-line-height:{{ section.settings.product_title_line_height }};
+                              --right-product-title-color:{{section.settings.product-title-color }};
+                            "
+                          >
+                            {{ product.title }}
+                          </h4>
+
+                          <div class="lookbook-product-price-wrap">
+                            <!-- SALE PRICE -->
+                            <p
+                              class="lookbook-product-price"
+                              style="
+                                --right-product-price-mob-size: {{ section.settings.product-price-size-mob }}px;
+                                --right-product-price-weight: {{ section.settings.product_price_font_weight }};
+                                --right-product-price-color: {{ section.settings.product-price-color }};
+                              "
+                            >
+                              {{ price | money }}
+                            </p>
+
+                            {% if compare_price > price %}
+                              <!-- COMPARE PRICE -->
+                              <p class="lookbook-product-compare-price">
+                                {{ compare_price | money }}
+                              </p>
+                            {% endif %}
+                          </div>
+                        </a>
+                      </div>
+                    </div>
+                  {% endfor %}
+                </div>
+
+                <div class="lookbok-swiper-button-custom swiper-button-prev button-prev-{{ block.id }}">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2"/>
+                  </svg>
+                </div>
+
+                <div class="lookbok-swiper-button-custom swiper-button-next button-next-{{ block.id }}">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/>
+                  </svg>
+                </div>
+              </div>
+            {% else %}
+              <!-- PLACEHOLDER PRODUCTS -->
+              <div class="swiper mobile-product-swiper">
+                <div class="swiper-wrapper">
+                  {% for i in (1..4) %}
+                    <div class="swiper-slide">
+                      <div
+                        class="lookbook-product-card is-placeholder"
+                        style="--product-text-alingment:{{ section.settings.product-text-alignment }};"
+                      >
+                        <div class="product-image-wrapper">
+                          {{ 'product-' | append: i | placeholder_svg_tag: 'placeholder-svg product-placeholder' }}
+                        </div>
+
+                        <h4 class="lookbook-product-title placeholder-text">Product title</h4>
+
+                        <div class="lookbook-product-price-wrap">
+                          <p class="lookbook-product-price placeholder-text">
+                            {{ 0 | money }}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  {% endfor %}
+                </div>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% comment %} Mobile View Swipe END {% endcomment %}
+
+<style>
+  /* DEFAULT */
+  .lookbook-desktop { display: block; }
+  .lookbook-mobile { display: none; }
+  .lookbook-wrapper {
+    width: 100%;
+    height: calc(100vh * {{ section.blocks.size }});
+  }
+
+  .lookbook-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+  }
+  /* EACH LOOKBOOK BLOCK */
+  .lookbook-item {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    opacity: 0;
+    transform: translateY(60px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    pointer-events: none;
+  }
+  .lookbook-item.is-active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  /* LEFT STICKY IMAGE */
+  .lookbook-left {
+    width: 50%;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+  }
+  /* IMAGE */
+  .lookbook-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .placeholder-svg{
+    height:100%;
+    width:100%;
+    background:#dedede;
+    object-fit:cover;
+  }
+  /* RIGHT SCROLLING CONTENT */
+  .lookbook-right {
+    width: 50%;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 100px 0;
+    background-color:var(--right-side-bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+   /* SWIPER FIX */
+  .lookbook-right .swiper {
+    width: 100%;
+    max-width:80%;
+    margin:0 auto;
+  }
+  .lookbok-swiper-button-custom {
+    border: 1px solid #E6E6E6;
+    height: 50px !important;
+    width: 50px !important;
+    border-radius: 50% !important;
+    color:#000;
+    background-color:#fff;
+    display:flex !important;
+    transition: all 0.5s ease-in-out;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  }
+  .lookbok-swiper-button-custom:hover {
+    background-color:#000;
+    color:#fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  }
+
+  .lookbok-swiper-button-custom:after{
+    font-family: swiper-icons;
+    font-size: 14px !important;
+    font-weight:600;
+    text-transform: none !important;
+    letter-spacing: 0;
+    font-variant: initial;
+    line-height: 1;
+    color:#000;
+  }
+  /* Kill Swiper icon font completely */
+  .lookbok-swiper-button-custom::after {
+    display: none !important;
+  }
+
+  .lookbok-swiper-button-custom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lookbok-swiper-button-custom svg{
+    height:1.8rem;
+    width:1.8rem;
+  }
+
+  .lookbook-product-card {
+    text-align: var(--product-text-alingment);
+    background:var(--right-side-bg-color);
+  }
+  .lookbook-product-card a{
+   text-decoration:none;
+  }
+  .lookbook-product-card .product-image-wrapper{
+    position:relative;
+  }
+
+  .lookbook-product-card .product-image-wrapper img {
+    height:100%;
+    width: 100%;
+    border-radius: 10px;
+    background-color:var(--right-side-bg-color);
+    aspect-ratio:var(--product-image-height);
+  }
+  .lookbook-product-sale-badge{
+    position:absolute;
+    left:0;
+    top:0;
+    background:var(--sale-badge-bg);
+    font-size: 1.1rem;
+    padding: 0 1.1rem;
+    color:var(--sale-badge-font-color);
+  }
+  /* DISCOUNT BADGE */
+  .lookbook-product-discount {
+    font-size: 11px;
+    font-weight: 600;
+    color:var(--discount-badge-font-color);
+    position: absolute;
+    bottom: 4%;
+    left: 3%;
+    background:var(--discount-badge-bg);
+    padding:0 1rem;
+    border-radius:22px;
+  }
+
+  .lookbook-product-card h4 {
+    margin: 8px 0 0;
+    font-size:var(--right-product-title-size);
+    font-weight:var(--right-product-title-font-weight);
+    line-height:var(--right-product-title-line-height);
+    color:var(--right-product-title-color);
+  }
+  .lookbook-product-price-wrap {
+    display: flex;
+    align-items: center;
+    justify-content:{% if section.settings.product-text-alignment == "left"  %}flex-start {% elsif section.settings.product-text-alignment == "center" %} center {% elsif section.settings.product-text-alignment == "right" %}flex-end{% endif %};
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* MAIN PRICE */
+  .lookbook-product-price {
+    font-size: var(--right-product-price-size);
+    font-weight: var(--right-product-price-weight);
+    color: var(--right-product-price-color);
+    margin:0;
+  }
+
+  /* COMPARE PRICE */
+  .lookbook-product-compare-price {
+    font-size: calc(var(--right-product-price-size) * 0.8);
+    opacity: 0.6;
+    text-decoration: line-through;
+    margin:0;
+    color:gray;
+  }
+
+  /* Navigation arrows */
+  .swiper-button-prev,
+  .swiper-button-next {
+    color: #000;
+  }
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .lookbook-desktop { display: none; }
+    .lookbook-mobile { display: block; }
+  }
+  @media (max-width: 768px) {
+    .lookbook-item { flex-direction: column; }
+    .lookbook-wrapper {
+      padding-top: {{ section.settings.padding_top_mobile }}px !important;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px !important;
+    }
+    .mobile-lookbook-products{
+     padding:2rem 0rem;
+    }
+    .mobile-product-swiper .lookbook-product-card .product-card-mobile {
+      text-align: var(--product-text-alingment);
+      background:var(--right-side-bg-color);
+    }
+    .mobile-lookbook-products .swiper {
+      width: 100%;
+      max-width:95%;
+      margin:0 auto;
+    }
+    .mobile-lookbook-products{
+      background-color:var(--right-side-bg-color);
+    }
+    .product-image-wrapper-mob{
+      position:relative;
+    }
+    .lookbook-product-card .product-image-wrapper img, .product-image-wrapper-mob img{
+     height:100%;
+     width:100%;
+     object-fit:cover;
+     aspect-ratio: var(--product-image-height-mobile);
+    }
+    .lookbok-swiper-button-custom {
+      border: 1px solid #E6E6E6;
+      height: 34px !important;
+      width: 34px !important;
+    }
+    .lookbook-product-card h4 {
+      margin: 8px 0 0;
+      font-size:var(--right-product-title-size-mob);
+      font-weight:var(--right-product-title-font-weight);
+      line-height:var(--right-product-title-line-height);
+      color:var(--right-product-title-color);
+    }
+    /* MAIN PRICE */
+    .lookbook-product-price {
+      font-size: var(--right-product-price-mob-size);
+      font-weight: var(--right-product-price-weight);
+      color: var(--right-product-price-color);
+      margin:0 0 1rem 0;
+    }
+
+    /* COMPARE PRICE */
+    .lookbook-product-compare-price {
+      font-size: calc(var(--right-product-price-mob-size) * 0.8);
+      opacity: 0.6;
+      text-decoration: line-through;
+      margin:0 0 1rem 0;
+      color:gray;
+    }
+  }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+  (function () {
+    document.addEventListener('DOMContentLoaded', initLookbook);
+    document.addEventListener('shopify:section:load', initLookbook);
+
+    function initLookbook() {
+      /* -----------------------------
+        SWIPER INITIALIZATION
+      ----------------------------- */
+      {% for block in section.blocks %}
+        if (document.querySelector('.lookbook-swiper-{{ block.id }}')) {
+          new Swiper('.lookbook-swiper-{{ block.id }}', {
+            slidesPerView: 3,
+            spaceBetween: 20,
+            navigation: {
+              nextEl: '.next-{{ block.id }}',
+              prevEl: '.prev-{{ block.id }}',
+            },
+            breakpoints: {
+              0: { slidesPerView: 1 },
+              768: { slidesPerView: 2 }
+            }
+          });
+        }
+      {% endfor %}
+
+      /* -----------------------------
+        SCROLL ACTIVE LOGIC
+      ----------------------------- */
+      const wrapper = document.querySelector('.lookbook-wrapper');
+      const items = document.querySelectorAll('.lookbook-item');
+
+      if (!wrapper || !items.length) return;
+
+      const total = items.length;
+
+      window.removeEventListener('scroll', window.__lookbookScrollHandler);
+
+      window.__lookbookScrollHandler = () => {
+        const rect = wrapper.getBoundingClientRect();
+        const scrollProgress = Math.min(
+          Math.max(-rect.top / window.innerHeight, 0),
+          total - 1
+        );
+
+        const index = Math.floor(scrollProgress);
+
+        items.forEach((item, i) => {
+          item.classList.toggle('is-active', i === index);
+        });
+      };
+
+      window.addEventListener('scroll', window.__lookbookScrollHandler);
+    }
+       /* MOBILE BLOCK SWIPE */
+      {% comment %} if (window.innerWidth <= 768) {
+        new Swiper('.lookbook-mobile-swiper', {
+          slidesPerView: 1,
+          speed: 600,
+          autoHeight: true,
+          pagination: {
+            el: '.swiper-pagination',
+            clickable: true,
+          },
+        });
+
+        document.querySelectorAll('.mobile-product-swiper').forEach(swiper => {
+          new Swiper(swiper, {
+            slidesPerView: 1,
+            spaceBetween: 16,
+          });
+        });
+      } {% endcomment %}
+
+  })();
+</script>
+
+<script>
+  (function () {
+    let blockSwiper;
+    const productSwipers = {};
+
+    function initMobileLookbook() {
+      if (window.innerWidth > 768) return;
+
+      blockSwiper = new Swiper('.lookbook-mobile-swiper', {
+        slidesPerView: 1,
+        speed: 500,
+        autoHeight: false,
+        on: {
+          init(swiper) {
+            initProductSwiper(swiper.slides[swiper.activeIndex]);
+          },
+          slideChange(swiper) {
+            initProductSwiper(swiper.slides[swiper.activeIndex]);
+          },
+        },
+      });
+    }
+
+    function initProductSwiper(activeSlide) {
+      if (!activeSlide) return;
+
+      const productSwiperEl = activeSlide.querySelector('.mobile-product-swiper');
+      if (!productSwiperEl) return;
+
+      const key = productSwiperEl.className;
+
+      if (productSwipers[key]) return; // already initialized
+
+      const blockId = productSwiperEl.className.match(/mobile-product-swiper-(\w+)/)?.[1];
+
+      productSwipers[key] = new Swiper(productSwiperEl, {
+        slidesPerView: 1.2,
+        breakpoints: {
+          0: { slidesPerView: 1 },
+          450: { slidesPerView: 2 },
+        },
+        spaceBetween: 16,
+        watchOverflow: true,
+        observer: true,
+        observeParents: true,
+        resistanceRatio: 0.85,
+        navigation: {
+          nextEl: `.button-next-${blockId}`,
+          prevEl: `.button-prev-${blockId}`,
+        },
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', initMobileLookbook);
+    document.addEventListener('shopify:section:load', initMobileLookbook);
+  })();
+</script>
+
+{% comment %}
+  <script>
+    (function () {
+      function forceReinitMobileProductSwipers() {
+        if (window.innerWidth > 768) return;
+
+        document.querySelectorAll('.mobile-product-swiper').forEach((el) => {
+          // destroy broken swiper if already exists
+          if (el.swiper) {
+            el.swiper.destroy(true, true);
+            el.swiper = null;
+          }
+
+          // re-init correctly
+          new Swiper(el, {
+            slidesPerView: 2,
+            breakpoints: {
+              0: { slidesPerView: 1 },
+              450: { slidesPerView: 2 },
+            },
+            navigation: {
+              nextEl: '.button-next-{{ section.id }}',
+              prevEl: '.button-prev-{{ section.id }}',
+            },
+
+            spaceBetween: 16,
+            watchOverflow: true,
+            observer: true,
+            observeParents: true,
+            resistanceRatio: 0.85,
+          });
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        setTimeout(forceReinitMobileProductSwipers, 150);
+      });
+
+      document.addEventListener('shopify:section:load', () => {
+        setTimeout(forceReinitMobileProductSwipers, 150);
+      });
+
+      window.addEventListener('resize', () => {
+        clearTimeout(window.__forceMobileSwiperTimer);
+        window.__forceMobileSwiperTimer = setTimeout(forceReinitMobileProductSwipers, 250);
+      });
+    })();
+  </script>
+{% endcomment %}
+
+{% schema %}
+{
+  "name": "Lookbook Section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "right_side_bg_color",
+      "label": "Right side background"
+    },
+    {
+      "type": "header",
+      "content": "Product Card Setting"
+    },
+    {
+      "type": "select",
+      "id": "product-text-alignment",
+      "label": "Text Alignment",
+      "default": "left",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "product-image_aspect-ratio",
+      "label": "Product Image Height",
+      "options": [
+        { "value": "1/1", "label": "Square" },
+        { "value": "3/4", "label": "Portrait" },
+        { "value": "auto", "label": "Adapt to image" }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "select",
+      "id": "product-image_aspect-ratio-mob",
+      "label": "Product Image Height (Mobile)",
+      "options": [
+        { "value": "1/1", "label": "Square" },
+        { "value": "3/4", "label": "Portrait" },
+        { "value": "auto", "label": "Adapt to image" }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "paragraph",
+      "content": "Product Title Settings"
+    },
+    {
+      "type": "number",
+      "id": "product-title-size",
+      "label": "Product title size",
+      "default": 14
+    },
+    {
+      "type": "number",
+      "id": "product-title-size-mob",
+      "label": "Product title size (Mobile)",
+      "default": 14
+    },
+    {
+      "type": "select",
+      "id": "product_title_font_weight",
+      "label": "Product title font weight",
+      "default": "500",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-Bold" },
+        { "value": "700", "label": "Bold" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "product_title_line_height",
+      "label": "Product title line height",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "1.2", "label": "1.2" },
+        { "value": "1.4", "label": "1.4" },
+        { "value": "1.6", "label": "1.6" },
+        { "value": "1.8", "label": "1.8" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "1.2"
+    },
+    {
+      "type": "color",
+      "id": "product-title-color",
+      "label": "Product title color",
+      "default": "#000000"
+    },
+    {
+      "type": "paragraph",
+      "content": "Product Price Settings"
+    },
+    {
+      "type": "number",
+      "id": "product-price-size",
+      "label": "Price size",
+      "default": 17
+    },
+    {
+      "type": "number",
+      "id": "product-price-size-mob",
+      "label": "Price size (Mobile)",
+      "default": 17
+    },
+    {
+      "type": "select",
+      "id": "product_price_font_weight",
+      "label": "Price font weight",
+      "default": "600",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-Bold" },
+        { "value": "700", "label": "Bold" }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "product-price-color",
+      "label": "Product price color",
+      "default": "#000000"
+    },
+    {
+      "type": "paragraph",
+      "content": "Badges"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sale_badge",
+      "label": "Show sale badge",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "sale_badge_bg_color",
+      "label": "Sale badge background"
+    },
+    {
+      "type": "color",
+      "id": "sale_badge_font_color",
+      "label": "Sale badge font color"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_discount_price_badge",
+      "label": "Show discount price badge",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "price_badge_bg_color",
+      "label": "Discount price badge background"
+    },
+    {
+      "type": "color",
+      "id": "price_badge_font_color",
+      "label": "Dicount Price badge font color"
+    },
+    {
+      "type": "header",
+      "content": "Spacing Settings"
+    },
+    {
+      "type": "number",
+      "id": "padding_top_desktop",
+      "label": "Padding top (Desktop px)",
+      "default": 80
+    },
+    {
+      "type": "number",
+      "id": "padding_top_mobile",
+      "label": "Padding top (Mobile px)",
+      "default": 40
+    },
+
+    {
+      "type": "number",
+      "id": "padding_bottom_desktop",
+      "label": "Padding bottom (Desktop px)",
+      "default": 80
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom (Mobile px)",
+      "default": 40
+    }
+  ],
+
+  "blocks": [
+    {
+      "type": "lookbook_item",
+      "name": "Lookbook Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "lookbook_image",
+          "label": "Lookbook image"
+        },
+        {
+          "type": "collection",
+          "id": "linked_collection",
+          "label": "Select collection"
+        }
+      ]
+    }
+  ],
+
+  "presets": [
+    {
+      "name": "Lookbook Section",
+      "blocks": [{ "type": "lookbook_item" }, { "type": "lookbook_item" }, { "type": "lookbook_item" }]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,1428 @@
+<!-- Swiper  -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.css">
+<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.umd.js"></script>
+{%- assign product = all_products[section.settings.product] | default: product -%}
+
+
+{% assign current_variant = product.selected_or_first_available_variant %}
+
+<section id="customapp-product-{{ section.id }}"
+  class="customapp customapp-product-section"
+  data-product='{{ product | json }}'
+  data-section-id="{{ section.id }}"
+  data-money-format="{{ shop.money_format | escape }}"
+  data-sync-url-variant="{{ section.settings.sync_url_variant }}"
+  data-qty-map='{
+    {% for v in product.variants %}
+      "{{ v.id }}": {{ v.inventory_quantity | default: 0 }}{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  }'
+>
+  <style>
+    .customapp-product-section{
+      --brand: {{ section.settings.brand_color | default: '#ff2f74' }};
+      --brand-600: {% if section.settings.brand_color != blank %}{{ section.settings.brand_color | color_darken: 10 }}{% else %}#e52867{% endif %};
+      --ink:#1c1c1c; --muted:#6b7280; --card:#fafafa; --stroke:#eee; --bg:#fff;
+      --radius:16px; --shadow:0 10px 30px rgba(0,0,0,.06);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--ink);
+      --btn_color: {{ section.settings.btn_color }};
+      --btn_text_color: {{ section.settings.btn_text_color }};
+    }
+
+    .share-row{display:flex;align-items:center;gap:12px;margin:14px 0}
+    .share-row .share-label{font-weight:600;color:var(--muted)}
+    .share-row .share-icons{display:flex;gap:12px}
+    .share-row .share-ic{display:grid;place-items:center;width:28px;height:28px;border-radius:6px;color:var(--share-color,#111)}
+    .share-row .share-ic:hover{color:var(--share-hover,var(--brand))}
+    .share-row .share-ic svg {width: 26px;height: 26px;display: block;}
+
+    .customapp-product-section .page{max-width:1600px;margin:auto;padding:24px}
+    .customapp-product-section .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:start}
+    .customapp-product-section .breadcrumbs{font-size:12px;color:var(--muted);margin-bottom:8px}
+
+
+    /* Swatch style (works with your .pill selections) */
+    .pill.swatch{display:inline-flex;align-items:center;gap:8px;padding:8px 12px}
+    .swatch-dot{
+      width:25px;height:25px;border-radius:999px;border:1px solid var(--stroke);
+      background-size:cover;background-position:center;background-repeat:no-repeat;
+    }
+    .pill[aria-checked="true"] .swatch-dot{outline:2px solid var(--brand);outline-offset:2px}
+    .customapp-product-section .color-opt-group .pill.swatch{padding: 0;width: 45px !important;border-color: transparent !important;height: 45px !important;border-radius: 50% !important;}
+    .customapp-product-section .swatch-dot{width: 45px;height: 45px;}
+    .customapp-product-section .color-sw-active .swatch-label {display: none;}
+    .customapp-product-section .color-opt-group .swatch-label {display: none;}
+    /* Gallery wrapper positions */
+    .cl-gallery{width:100%}
+    .cl-gallery.thumbs-bottom {display:block;}
+    .cl-gallery.thumbs-left,
+    .cl-gallery.thumbs-right {display:flex;gap:12px;align-items:stretch}
+    .cl-gallery.thumbs-left .thumbs-swiper{order:-1;width:90px;min-width:90px}
+    .cl-gallery.thumbs-right .thumbs-swiper{order:2;width:90px;min-width:90px}
+    .cl-gallery .thumbs-swiper{user-select:none}
+
+    /* Swiper gallery */
+    .customapp-product-section .main-swiper{     
+      border-radius:10px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .inner-media-block {
+        padding: 1rem;
+    }
+    .inner-media-block-thumb {
+        padding: 5px;
+        object-fit: contain;
+    }
+    .customapp-product-section .main-swiper .swiper-slide{
+      aspect-ratio: 1 / 1;
+      display:grid;place-items:center;
+      background:#fff;
+    }
+    .customapp-product-section .main-swiper img,
+    .customapp-product-section .main-swiper video{width:100%;height:100%;object-fit:contain}
+    model-viewer{width:100%;height:100%;background:#fff}
+
+    .customapp-product-section .thumbs-swiper{
+      margin-top:12px;padding:6px;
+      background:#fff;border:1px solid var(--stroke);
+      border-radius:12px;
+      overflow:hidden;
+      max-height:560px;
+    }
+    .customapp-product-section .thumbs-swiper .swiper-slide{
+      height:75px;display:grid;place-items:center;border-radius:10px;overflow:hidden;cursor:pointer;
+      border:1px solid transparent; transition:.15s;
+      background:#fff;
+    }
+    .cl-gallery.thumbs-bottom .thumbs-swiper .swiper-slide {
+    height: 100%;
+}
+    .customapp-product-section .thumbs-swiper .swiper-slide-thumb-active{
+      border-color: var(--brand);
+    }
+    .customapp-product-section .thumbs-swiper img{width:100%;height:100%;object-fit:contain;display: block;max-height: 100px;min-height: 100px;}
+
+    .customapp-product-section .product_description {
+      font-size: 1.5rem;
+      line-height: 1.5;
+      padding: 10px 0;
+    }
+
+    .customapp-product-section .product_description p {
+      margin: 5px 0;
+      line-height: 1.5;
+    }
+    /* Meta */
+    .customapp-product-section .brand{letter-spacing:.15em;font-weight:700;color:var(--muted);text-transform:uppercase;font-size:12px;margin-bottom:6px}
+    .customapp-product-section .title{font-size:42px;line-height:1.1;margin:0 0 8px;font-weight:800}
+    .customapp-product-section .subtitle{color:var(--muted);font-size:14px;margin:10px 0 10px;line-height: 1.5;}
+    .customapp-product-section .stars{color:#f59e0b}
+    .customapp-product-section .rating{display:flex;gap:10px;align-items:center;margin:10px 0 18px}
+
+    .customapp-product-section .feature-row-icon{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:20px 0 26px;border-top: 1px solid #000;border-bottom: 1px solid #000;padding: 10px 0;}
+    .customapp-product-section .feature-row-icon .chip{display:flex;align-items: center;gap: 8px;border: none;padding: 5px;border-radius: 5px;background: #fff;font-size: 13px;white-space: nowrap;}
+    .customapp-product-section .feature-row-icontext {display: flex;align-items: center;gap: 10px;}
+    .customapp-product-section .feature-row-icon img {width: 30px;height: 30px;object-fit: contain;display: block;}
+    .customapp-product-section .feature-row-icontext {display: flex;align-items: center;gap: 10px;}
+    .customapp-product-section .feature-row-icontext .textblock {font-size: 16px;line-height: 1.5;}
+    .customapp-product-section .opt-label .opt-name {font-size: 16px;text-transform: capitalize;font-weight: 400;}
+    .customapp-product-section .seleted-optvalue {font-weight: 600;}
+    /* Options */
+    .customapp-product-section .opt-group{margin:5px 0 5px;}
+    .customapp-product-section .opt-label{font-weight: 700;margin-bottom: 6px;display: flex;gap: 8px;align-items: center;}
+    .customapp-product-section .opt-label small{color:var(--muted);font-weight:500}
+    .customapp-product-section .pills{display: flex;gap: 10px;flex-wrap: wrap;padding: 5px 0;border: none;}
+    .customapp-product-section .pill{padding:5px 20px;border:1px solid var(--stroke);background:#fff;border-radius:5px;font-weight:600;cursor:pointer;user-select:none;font-size: 16px;}
+    .customapp-product-section .pill[aria-checked="true"], .pill.selected-optvalue{background:var(--brand);border-color:var(--brand);color:#fff}
+    .customapp-product-section .link{color:var(--brand);text-decoration:none;font-weight:600}
+
+    /* Qty + button + price */
+    .customapp-product-section .qty-row{display: grid;grid-gap: 12px;grid-template-columns: 1fr 3fr;align-items: center;margin: 15px 0;}
+    .customapp-product-section .qty{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--stroke);border-radius:10px;padding:8px 10px;background:#fff;min-width:110px;justify-content:center}
+    .customapp-product-section .qty button{width:32px;height:32px;border-radius:10px;border:none;background:#fff;cursor:pointer;font-size:20px;display:grid;place-items:center}
+    .customapp-product-section .qty input{width:40px;border:0;text-align:center;font-weight:700;font-size:16px;background:transparent;color:var(--ink)}
+    .customapp-product-section .btn, .customapp-product-section .shopify-payment-button__button{appearance:none;border:0;border-radius:10px;background:var(--btn_color);color:#fff;padding:14px 20px;font-weight:800;cursor:pointer;box-shadow:var(--shadow);min-width:220px; color:var(--btn_text_color);font-size: 16px;min-height: 52px;}
+    .customapp-product-section .btn:hover{background:var(--brand-600)}
+    .customapp-product-section .price{display:flex;align-items:baseline;gap:10px;margin:6px 0 2px}
+    .customapp-product-section .price .compare{color:#6b7280;text-decoration:line-through;font-weight:600}
+    .shopify-payment-button__button:after {display: none;}.shopify-payment-button__button:before {display: none;}
+    .stock.out .stock-msg{color: #ff0000;}
+    .stock-count {margin: 15px 0;}
+    .customapp-product-section .shopify-payment-button__button{ background:var(--brand);color:var(--btn_text_color);}
+    /* Accordion */
+    .customapp-product-section .accordion{border-top:1px solid var(--stroke);margin-top:12px}
+    .customapp-product-section .acc{border-bottom:1px solid var(--stroke)}
+    .customapp-product-section .acc button{font-size: 18px;width:100%;text-align:left;background:#fff;border:0;padding:16px 6px;display:flex;justify-content:space-between;align-items:center;font-weight:700;cursor:pointer}
+    .customapp-product-section .acc .panel{max-height:0;overflow:hidden;transition:max-height .25s ease;line-height:1.6;color:#374151;padding:0 6px}
+    .customapp-product-section .acc[aria-expanded="true"] .panel{max-height:300px;padding:0 6px 14px}
+
+    /* Trust row */
+    .trust{display:grid;gap:10px;margin:20px 0 8px}
+    .trust .item{display:flex;gap:10px;align-items:center;color:#374151}
+    .trust .item small{color:var(--muted)}
+
+    /* Sticky bar (mobile) */
+    .customapp-product-section .sticky{display:none}
+    .customapp-product-section .acc button svg {width: 15px;height: 15px;transition: ease 0.7s;}
+     .customapp-product-section [aria-expanded="true"] svg {transform: rotate(45deg);}
+     .customapp-product-section .swiper-pagination-bullet-active {background: #000000;}
+    @media (max-width: 900px){
+      .customapp-product-section .grid{grid-template-columns: 100%;gap: 16px;width: 100%;}
+      .customapp-product-section .feature-row-icon{grid-template-columns:1fr 1fr; gap: 5px;margin: 20px 0 20px;}
+      .customapp-product-section .qty-row{flex-wrap: wrap; max-width: 100%;}
+      .customapp-product-section .sticky{display:flex;gap:12px;align-items:center;position:fixed;left:0;right:0;bottom:0;padding:10px 16px;background:#fff;border-top:1px solid var(--stroke);box-shadow:0 -10px 30px rgba(0,0,0,.05);z-index:40}
+      .customapp-product-section .sticky .s-price{font-weight:800;font-size:18px;width: 50%;}
+      .customapp-product-section .page{padding-bottom:84px}
+      .customapp-product-section .btn, .customapp-product-section .shopify-payment-button__button{min-width: 100%;width:100%;min-height: 45px;font-size: 14px;width: 100%;}
+      .shopify-payment-button {width: 100%;}
+      .customapp-product-section .title {font-size: 36px !important;}
+      .customapp-product-section .subtitle {font-size: 14px !important;}
+      .customapp-product-section .thumbs-swiper .swiper-slide {height: 100%;}
+      .customapp-product-section .price {font-size: 20px !important;}
+      .customapp-product-section .feature-row-icon .chip {display: flex;gap: 8px;padding: 5px;font-size: 13px;white-space: nowrap;}
+      .customapp-product-section .feature-row-icon img {width: 24px;height: 24px;}
+      .customapp-product-section .feature-row-icontext .textblock {font-size: 14px;}
+      .customapp-product-section .trust-badges .item-badges span {font-size: 14px;}
+      .customapp-product-section .page {max-width: 100%;margin: auto;padding: 24px 20px;}
+      .customapp-product-section .acc button {font-size: 17px;}
+      .customapp-product-section .sticky .btn {min-width: 50% !important;max-width: 100% !important;}
+    }
+
+    /* On small screens, always show thumbs under the main image */
+    @media (max-width: 700px){
+      .cl-gallery.thumbs-left,
+      .cl-gallery.thumbs-right{
+        {% comment %} flex-direction:column; {% endcomment %}
+        flex-direction: row;
+      }
+      {% comment %} .cl-gallery.thumbs-left .thumbs-swiper,
+      .cl-gallery.thumbs-right .thumbs-swiper{
+        width:100%;min-width:0;order:2;margin-top:12px;
+      } {% endcomment %}
+      .cl-gallery.thumbs-left .thumbs-swiper, .cl-gallery.thumbs-right .thumbs-swiper {
+        display: none;
+      }
+      .thumbs-swiper .swiper-slide{height:100%}
+    }
+
+    .customapp-product-section .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .customapp-product-section .trust-badges {margin: 10px 0;padding: 10px;border-radius: 5px;}
+    .customapp-product-section .trust-badges .item-badges svg {width: 23px;height: 23px;}
+    .customapp-product-section .trust-badges .item-badges {display: flex;align-items: center;gap: 10px;}
+    .customapp-product-section .trust-badges .item-badges span {font-size: 16px;}
+    @media (min-width:1024px){.right_image-media .cl-gallery {order: 2;}
+    .cl-gallery.thumbs-left.enable_sticky {position: sticky;top: 50px;}
+    }
+    .customapp-product-section .btn[disabled] {cursor: no-drop;}
+  </style>
+
+<div class="page">
+  {% if section.settings.show_breadcrumbs %}
+    <div class="breadcrumbs"><a href="{{ routes.root_url }}">Home</a> / {{ product.type | default: 'Products' }}</div>
+  {% endif %}
+
+  <div class="grid {% if section.settings.enable_left %} right_image-media {%  endif %}">
+    <!-- LEFT: Swiper Gallery -->
+    <div class="cl-gallery thumbs-{{ section.settings.thumb_position | default: 'bottom' }} {% if section.settings.enable_sticky %} enable_sticky {%  endif %}" aria-label="Product gallery" >
+      
+       {% if product.media != blank %}
+      <div class="swiper main-swiper" id="main-{{ section.id }}">
+        <div class="swiper-wrapper">
+          {% for media in product.media %}
+            <div class="swiper-slide" data-media-id="{{ media.id }}">
+              <div class="inner-media-block">
+              {% case media.media_type %}
+                {% when 'image' %}
+                  {{ media | image_url: width: 1600 | image_tag: loading: 'eager', alt: product.title }}
+                {% when 'video' %}
+                  {{ media | video_tag: controls: true, class: 'pdp-video' }}
+                {% when 'external_video' %}
+                  {{ media | external_video_tag: class: 'pdp-ext-video' }}
+                {% when 'model' %}
+                  {{ media | model_viewer_tag: reveal: 'interaction', toggleable: true, image_size: '1024x1024', alt: product.title }}
+                {% else %}
+                  {{ media | media_tag }}
+              {% endcase %}
+            </div>
+            </div>
+          {% endfor %}
+        </div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-pagination"></div>
+      </div>
+
+      {% if product.media.size > 1 %}
+      <div class="swiper thumbs-swiper" id="thumbs-{{ section.id }}">
+        <div class="swiper-wrapper">
+          {% for media in product.media %}
+            <div class="swiper-slide">
+              <div class="inner-media-block-thumb">
+              {% case media.preview_image %}
+                {% when blank %}
+                  {{ media | image_url: width: 240 | image_tag: loading: 'lazy', alt: product.title }}
+                {% else %}
+                  {{ media.preview_image | image_url: width: 240 | image_tag: loading: 'lazy', alt: product.title }}
+              {% endcase %}
+            </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+     {% else %}
+       <media-gallery>
+              <div class="placeholder_product_Svg">
+                {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              </div>
+            </media-gallery>
+      {% endif %}
+      
+    </div>
+
+    <!-- RIGHT: Meta & Form (BLOCK-DRIVEN) -->
+    <div class="leftinforblock">
+      <div class="infowaper">
+      {% for block in section.blocks %}
+        {% case block.type %}
+
+          {% when 'brand' %}
+            {% if block.settings.text != blank %}
+              <div class="brand" {{ block.type }} style="color:{{ block.settings.text_color }};font-size:{{ block.settings.text_size }}px;">{{ block.settings.text }}</div>
+            {% endif %}
+
+          {% when 'title' %}
+            <h1 class="title" {{ block.type }} style="color:{{ block.settings.text_color }};font-size:{{ block.settings.text_size }}px;">{{ product.title }}</h1>
+
+          {% when 'subtitle' %}
+            {% if block.settings.text != blank %}
+              <p class="subtitle" {{ block.type }} style="color:{{ block.settings.text_color }};font-size:{{ block.settings.text_size }}px;">{{ block.settings.text }}</p>
+            {% endif %}
+
+          {% when 'rating' %}
+            {% if block.settings.show %}
+              <div class="rating" {{ block.type }}>
+                <div class="stars" aria-hidden="true">★★★★★</div>
+                <strong>{{ block.settings.value }}</strong>              
+              </div>
+            {% endif %}
+
+          {% when 'price' %}
+            <div class="price" data-price {{ block.type }} style="color:{{ block.settings.text_color }};font-size:{{ block.settings.text_size }}px;">
+              <div class="current">{{ current_variant.price | money }}</div>
+              {% if current_variant.compare_at_price > current_variant.price %}
+                <div class="compare">{{ current_variant.compare_at_price | money }}</div>
+              {% endif %}
+            </div>
+
+          
+           
+
+          {% when 'heading' %}
+            {% if block.settings.text != blank %}
+              <div class="subtitle" {{ block.type }} style="color:{{ block.settings.text_color }};font-size:{{ block.settings.text_size }}px;">{{ block.settings.text }}</div>
+            {% endif %}
+
+          {% when 'feature' %}
+            {% assign __has_features = true %}
+
+        {% endcase %}
+      {% endfor %}
+
+      {% if __has_features %}
+        <div class="feature-row-icon">
+          {% for block in section.blocks %}
+            {% if block.type == 'feature' %}
+              <div class="chip" {{ block.shopify_attributes }}>
+                <div class="feature-row-icontext">
+                  <div class="icon-small">
+                    {% if block.settings.image != blank %}
+                      {{ block.settings.image | image_url: width: 600 | image_tag: alt: block.settings.image.alt, loading: "lazy" }}
+                    {% else %}
+                      {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                    {% endif %}
+                  </div>
+                  <div class="textblock">{{ block.settings.text }}</div>
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% for block in section.blocks %}
+        {% case block.type %}
+
+          {% when 'product_form' %}
+            {% if product != blank %}
+            <product-form id="pf-{{ section.id }}" {{ block.shopify_attributes }}>
+              {% assign product_form_id = 'product-form-' | append: section.id %}
+              {% form 'product', product, id: product_form_id, novalidate: 'novalidate' %}
+                <input type="hidden" name="id" value="{{ current_variant.id }}" class="variant-id" />
+
+               
+
+                {% comment %}
+                  Decide how to render each option:
+                  - If the option name contains “Color/Colour” we treat it as color.
+                  - You can force styles via block settings: color_as / other_as.
+                {% endcomment %}
+              {% for option in product.options_with_values %}
+                {% assign option_down = option.name | downcase %}
+                {% assign is_color = false %}
+                {% if option_down contains 'color' or option_down contains 'colour' %}
+                  {% assign is_color = true %}
+                {% endif %}
+
+                {%- comment -%}
+                  Rendering logic:
+                  - Color → based on schema (image / color / pill)
+                  - Others → always pill
+                {%- endcomment -%}
+                {% assign color_render_as = block.settings.color_render_as  %}
+                {% assign render_as = 'pill' %}
+                {% if is_color %}
+                  {% assign render_as = color_render_as %}
+                {% endif %}
+
+                <div class="opt-group {% if block.settings.color_render_as == 'image' or block.settings.color_render_as == 'color' %} color-opt-group {% endif %}">
+                  <div class="opt-label">
+                    <span class="opt-name">
+                      {{ option.name }} :
+                      <span class="seleted-optvalue">{{ option.selected_value }}</span>
+                    </span>
+                  </div>
+
+                 
+
+                  <fieldset class="pills" data-option-index="{{ forloop.index0 }}" {% if product.variants.size > 1 %} {% else %} style="display:none;"{% endif %}>
+                    {% assign opt_pos = option.position %}
+
+                    {% for value in option.values %}
+                      {% capture input_id %}opt-{{ section.id }}-{{ option.position }}-{{ value | handleize }}{% endcapture %}
+
+                      {%- comment -%} Match variant by option position {%- endcomment -%}
+                      {% assign matched_variant = nil %}
+                      {% for v in product.variants %}
+                        {% if opt_pos == 1 and v.option1 == value %}
+                          {% assign matched_variant = v %}{% break %}
+                        {% elsif opt_pos == 2 and v.option2 == value %}
+                          {% assign matched_variant = v %}{% break %}
+                        {% elsif opt_pos == 3 and v.option3 == value %}
+                          {% assign matched_variant = v %}{% break %}
+                        {% endif %}
+                      {% endfor %}
+
+                      {%- comment -%} Build swatch sources {%- endcomment -%}
+                      {% assign swatch_value = null %}
+                      {% assign swatch_image_url = null %}
+                      {% assign swatch_focal_point = null %}
+
+                      {%- if matched_variant and matched_variant.featured_media -%}
+                        {% assign swatch_image_url = matched_variant.featured_media.preview_image | image_url: width: 80 %}
+                      {% elsif matched_variant and matched_variant.featured_image %}
+                        {% assign swatch_image_url = matched_variant.featured_image | image_url: width: 80 %}
+                      {% endif %}
+
+                      {%- if value.swatch and value.swatch.image -%}
+                        {% assign swatch_image_url = value.swatch.image | image_url: width: 50 %}
+                        {% assign swatch_focal_point = value.swatch.image.presentation.focal_point %}
+                      {%- elsif value.swatch and value.swatch.color -%}
+                        {% assign swatch_value = 'rgb(' | append: value.swatch.color.rgb | append: ')' %}
+                      {%- endif -%}
+
+                      <input class="sr-only"
+                            type="radio"
+                            id="{{ input_id | strip }}"
+                            name="options[{{ option.name }}]"
+                            value="{{ value | escape }}"
+                            {% if option.selected_value == value %}checked{% endif %}>
+
+                      <label for="{{ input_id | strip }}"
+                            class="pill{% if is_color %} swatch{% endif %}"
+                            aria-checked="{% if option.selected_value == value %}true{% else %}false{% endif %}">
+
+                        {% if is_color %}
+                          {% case render_as %}
+                            {% when 'image' %}
+                              {% if swatch_image_url %}
+                                <span class="swatch-dot"
+                                  style="background-image:url('{{ swatch_image_url }}');
+                                        {% if swatch_focal_point %}object-position: {{ swatch_focal_point }};{% endif %}">
+                                </span>
+                              {% endif %}
+                              <span class="swatch-label">{{ value }}</span>
+
+                            {% when 'color' %}
+                              {% if swatch_value %}
+                                <span class="swatch-dot" style="background-color: {{ swatch_value }};"></span>
+                              {% endif %}
+                              <span class="swatch-label">{{ value }}</span>
+
+                            {% when 'pill' %}
+                              {{ value }}
+                          {% endcase %}
+                        {% else %}
+                          {{ value }}
+                        {% endif %}
+                      </label>
+                    {% endfor %}
+                  </fieldset>
+                </div>
+              {% endfor %}
+
+
+                
+                {% if block.settings.show_small != blank %}
+                    {% if product.description != blank %}
+                      <div class="product_description{% if settings.enable_animations %} scroll-trigger animate--slide-in{% endif %}">
+                        {{ product.description | truncatewords: 50 }}
+                      </div>
+                      {% else %}
+                      <div class="product_description{% if settings.enable_animations %} scroll-trigger animate--slide-in{% endif %}">
+                        <p class="onboarding_description">{{ 'Here can be a description of the product, its key features and benefits.'  }}</p>
+                      </div>
+                    {% endif %}
+                  
+                  {% endif %}
+
+                {% comment %}
+                  {% if current_variant.sku == blank %}style="display:none"{% endif %}
+                {% endcomment %}
+                <div class="subtitle" style="display:none" data-sku >
+                  SKU: <span>{{ current_variant.sku }}</span>
+                </div>
+
+                  {% if block.settings.show_stock %}
+                    <div class="stock-count">
+                      <div class="stock"
+                          data-stock
+                          data-threshold="{{ block.settings.low_threshold | default: 5 }}"
+                          {{ block.shopify_attributes }}
+                          style="font-weight:600; color:{{ block.settings.text_color }};font-size:{{ block.settings.text_size }}px;">
+                        <span class="stock-msg"></span>
+                      </div>
+                    </div>
+                {% endif %}
+
+
+
+
+
+
+                <div class="qty-row">
+                  <div class="qty">
+                    <button type="button" data-qty="dec" aria-label="Decrease">–</button>
+                    <input id="qty-{{ section.id }}" name="quantity" value="1" inputmode="numeric" />
+                    <button type="button" data-qty="inc" aria-label="Increase">+</button>
+                  </div>
+                  <button type="submit" class="btn" data-atc {% unless current_variant.available %}disabled{% endunless %}>
+                    {% if current_variant.available %}Add To Cart{% else %}Sold out{% endif %}
+                  </button>
+                 
+
+                </div>
+                  {%- if block.settings.show_dynamic_checkout -%}
+                    <div class="shopify-dynamicpayment">
+            {{ form | payment_button }}
+                    </div>
+          {%- endif -%}
+              {%- endform -%}
+          
+            </product-form>
+  {% endif %}
+
+          {% when 'accordion' %}
+            <div class="accordion" {{ block.shopify_attributes }}>
+              <div class="acc" aria-expanded="{{ block.settings.open | default: false }}">
+                <button type="button"><span>{{ block.settings.title }}</span><span class="icon-acc"> 
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="icon icon-plus">
+                  <path d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 144L48 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0 0 144c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144 144 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-144 0 0-144z" fill="var(--text-color)"></path>
+                  </svg>
+                </span></button>
+                <div class="panel">
+                  {% case block.settings.source %}
+                    {% when 'description' %}
+                      {{ product.description | strip_html | truncate: 500 }}
+                    {% when 'ingredients_metafield' %}
+                      {% if product.metafields.custom.ingredients != blank %}
+                        {{ product.metafields.custom.ingredients }}
+                      {% else %}
+                        {{ 'No ingredients added.' }}
+                      {% endif %}
+                    {% when 'custom' %}
+                      {{ block.settings.content }}
+                  {% endcase %}
+                </div>
+              </div>
+            </div>
+
+
+           
+                
+
+
+
+
+      
+            {% when 'share' %}
+          {%- assign abs_url = shop.url | append: product.url -%}
+          {%- assign pin_img = product.featured_media | default: product.featured_image -%}
+          {%- assign pin_img_url = pin_img | image_url: width: 1200 -%}
+
+          <div class="share-row" {{ block.shopify_attributes }}
+              style="--share-color: {{ block.settings.icon_color }}; --share-hover: {{ block.settings.icon_hover }}; font-size: {{ block.settings.text_size }}px;">
+            {% if block.settings.show_label %}
+              <span class="share-label" style="color: {{ block.settings.label_color }}">{{ block.settings.label | default: 'Share:' }}</span>
+            {% endif %}
+            <div class="share-icons">
+              {% if block.settings.show_fb %}
+                <a class="share-ic" data-share-popup
+                  href="https://www.facebook.com/sharer/sharer.php?u={{ abs_url | url_encode }}"
+                  aria-label="Share on Facebook">
+                  
+                  <svg fill="currentColor" height="800px" width="800px" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" 
+                    viewBox="-337 273 123.5 256" xml:space="preserve">
+                  <path d="M-260.9,327.8c0-10.3,9.2-14,19.5-14c10.3,0,21.3,3.2,21.3,3.2l6.6-39.2c0,0-14-4.8-47.4-4.8c-20.5,0-32.4,7.8-41.1,19.3
+                    c-8.2,10.9-8.5,28.4-8.5,39.7v25.7H-337V396h26.5v133h49.6V396h39.3l2.9-38.3h-42.2V327.8z"/>
+                  </svg>
+                </a>
+              {% endif %}
+
+              {% if block.settings.show_x %}
+                <a class="share-ic" data-share-popup
+                  href="https://twitter.com/intent/tweet?url={{ abs_url | url_encode }}&text={{ product.title | url_encode }}"
+                  aria-label="Share on X">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M4 3h4.1l4.3 5.9L17.9 3H21l-6.9 8.1L21.5 21h-4.1l-4.8-6.4L7 21H3l7.3-8.6L4 3z"/></svg>
+                </a>
+              {% endif %}
+
+              {% if block.settings.show_pinterest %}
+                <a class="share-ic" data-share-popup
+                  href="https://pinterest.com/pin/create/button/?url={{ abs_url | url_encode }}&media={{ pin_img_url | url_encode }}&description={{ product.title | url_encode }}"
+                  aria-label="Share on Pinterest">
+                 
+                    <svg fill="currentColor"  version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"  width="800px"
+                    height="800px" viewBox="0 0 512 512" xml:space="preserve">
+
+                    <g id="7935ec95c421cee6d86eb22ecd12951c">
+
+                    <path style="display: inline;" d="M220.646,338.475C207.223,408.825,190.842,476.269,142.3,511.5
+                    c-14.996-106.33,21.994-186.188,39.173-270.971c-29.293-49.292,3.518-148.498,65.285-124.059
+                    c76.001,30.066-65.809,183.279,29.38,202.417c99.405,19.974,139.989-172.476,78.359-235.054
+                    C265.434-6.539,95.253,81.775,116.175,211.161c5.09,31.626,37.765,41.22,13.062,84.884c-57.001-12.65-74.005-57.6-71.822-117.533
+                    c3.53-98.108,88.141-166.787,173.024-176.293c107.34-12.014,208.081,39.398,221.991,140.376
+                    c15.67,113.978-48.442,237.412-163.23,228.529C258.085,368.704,245.023,353.283,220.646,338.475z">
+
+                    </path>
+
+                    </g>
+
+                    </svg>
+                </a>
+              {% endif %}
+
+              {% if block.settings.show_email %}
+                <a class="share-ic"
+                  href="mailto:?subject={{ product.title | url_encode }}&body={{ abs_url | url_encode }}"
+                  aria-label="Share by email">
+                
+                  <svg fill="currentColor"  width="800px" height="800px" viewBox="0 0 1920 1920" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M0 1694.235h1920V226H0v1468.235ZM112.941 376.664V338.94H1807.06v37.723L960 1111.233l-847.059-734.57ZM1807.06 526.198v950.513l-351.134-438.89-88.32 70.475 378.353 472.998H174.042l378.353-472.998-88.32-70.475-351.134 438.89V526.198L960 1260.768l847.059-734.57Z" fill-rule="evenodd"/>
+                  </svg>
+                </a>
+              {% endif %}
+            </div>
+          </div>
+
+            {% when 'benefit' %}
+        {% if block.settings.text != blank %}
+          <div class="trust-badges trust-badges-{{block.id }}" style=" background:{{block.settings.bg_color}};" {{ block.shopify_attributes }}>
+              <div class="item-badges" {{ block.shopify_attributes }}>
+                  {%- case block.settings.icon -%} {%- when 'truck' -%}
+
+                 <svg version="1.0" xmlns="http://www.w3.org/2000/svg"
+                      width="512.000000pt" height="512.000000pt" viewBox="0 0 512.000000 512.000000"
+                      preserveAspectRatio="xMidYMid meet">
+
+                      <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)"
+                      fill="#000000" stroke="none">
+                      <path d="M203 4442 c-100 -35 -171 -115 -193 -216 -8 -36 -10 -444 -8 -1396
+                      l3 -1345 28 -57 c32 -64 80 -111 146 -142 41 -18 68 -21 232 -24 l185 -4 11
+                      -76 c15 -100 44 -178 98 -258 l43 -64 -333 0 c-238 0 -342 -3 -360 -12 -69
+                      -31 -71 -139 -4 -174 42 -21 4976 -21 5018 0 47 25 63 83 37 135 -23 43 -54
+                      51 -201 51 l-135 0 35 49 c65 90 114 230 115 331 1 31 6 38 52 65 29 17 67 49
+                      85 73 60 79 64 111 61 483 l-3 334 -285 568 c-304 606 -314 623 -410 670 -44
+                      22 -52 22 -502 25 l-457 3 -3 387 c-3 369 -4 389 -24 433 -31 66 -78 114 -142
+                      146 l-57 28 -1490 2 c-1410 2 -1493 2 -1542 -15z m3006 -196 c15 -8 32 -26 39
+                      -41 9 -20 12 -353 12 -1385 l0 -1360 -747 1 -748 0 -34 72 c-47 100 -158 210
+                      -261 261 -177 86 -363 86 -540 0 -103 -51 -214 -161 -261 -261 l-34 -72 -177
+                      0 c-117 -1 -186 3 -203 11 -38 17 -55 58 -55 128 l0 60 160 0 c174 0 203 7
+                      226 51 20 40 20 458 0 498 -23 44 -52 51 -226 51 l-160 0 0 963 c1 1032 -1
+                      994 51 1023 37 21 2918 20 2958 0z m1145 -1007 c15 -12 45 -57 67 -100 l39
+                      -79 -359 0 c-387 0 -401 -2 -427 -51 -19 -37 -21 -853 -2 -894 25 -56 17 -55
+                      658 -55 l590 0 0 -264 c0 -252 -1 -265 -21 -287 -11 -13 -22 -19 -25 -13 -24
+                      56 -91 148 -146 199 -184 174 -446 212 -678 99 -103 -51 -214 -161 -261 -261
+                      l-34 -72 -147 0 -148 -1 0 900 0 900 434 0 c425 0 434 0 460 -21z m356 -679
+                      l150 -300 -500 0 -500 0 0 300 0 300 350 0 350 0 150 -300z m-4310 -600 l0
+                      -100 -100 0 -100 0 0 100 0 100 100 0 100 0 0 -100z m964 -338 c91 -42 149
+                      -100 194 -190 35 -72 37 -81 37 -172 0 -91 -2 -100 -37 -172 -45 -91 -103
+                      -147 -196 -191 -61 -29 -76 -32 -162 -32 -86 0 -101 3 -162 32 -93 44 -151
+                      100 -196 191 -35 72 -37 81 -37 171 0 87 3 102 32 163 40 85 97 147 172 186
+                      78 42 122 52 213 48 61 -3 92 -11 142 -34z m3120 0 c91 -42 149 -100 194 -190
+                      35 -72 37 -81 37 -172 0 -91 -2 -100 -37 -172 -45 -91 -103 -147 -196 -191
+                      -61 -29 -76 -32 -162 -32 -86 0 -101 3 -162 32 -93 44 -151 100 -196 191 -35
+                      72 -37 81 -37 171 0 87 3 102 32 163 40 85 97 147 172 186 78 42 122 52 213
+                      48 61 -3 92 -11 142 -34z m-757 -440 c15 -100 44 -177 98 -258 l43 -64 -1108
+                      0 -1108 0 43 64 c54 81 83 158 98 258 l11 78 956 0 956 0 11 -78z"/>
+                      <path d="M1051 3846 c-87 -48 -50 -186 49 -186 51 0 100 49 100 99 0 75 -83
+                      124 -149 87z"/>
+                      <path d="M1451 3846 c-67 -37 -65 -143 4 -174 37 -17 1313 -17 1350 0 29 13
+                      55 55 55 88 0 33 -26 75 -55 88 -40 18 -1321 16 -1354 -2z"/>
+                      <path d="M1851 3446 c-67 -37 -65 -143 4 -174 19 -9 148 -12 475 -12 482 0
+                      490 1 516 51 27 52 8 115 -41 137 -39 18 -921 16 -954 -2z"/>
+                      <path d="M1132 1449 c-48 -14 -109 -80 -123 -131 -23 -89 12 -182 88 -229 57
+                      -36 154 -34 210 3 62 41 88 90 88 168 0 77 -26 127 -85 166 -43 29 -125 39
+                      -178 23z"/>
+                      <path d="M4252 1449 c-48 -14 -109 -80 -123 -131 -23 -89 12 -182 88 -229 30
+                      -19 52 -24 105 -24 58 0 72 4 109 30 58 41 84 94 84 170 0 72 -27 123 -85 161
+                      -43 29 -125 39 -178 23z"/>
+                      </g>
+                      </svg>
+                  {%- when 'badge' -%}
+                  <svg version="1.0" xmlns="http://www.w3.org/2000/svg"
+                                width="512.000000pt" height="512.000000pt" viewBox="0 0 512.000000 512.000000"
+                                preserveAspectRatio="xMidYMid meet">
+
+                                <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)"
+                                fill="#000000" stroke="none">
+                                <path d="M1869 5111 c-109 -34 -177 -114 -290 -346 -101 -207 -133 -245 -237
+                                -279 -42 -14 -135 -32 -207 -41 -268 -33 -372 -81 -432 -203 -26 -52 -28 -66
+                                -27 -167 0 -76 8 -142 24 -215 16 -70 24 -139 24 -206 1 -100 1 -101 -36 -157
+                                -21 -31 -102 -120 -181 -199 -172 -172 -198 -215 -205 -331 -4 -74 -3 -81 33
+                                -155 33 -67 58 -96 185 -222 81 -80 160 -167 176 -195 26 -45 29 -59 29 -140
+                                0 -58 -9 -131 -25 -205 -35 -164 -35 -304 1 -381 39 -83 115 -140 231 -174
+                                l57 -16 -28 -52 c-126 -228 -389 -727 -395 -750 -16 -67 41 -165 108 -186 17
+                                -5 105 -12 196 -15 91 -4 222 -9 292 -12 l126 -6 176 -213 c183 -222 211 -245
+                                284 -245 39 1 108 34 126 62 8 12 122 219 254 458 230 420 240 436 282 457 98
+                                50 198 50 299 0 42 -21 49 -33 290 -471 266 -484 273 -494 356 -504 84 -9 109
+                                11 288 227 89 107 169 203 177 213 13 15 49 19 305 28 160 6 304 15 322 21 17
+                                6 47 27 66 48 43 47 54 101 34 157 -8 21 -104 205 -215 409 l-200 370 58 16
+                                c122 33 217 116 246 215 21 74 15 209 -17 349 -15 64 -23 134 -23 195 -1 87 1
+                                99 28 145 16 28 92 113 171 190 188 185 227 248 227 373 0 49 -7 77 -32 130
+                                -26 56 -54 90 -175 209 -80 79 -161 167 -181 197 -52 78 -56 155 -18 341 54
+                                268 37 396 -68 490 -76 69 -149 90 -432 125 -132 17 -192 41 -251 105 -52 55
+                                -73 92 -150 259 -148 323 -314 381 -610 216 -287 -161 -358 -171 -534 -81 -42
+                                21 -125 64 -184 94 -140 72 -236 92 -318 68z m1379 -173 c43 -34 69 -76 147
+                                -233 102 -206 166 -290 255 -335 73 -37 183 -67 275 -75 207 -19 317 -55 347
+                                -116 26 -49 23 -154 -8 -311 -22 -109 -26 -152 -22 -243 4 -107 6 -114 43
+                                -181 29 -52 75 -105 189 -219 258 -256 259 -285 10 -530 -142 -140 -215 -235
+                                -234 -304 -19 -68 -12 -238 15 -366 28 -137 32 -252 10 -295 -33 -64 -109 -92
+                                -315 -115 -149 -17 -214 -33 -298 -73 -97 -46 -185 -156 -254 -316 -49 -116
+                                -109 -217 -149 -250 -73 -62 -141 -47 -355 76 -246 141 -398 152 -606 43 -311
+                                -163 -353 -177 -417 -133 -47 31 -110 129 -162 246 -23 53 -61 126 -84 162
+                                -112 173 -187 209 -533 255 -131 17 -216 48 -246 88 -18 25 -21 42 -20 135 1
+                                68 9 143 23 206 22 105 28 259 12 329 -18 75 -74 150 -232 307 -251 249 -250
+                                285 3 523 124 116 208 225 228 295 19 69 12 238 -15 367 -33 157 -33 260 -2
+                                306 38 57 105 76 410 118 43 6 115 25 160 43 128 50 205 141 297 349 60 134
+                                113 215 160 247 29 20 43 23 84 17 70 -9 158 -45 263 -107 242 -144 411 -146
+                                653 -9 225 129 304 150 368 99z m-1914 -3515 c86 -27 112 -49 172 -140 19 -29
+                                52 -94 74 -144 83 -192 173 -302 272 -335 60 -20 172 -15 232 10 l37 16 -55
+                                -103 c-247 -459 -305 -562 -316 -562 -8 0 -93 96 -190 214 -97 117 -184 217
+                                -193 223 -10 5 -158 16 -329 24 -172 8 -314 16 -316 18 -2 2 95 186 215 410
+                                l218 406 50 -6 c28 -4 85 -18 129 -31z m2850 -369 c120 -223 215 -409 211
+                                -412 -4 -4 -145 -12 -314 -17 -243 -8 -312 -14 -328 -25 -12 -8 -100 -111
+                                -197 -227 -97 -117 -180 -213 -184 -213 -4 0 -70 116 -147 257 -77 142 -160
+                                293 -183 336 -33 61 -39 78 -25 72 110 -48 229 -41 314 17 70 47 122 121 204
+                                293 86 178 137 248 203 276 58 25 146 47 192 48 l36 1 218 -406z"/>
+                                <path d="M2370 4430 c-330 -46 -624 -192 -860 -429 -368 -369 -515 -881 -398
+                                -1386 135 -584 617 -1034 1213 -1130 116 -19 354 -19 470 0 532 86 977 454
+                                1163 960 191 519 69 1113 -312 1522 -211 227 -488 382 -795 444 -110 23 -377
+                                33 -481 19z m425 -167 c475 -82 875 -430 1029 -893 121 -366 76 -776 -121
+                                -1099 -199 -328 -510 -547 -893 -628 -118 -25 -382 -25 -500 0 -539 114 -936
+                                505 -1056 1042 -25 113 -30 353 -10 476 122 739 812 1230 1551 1102z"/>
+                                <path d="M2508 3843 c-9 -10 -68 -123 -132 -250 -64 -128 -117 -233 -119 -233
+                                -1 0 -120 -18 -265 -39 -292 -43 -302 -46 -302 -112 0 -40 -11 -28 313 -339
+                                l77 -75 -45 -263 c-41 -241 -44 -265 -30 -291 33 -65 58 -59 321 79 126 66
+                                233 120 238 120 6 0 113 -54 239 -121 254 -132 281 -140 320 -87 l20 26 -46
+                                269 -46 268 194 191 c170 167 195 195 195 222 0 18 -9 41 -22 55 -21 23 -42
+                                27 -258 56 -129 18 -250 34 -268 38 -32 5 -37 14 -149 237 -63 127 -122 239
+                                -131 249 -9 10 -29 17 -52 17 -23 0 -43 -7 -52 -17z m146 -412 c47 -98 95
+                                -186 104 -195 13 -11 81 -25 221 -45 112 -16 205 -32 207 -34 3 -3 -61 -67
+                                -141 -143 -81 -77 -151 -149 -155 -161 -6 -15 2 -88 25 -224 19 -111 34 -204
+                                32 -205 -2 -2 -85 39 -184 91 -100 52 -191 95 -203 95 -12 0 -103 -43 -202
+                                -96 -99 -53 -181 -94 -184 -92 -2 3 12 93 32 201 20 109 34 207 30 220 -3 12
+                                -72 88 -154 170 -82 81 -146 147 -143 147 64 3 408 62 424 73 13 9 56 87 107
+                                196 46 99 87 181 91 181 3 0 45 -80 93 -179z"/>
+                                </g>
+                                </svg>
+
+
+                  {%- when 'cod' -%} 
+                  <svg version="1.0" xmlns="http://www.w3.org/2000/svg"
+                      width="512.000000pt" height="512.000000pt" viewBox="0 0 512.000000 512.000000"
+                      preserveAspectRatio="xMidYMid meet">
+
+                      <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)"
+                      fill="#000000" stroke="none">
+                      <path d="M1081 4729 c-74 -14 -142 -39 -236 -87 -83 -42 -106 -62 -294 -246
+                      -217 -214 -275 -287 -329 -418 -64 -155 -63 -116 -60 -1479 l3 -1234 23 -75
+                      c89 -292 304 -501 597 -582 80 -23 82 -23 1083 -26 943 -3 1003 -4 997 -20
+                      -26 -60 -28 -90 -11 -136 30 -77 101 -117 183 -101 32 6 65 34 210 177 94 94
+                      177 184 184 199 25 62 8 92 -144 247 -184 186 -206 204 -268 210 -60 6 -100
+                      -10 -139 -54 -45 -52 -49 -106 -13 -192 4 -10 -182 -12 -984 -10 l-988 3 -65
+                      22 c-120 41 -231 134 -289 242 -63 119 -61 69 -61 1367 0 650 3 1196 6 1213
+                      l7 31 2067 0 2067 0 7 -37 c3 -21 6 -567 6 -1213 0 -1292 2 -1242 -61 -1361
+                      -38 -70 -124 -159 -193 -198 -75 -43 -148 -61 -269 -68 -121 -7 -152 -20 -195
+                      -83 -46 -67 -15 -176 61 -218 47 -25 243 -21 352 7 291 76 513 294 597 586
+                      l23 80 0 1260 c0 1408 5 1308 -71 1473 -52 115 -107 183 -316 388 -200 198
+                      -250 235 -382 288 -144 58 -78 56 -1631 55 -786 -1 -1450 -5 -1474 -10z m2934
+                      -324 c97 -26 154 -63 280 -187 l120 -118 -1855 0 -1855 0 120 118 c124 122
+                      183 161 276 186 84 23 2827 23 2914 1z"/>
+                      <path d="M1300 3159 c-177 -30 -319 -170 -377 -374 -14 -50 -17 -118 -21 -399
+                      -4 -379 1 -431 52 -541 59 -127 162 -218 289 -257 89 -27 224 -22 310 11 125
+                      49 239 167 281 291 10 31 20 95 23 145 3 80 1 94 -19 130 -31 53 -101 90 -156
+                      80 -90 -15 -141 -81 -142 -184 0 -60 -25 -114 -68 -146 -21 -15 -43 -20 -94
+                      -20 -60 0 -70 3 -99 30 -58 55 -59 61 -59 442 0 330 1 349 21 389 40 83 144
+                      113 223 65 52 -33 69 -72 76 -173 7 -97 20 -125 81 -166 28 -20 44 -23 89 -20
+                      105 7 150 67 150 200 0 151 -43 260 -142 361 -68 68 -171 121 -268 137 -73 11
+                      -74 11 -150 -1z"/>
+                      <path d="M2485 3159 c-130 -19 -269 -114 -339 -233 -62 -105 -67 -152 -64
+                      -591 3 -373 4 -393 25 -448 49 -129 156 -240 280 -288 87 -33 221 -38 311 -10
+                      167 50 295 190 331 359 15 71 15 762 0 834 -52 249 -289 413 -544 377z m162
+                      -340 c17 -11 41 -39 52 -63 20 -40 21 -59 21 -389 0 -381 -1 -387 -59 -442
+                      -29 -27 -38 -30 -101 -30 -63 0 -72 3 -101 30 -58 55 -59 61 -59 445 0 328 1
+                      353 19 389 43 84 145 111 228 60z"/>
+                      <path d="M3560 3160 c-111 -19 -219 -102 -268 -208 l-27 -57 0 -530 0 -530 29
+                      -59 c37 -76 102 -140 174 -174 48 -23 74 -28 159 -30 123 -4 187 8 283 54 93
+                      44 203 151 248 242 58 117 64 172 60 533 -5 364 -8 385 -87 506 -96 147 -229
+                      230 -404 253 -82 11 -104 11 -167 0z m221 -341 c46 -23 82 -66 104 -121 14
+                      -38 16 -84 13 -348 l-3 -305 -28 -48 c-39 -65 -93 -100 -168 -105 -54 -4 -60
+                      -2 -89 26 l-30 30 0 415 0 415 25 31 c38 44 100 48 176 10z"/>
+                      </g>
+                      </svg>
+                  {%- when 'shield' -%}
+                  <svg version="1.0" xmlns="http://www.w3.org/2000/svg"
+                          width="512.000000pt" height="512.000000pt" viewBox="0 0 512.000000 512.000000"
+                          preserveAspectRatio="xMidYMid meet">
+
+                          <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)"
+                          fill="#000000" stroke="none">
+                          <path d="M2500 5111 c-14 -5 -470 -194 -1015 -420 -775 -322 -997 -419 -1022
+                          -443 -67 -64 -65 -45 -60 -764 4 -671 8 -739 52 -974 127 -670 449 -1283 928
+                          -1761 287 -288 607 -509 992 -687 107 -49 127 -56 185 -56 58 0 79 7 188 57
+                          1125 514 1866 1575 1962 2811 5 71 10 386 10 700 0 534 -2 574 -19 611 -10 22
+                          -32 52 -48 67 -20 19 -338 156 -1028 444 -1021 424 -1059 438 -1125 415z m945
+                          -774 l870 -362 -1 -560 c0 -530 -1 -568 -23 -705 -12 -80 -33 -192 -46 -250
+                          -200 -870 -782 -1604 -1584 -1995 l-102 -50 -132 67 c-810 409 -1387 1161
+                          -1567 2040 -51 250 -55 318 -55 903 l0 549 870 362 c479 200 877 363 885 363
+                          8 0 407 -163 885 -362z"/>
+                          <path d="M3260 3344 c-22 -9 -201 -180 -477 -457 l-443 -441 -222 220 c-181
+                          180 -232 224 -270 239 -152 57 -301 -85 -258 -245 11 -40 46 -79 313 -348 166
+                          -167 318 -313 337 -325 45 -28 139 -30 190 -4 20 9 272 255 561 545 486 487
+                          527 531 539 574 44 165 -116 309 -270 242z"/>
+                          </g>
+                          </svg>
+
+                  {%- when 'return' -%}
+                 <svg version="1.0" xmlns="http://www.w3.org/2000/svg"
+                          width="512.000000pt" height="512.000000pt" viewBox="0 0 512.000000 512.000000"
+                          preserveAspectRatio="xMidYMid meet">
+
+                          <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)"
+                          fill="#000000" stroke="none">
+                          <path d="M2385 4954 c-16 -2 -73 -9 -125 -15 -513 -58 -1021 -307 -1395 -683
+                          -383 -385 -615 -859 -687 -1404 -18 -143 -16 -481 6 -622 38 -256 105 -477
+                          212 -700 66 -137 141 -267 177 -307 42 -47 137 -12 137 49 0 13 -28 68 -61
+                          123 -293 484 -393 1045 -284 1603 164 840 812 1523 1643 1732 677 170 1388 20
+                          1936 -409 l59 -46 -49 -7 c-27 -3 -70 -7 -95 -7 -96 -2 -132 -96 -54 -147 21
+                          -14 45 -14 212 -5 201 12 233 19 252 55 18 32 -4 401 -25 434 -23 35 -57 47
+                          -92 33 -46 -19 -56 -48 -48 -146 3 -47 4 -85 1 -85 -4 0 -36 24 -73 54 -164
+                          132 -432 281 -647 361 -121 45 -334 99 -475 120 -100 15 -461 28 -525 19z"/>
+                          <path d="M2520 4027 c-14 -7 -296 -170 -626 -361 -484 -279 -604 -352 -613
+                          -374 -8 -19 -11 -225 -9 -724 3 -683 3 -698 23 -717 36 -34 1238 -721 1262
+                          -721 27 0 1225 688 1263 726 l25 24 0 710 c0 696 0 710 -20 729 -17 17 -1105
+                          650 -1207 702 -44 22 -64 24 -98 6z m583 -468 c260 -150 478 -277 485 -284 10
+                          -9 -25 -34 -175 -120 -103 -59 -192 -110 -196 -113 -5 -2 -97 47 -205 109
+                          -698 401 -842 488 -830 496 7 4 96 56 198 115 l185 107 33 -20 c19 -10 246
+                          -141 505 -290z m-579 -311 c279 -161 507 -297 507 -303 1 -11 -470 -286 -480
+                          -281 -61 32 -1010 582 -1019 591 -10 9 40 42 225 148 131 75 243 137 249 137
+                          6 0 239 -132 518 -292z m-567 -427 l518 -299 3 -586 c1 -322 0 -586 -2 -586
+                          -2 0 -237 135 -522 299 l-519 300 -3 585 c-1 322 0 586 2 586 3 0 238 -135
+                          523 -299z m1733 -283 l0 -583 -477 -275 c-262 -151 -498 -287 -525 -303 l-48
+                          -27 0 587 0 588 235 135 c130 74 240 137 245 138 6 2 10 -43 10 -118 0 -115 1
+                          -122 25 -145 29 -30 74 -32 106 -6 23 19 24 25 29 196 l5 176 185 109 c102 59
+                          191 108 198 109 9 1 12 -122 12 -581z"/>
+                          <path d="M4435 3895 c-14 -13 -25 -34 -25 -47 0 -13 28 -68 61 -123 293 -484
+                          393 -1045 284 -1603 -164 -840 -815 -1526 -1644 -1732 -688 -171 -1404 -16
+                          -1955 424 l-38 31 43 7 c24 3 63 7 86 7 57 1 89 18 104 53 14 35 2 69 -35 93
+                          -22 15 -44 15 -223 5 -109 -7 -206 -16 -215 -21 -37 -20 -40 -42 -28 -247 6
+                          -108 16 -204 21 -214 13 -23 49 -48 72 -48 10 0 32 14 49 31 l31 30 -6 90 c-4
+                          49 -4 89 -1 89 3 0 35 -24 72 -54 166 -133 431 -282 646 -361 473 -174 1020
+                          -190 1516 -43 830 246 1480 951 1655 1796 39 185 49 296 49 512 0 289 -38 518
+                          -131 784 -60 173 -211 471 -276 544 -28 31 -80 30 -112 -3z"/>
+                          </g>
+                          </svg>
+                  {%- when 'support' -%}
+                  <svg version="1.0" xmlns="http://www.w3.org/2000/svg" width="512.000000pt" height="512.000000pt" viewBox="0 0 512.000000 512.000000" preserveAspectRatio="xMidYMid meet">
+
+                      <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)" fill="#000000" stroke="none">
+                          <path d="M2390 5109 c-323 -37 -658 -174 -909 -372 -301 -239 -518 -558 -622
+                        -917 -53 -181 -62 -254 -68 -540 l-6 -275 -95 -6 c-55 -4 -114 -14 -140 -24
+                        -114 -46 -209 -132 -268 -242 -61 -115 -62 -128 -62 -664 0 -456 1 -491 20
+                        -550 48 -157 172 -281 328 -329 58 -18 93 -20 359 -20 l295 0 34 34 34 34 0
+                        834 c0 831 0 833 -21 868 -33 54 -46 59 -143 60 l-88 0 5 253 c5 286 17 367
+                        77 548 173 521 603 909 1140 1029 277 62 598 40 860 -57 511 -190 863 -595
+                        991 -1138 18 -76 22 -132 26 -362 l5 -273 -84 0 c-97 0 -121 -11 -149 -74 -18
+                        -39 -19 -81 -19 -854 0 -892 -3 -855 60 -887 19 -10 58 -15 115 -15 86 0 86 0
+                        74 -22 -23 -43 -175 -185 -253 -236 -140 -91 -307 -148 -467 -159 l-87 -6 -7
+                        34 c-4 19 -25 72 -47 118 -33 68 -56 101 -122 166 -92 91 -169 134 -300 167
+                        -304 77 -635 -111 -732 -416 -52 -164 -40 -309 37 -465 109 -221 353 -364 594
+                        -348 165 11 338 94 440 210 53 60 120 187 130 246 7 40 8 41 47 41 81 0 255
+                        32 355 65 276 92 491 256 661 506 l72 106 49 7 c116 15 241 80 301 157 17 20
+                        43 64 58 96 l27 58 0 525 0 525 -31 81 c-82 212 -238 356 -402 371 l-59 6 -6
+                        251 c-6 262 -16 355 -61 526 -114 437 -413 834 -816 1083 -319 196 -746 289
+                        -1130 246z m-1350 -3024 l0 -665 -187 0 c-177 0 -191 2 -238 24 -60 28 -97 66
+                        -124 126 -20 43 -21 64 -21 496 0 511 1 518 72 599 69 78 92 85 311 85 l187 0
+                        0 -665z m3424 655 c50 -18 112 -88 147 -162 l34 -73 3 -460 c2 -308 0 -472 -7
+                        -497 -6 -20 -27 -50 -46 -67 -55 -48 -117 -61 -297 -61 l-158 0 0 665 0 665
+                        149 0 c82 0 161 -4 175 -10z m-1592 -1772 c73 -34 152 -112 186 -186 24 -51
+                        27 -69 27 -162 0 -91 -3 -112 -25 -155 -50 -103 -158 -182 -275 -204 -159 -29
+                        -333 64 -402 215 -94 207 10 438 230 510 67 22 190 13 259 -18z" />
+                      </g>
+                  </svg>
+                  {%- endcase -%}
+                  <span style="color:{{block.settings.text_color }}">{{ block.settings.text }}</span>
+                  <style>.trust-badges-{{block.id }} svg path {fill: {{block.settings.text_color }};}</style>
+                </div>
+          </div>
+        {% endif %}
+
+        {% endcase %}
+      {% endfor %}
+       </div>
+    </div>
+
+  </div>
+</div>
+ 
+<div class="sticky" data-sticky>
+  <div class="s-price" data-sticky-price>{{ current_variant.price | money }}</div>
+  <button class="btn" data-sticky-atc {% unless current_variant.available %}disabled{% endunless %}>
+    {% if current_variant.available %}Add To Cart{% else %}Sold out{% endif %}
+  </button>
+</div>
+
+
+<script>
+(function(){
+  const root   = document.querySelector('#customapp-product-{{ section.id }}');
+  if (!root) return;
+
+  let product = JSON.parse(root.dataset.product);
+  let moneyFormat = root.dataset.moneyFormat || "{{ shop.money_format | escape }}";
+  const mediaIds = {{ product.media | map: 'id' | json }};
+  const qtyInput = root.querySelector('#qty-{{ section.id }}');
+
+  /* --- Toggle: update URL with ?variant=ID --- */
+  const syncUrlVariant = (root.dataset.syncUrlVariant == null)
+    ? true
+    : (root.dataset.syncUrlVariant === 'true' || root.dataset.syncUrlVariant === '1');
+
+  function writeVariantToUrl(variantId){
+    if (!syncUrlVariant || !variantId) return;
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.get('variant') !== String(variantId)) {
+        url.searchParams.set('variant', variantId);
+        window.history.replaceState({}, '', url.toString());
+      }
+    } catch(e) { /* noop */ }
+  }
+
+  /* ---- Swiper: initialize (CDN already in header) ---- */
+  let thumbs, main;
+  if (window.Swiper) {
+    thumbs = new Swiper('#thumbs-{{ section.id }}', {
+      spaceBetween: 12,
+      slidesPerView: 5,
+      freeMode: true,
+      watchSlidesProgress: true,
+      direction: (['left','right'].includes('{{ section.settings.thumb_position }}') ? 'vertical' : 'horizontal'),
+      breakpoints: {
+        0:   { slidesPerView: 3, direction: 'horizontal' },   // mobile: always horizontal
+        480: { slidesPerView: 4 },
+        900: { slidesPerView: (['left','right'].includes('{{ section.settings.thumb_position }}') ? 5 : 6) }
+      }
+    });
+
+    main = new Swiper('#main-{{ section.id }}', {
+      spaceBetween: 10,
+      simulateTouch: true,
+      navigation: {
+        nextEl: '#main-{{ section.id }} .swiper-button-next',
+        prevEl: '#main-{{ section.id }} .swiper-button-prev'
+      },
+      pagination: { el: '#main-{{ section.id }} .swiper-pagination', clickable: true },
+      thumbs: { swiper: thumbs }
+    });
+  } else {
+    console.warn('Swiper not found. Make sure the CDN is loaded in the header.');
+  }
+
+  /* ---- Qty stepper ---- */
+  root.querySelectorAll('[data-qty]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      let v = parseInt(qtyInput.value || '1',10);
+      if(btn.dataset.qty==='inc') v += 1; else v = Math.max(1, v-1);
+      qtyInput.value = v;
+    })
+  });
+
+  /* ---- Variant pills (+ selected class + live selected label) ---- */
+  root.querySelectorAll('.pills').forEach(group=>{
+    const radios = group.querySelectorAll('input[type=radio]');
+    function paint(){
+      radios.forEach(input=>{
+        const label = root.querySelector('label[for="'+input.id+'"]');
+        if(label){
+          label.setAttribute('aria-checked', input.checked);
+          label.classList.toggle('selected-optvalue', input.checked);
+        }
+      });
+      const checked = group.querySelector('input[type=radio]:checked');
+      const optWrap = group.closest('.opt-group');
+      const small = optWrap && optWrap.querySelector('.seleted-optvalue');
+      if (small && checked) small.textContent = checked.value;
+    }
+    paint();
+    group.addEventListener('change', () => { paint(); onOptionsChange(); });
+  });
+
+  function onOptionsChange(){
+    const selections = [];
+    root.querySelectorAll('.pills').forEach((set,i)=>{
+      const checked = set.querySelector('input[type=radio]:checked');
+      if(checked) selections[i] = checked.value;
+    });
+    const match = product.variants.find(v => !v.options.some((opt, i) => opt !== selections[i]));
+    updateUI(match);
+  }
+
+  function formatMoney(cents){
+    if (window.Shopify && Shopify.formatMoney) {
+      return Shopify.formatMoney(cents, moneyFormat);
+    }
+    var value = (cents / 100).toFixed(2);
+    var fmt = moneyFormat || (root && root.dataset ? root.dataset.moneyFormat : '') || '$__AMOUNT__';
+    var tokenRE = new RegExp('\\{\\{\\s*[^}]+\\s*\\}\\}', 'g');
+    return String(fmt).replace(tokenRE, value).replace('__AMOUNT__', value);
+  }
+
+  function updateUI(variant){
+    const idInput = root.querySelector('.variant-id');
+    const atcBtn  = root.querySelector('[data-atc]');
+    const stickyBtn = root.querySelector('[data-sticky-atc]');
+    const priceWrap = root.querySelector('[data-price]');
+    const stickyPrice = root.querySelector('[data-sticky-price]');
+    const stockEl = root.querySelector('[data-stock]');
+
+    if(!variant){
+      if (atcBtn) atcBtn.disabled = true;
+      if (stickyBtn) stickyBtn.disabled = true;
+      if (atcBtn) atcBtn.textContent = 'Unavailable';
+      if (priceWrap) { const c = priceWrap.querySelector('.current'); if (c) c.textContent = '—'; }
+      if (stickyPrice) stickyPrice.textContent = '—';
+      if (stockEl) { stockEl.textContent = '—'; stockEl.className = 'stock'; }
+      return;
+    }
+
+    if (idInput) idInput.value = variant.id;
+
+    /* NEW: update URL with ?variant=ID if enabled */
+    writeVariantToUrl(variant.id);
+
+    // Price + compare
+    if (priceWrap) {
+      const cur = priceWrap.querySelector('.current');
+      if (cur) cur.textContent = formatMoney(variant.price);
+      const compareEl = priceWrap.querySelector('.compare');
+      if(variant.compare_at_price && variant.compare_at_price > variant.price){
+        if(compareEl){ compareEl.textContent = formatMoney(variant.compare_at_price); }
+        else{
+          const span = document.createElement('div');
+          span.className = 'compare';
+          span.textContent = formatMoney(variant.compare_at_price);
+          priceWrap.appendChild(span);
+        }
+      } else if(compareEl){ compareEl.remove(); }
+    }
+
+    if(stickyPrice) stickyPrice.textContent = formatMoney(variant.price);
+
+    // Availability buttons
+    if(variant.available){
+      if (atcBtn) { atcBtn.disabled = false; atcBtn.textContent = 'Add To Cart'; }
+      if (stickyBtn) { stickyBtn.disabled = false; stickyBtn.textContent = 'Add To Cart'; }
+    }else{
+      if (atcBtn) { atcBtn.disabled = true; atcBtn.textContent = 'Sold out'; }
+      if (stickyBtn) { stickyBtn.disabled = true; stickyBtn.textContent = 'Sold out'; }
+    }
+
+    // Stock counter (with qty map fallback if provided on the root)
+    if (stockEl) {
+      const threshold = parseInt(stockEl.dataset.threshold || '5', 10);
+      const msgEl = stockEl.querySelector('.stock-msg') || document.createElement('span');
+      msgEl.className = 'stock-msg';
+
+      let qtyMap = {};
+      try { qtyMap = JSON.parse(root.dataset.qtyMap || '{}'); } catch(e) {}
+
+      const rawQty = (variant.inventory_quantity != null ? variant.inventory_quantity : qtyMap[String(variant.id)]);
+      const qtyNum = (typeof rawQty === 'number') ? rawQty : (rawQty == null ? null : parseInt(rawQty, 10));
+      const hasTracking = !!variant.inventory_management;
+      const qtyKnown = hasTracking && Number.isFinite(qtyNum);
+      const qty = qtyKnown ? Math.max(0, qtyNum) : null;
+
+      let text = '';
+      let state = 'in'; // in | low | out
+
+      if (!variant.available || (qtyKnown && qty <= 0)) {
+        text = 'Out of stock';
+        state = 'out';
+      } else if (!qtyKnown) {
+        text = 'In stock';
+        state = 'in';
+      } else if (qty <= threshold) {
+        text = `Hurry, only ${qty} item${qty === 1 ? '' : 's'} left in stock!`;
+        state = 'low';
+      } else {
+        text = `${qty} in stock`;
+        state = 'in';
+      }
+
+      msgEl.textContent = text;
+      if (!stockEl.contains(msgEl)) stockEl.appendChild(msgEl);
+      stockEl.classList.remove('in', 'low', 'out');
+      stockEl.classList.add('stock', state);
+    }
+
+    // Slide to the variant's featured media
+    const mediaId = (variant.featured_media && variant.featured_media.id) || (variant.featured_image && variant.featured_image.id);
+    if (mediaId && Array.isArray(mediaIds) && typeof main !== 'undefined' && main && main.slideTo) {
+      const idx = mediaIds.indexOf(mediaId);
+      if (idx > -1) main.slideTo(idx);
+    }
+  }
+
+  // Accordion
+  root.querySelectorAll('.acc button').forEach(b=>{
+    b.addEventListener('click', ()=> {
+      const acc = b.closest('.acc');
+      acc.setAttribute('aria-expanded', acc.getAttribute('aria-expanded')==='true' ? 'false' : 'true');
+    })
+  });
+
+  // AJAX Add to cart
+  function submitATC(btn){
+    const formData = {
+      id: root.querySelector('.variant-id').value,
+      quantity: parseInt(qtyInput.value || '1', 10)
+    };
+    btn.disabled = true;
+    const txt = btn.textContent;
+    btn.textContent = 'Adding...';
+
+    fetch((window.Shopify && Shopify.routes ? Shopify.routes.root : '/') + 'cart/add.js', {
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body: JSON.stringify(formData)
+    }).then(r=>r.json()).then(_=>{
+      btn.textContent = 'Added ✓';
+      setTimeout(()=>{ btn.textContent = txt; btn.disabled = false; }, 900);
+      document.dispatchEvent(new CustomEvent('cart:updated'));
+    }).catch(_=>{
+      btn.textContent = 'Error'; setTimeout(()=>{ btn.textContent = txt; btn.disabled = false; }, 900);
+    });
+  }
+  const mainATC = root.querySelector('[data-atc]');
+  const stickyATC = root.querySelector('[data-sticky-atc]');
+  if (mainATC) mainATC.addEventListener('click', (e)=>{ e.preventDefault(); submitATC(e.currentTarget); });
+  if (stickyATC) stickyATC.addEventListener('click', (e)=>{ e.preventDefault(); submitATC(e.currentTarget); });
+
+  // Initialize UI with current variant
+  updateUI(product.variants.find(v => v.id === {{ current_variant.id }}) || product.variants[0]);
+
+  // Share popups (skip mailto:)
+  root.querySelectorAll('[data-share-popup]').forEach(a=>{
+    a.addEventListener('click', (e)=>{
+      const href = a.getAttribute('href') || '#';
+      if (href.startsWith('mailto:')) return;
+      e.preventDefault();
+      const w = 600, h = 560;
+      const y = Math.round(window.top.outerHeight/2 + window.top.screenY - (h/2));
+      const x = Math.round(window.top.outerWidth/2  + window.top.screenX - (w/2));
+      window.open(href, 'share', `width=${w},height=${h},left=${x},top=${y},noopener`);
+    });
+  });
+
+  /* ========= Currency change without page reload ========= */
+  function getSelectedVariant(productJson){
+    const selections = [];
+    root.querySelectorAll('.pills').forEach((set,i)=>{
+      const checked = set.querySelector('input[type=radio]:checked');
+      if (checked) selections[i] = checked.value;
+    });
+    return productJson.variants.find(v => !v.options.some((opt, i) => opt !== selections[i]));
+  }
+
+  async function changeCurrency(code){
+    try {
+      await fetch('/localization', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: `currency_code=${encodeURIComponent(code)}&locale={{ request.locale.iso_code }}`
+      });
+
+      const sectionId = '{{ section.id }}';
+      const url = `${window.location.pathname}?section_id=${sectionId}`;
+      const html = await fetch(url, { credentials: 'same-origin' }).then(r => r.text());
+
+      const tmp = document.createElement('div');
+      tmp.innerHTML = html;
+      const fresh = tmp.querySelector('#customapp-product-{{ section.id }}');
+      if (!fresh) return;
+
+      const newMoneyFormat = fresh.dataset.moneyFormat || root.dataset.moneyFormat;
+      const newProduct = JSON.parse(fresh.dataset.product);
+
+      root.dataset.moneyFormat = newMoneyFormat;
+      moneyFormat = newMoneyFormat;
+      product = newProduct;
+
+      const match = getSelectedVariant(product) || product.variants[0];
+      updateUI(match);
+    } catch (e) {
+      console.error('Currency change failed', e);
+    }
+  }
+
+  const currencySelect = document.querySelector('[data-currency-selector]');
+  if (currencySelect) {
+    currencySelect.addEventListener('change', (e) => changeCurrency(e.target.value));
+  }
+  document.addEventListener('currency:changed', (e) => {
+    if (e && e.detail && e.detail.currency) changeCurrency(e.detail.currency);
+  });
+  document.addEventListener('shopify:currency:change', (e) => {
+    if (e && e.detail && e.detail.currency) changeCurrency(e.detail.currency);
+  });
+})();
+</script>
+
+</section>
+
+{% schema %}
+{
+  "name": "custom • product section",
+  "settings": [
+
+    
+    { "type": "product", "id": "product", "label": "Product (for non-product templates)", "info": "When you are on the product page, please do not assign a product here." },
+    { "type": "checkbox", "id": "sync_url_variant", "label": "Update URL with ?variant=ID on selection", "default": false, "info": "This settings for the product page only" },
+    { "type": "checkbox", "id": "show_breadcrumbs", "label": "Show breadcrumbs", "default": false },
+    { "type": "checkbox", "id": "enable_left", "label": "Enable right side media" },
+    { "type": "checkbox", "id": "enable_sticky", "label": "Enable stikcy media block" },    
+    { "type": "color", "id": "brand_color", "label": "Brand color", "default": "#2642bc" },
+    { "type": "color", "id": "btn_color", "label": "Button background color", "default": "#000000" },
+    { "type": "color", "id": "btn_text_color", "label": "Brand label color", "default": "#ffffff" },
+
+    { "type": "select", "id": "thumb_position", "label": "Thumbnail position", "options": [
+      { "value": "bottom", "label": "Bottom" },
+      { "value": "left", "label": "Left" },
+      { "value": "right", "label": "Right" }
+    ], "default": "bottom" },
+   
+  ],
+  "blocks": [
+    {
+      
+      "type": "price",
+      "name": "Price",
+      "limit": 1,
+      "settings": [
+       { "type": "range","id": "text_size","min": 10,"max": 70, "step": 1,"unit": "px","label": "Font size","default": 22},
+        {"type": "color", "id": "text_color","label": "Color","default": "#060606"}
+      ]
+    },
+    {
+      "type": "brand",
+      "name": "Brand label",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "text", "label": "Brand label text", "default": "customapp" },
+        { "type": "range","id": "text_size","min": 10,"max": 70, "step": 1,"unit": "px","label": "Font size","default": 12},
+        {"type": "color", "id": "text_color","label": "Color","default": "#7e7e7e"}
+      ]
+    },
+    {
+      "type": "title",
+      "name": "Product title",
+      "limit": 1,
+      "settings": [
+        { "type": "range","id": "text_size","min": 10,"max": 70, "step": 1,"unit": "px","label": "Font size","default": 34},
+        {"type": "color", "id": "text_color","label": "Color","default": "#000000"}
+      ]
+    },
+   {
+    "type": "subtitle",
+    "name": "Subtitle",
+    "limit": 1,
+    "settings": [
+      { "type": "text", "id": "text", "label": "Subtitle text", "default": "Comfy, Worry-Free, Leak-Proof Protection" },
+      { "type": "range","id": "text_size","min": 10,"max": 70, "step": 1,"unit": "px","label": "Font size","default": 18},
+        {"type": "color", "id": "text_color","label": "Color","default": "#000000"}
+    ]
+   },
+   {
+    "type": "rating",
+    "name": "Rating row",
+    "limit": 1,
+    "settings": [
+      { "type": "checkbox", "id": "show", "label": "Show rating", "default": true },
+      { "type": "text", "id": "value", "label": "Rating value", "default": "4.6" },
+    ]
+  },
+  {
+    "type": "heading",
+    "name": "Features heading",
+    "settings": [
+      { "type": "text", "id": "text", "label": "Heading text" },
+      { "type": "range","id": "text_size","min": 10,"max": 70, "step": 1,"unit": "px","label": "Font size","default": 18},
+        {"type": "color", "id": "text_color","label": "Color","default": "#000000"}
+    ]
+  },
+  {
+    "type": "feature",
+    "name": "Feature Key",
+    "settings": [
+      { "type": "image_picker", "id": "image", "label": "Text"},
+      { "type": "text", "id": "text", "label": "Text", "default": "Ultrathin" }
+    ]
+  },
+  {
+    "type": "product_form",
+    "name": "Product form",
+    "limit": 1,
+    "settings": [
+     {
+      "type": "select",
+      "id": "color_render_as",
+      "label": "Render Color Option As",
+      "options": [
+        { "value": "image", "label": "Image Swatch" },
+        { "value": "color", "label": "Color Swatch" },
+        { "value": "pill", "label": "Normal Pill" }
+      ],
+      "default": "color"
+    },
+      { "type": "checkbox", "id": "show_small", "label": "Show small description", "default": true },
+      { "type": "header", "content": "Stock status" },
+      { "type": "checkbox", "id": "show_stock", "label": "Show stock status", "default": true },
+      { "type": "range", "id": "low_threshold", "label": "Low stock threshold", "min": 1, "max": 50, "step": 1, "default": 5 },
+      { "type": "color", "id": "text_color", "label": "Text color", "default": "#374151" },
+      { "type": "text", "id": "text_size", "label": "Text size (px)", "default": "14" },
+      {
+          "type": "checkbox",
+          "id": "show_dynamic_checkout",
+          "default": true,
+          "label": "Show dynamic checkout buttons",
+          "info": "Using the payment methods available on your store, customers see their preferred option, like PayPal or Apple Pay"
+        },
+    ]
+  },
+  {
+    "type": "accordion",
+    "name": "Accordion item",
+    "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "Description" },
+      {
+        "type": "select",
+        "id": "source",
+        "label": "Content source",
+        "default": "description",
+        "options": [
+          { "label": "Product description", "value": "description" },
+          { "label": "Ingredients (metafield custom.ingredients)", "value": "ingredients_metafield" },
+          { "label": "Custom rich text", "value": "custom" }
+        ]
+      },
+      { "type": "richtext", "id": "content", "label": "Custom content", "default": "<p></p>" },
+      { "type": "checkbox", "id": "open", "label": "Open by default", "default": false }
+    ]
+  },
+  {
+      "type": "benefit",
+      "name": "Benefit / Trust item",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "truck",
+          "options": [
+            { "label": "Delivery truck", "value": "truck" },
+            { "label": "Badge / Star",   "value": "badge" },
+            { "label": "Cash on Delivery","value": "cod" },
+            { "label": "Shield",         "value": "shield" },
+            { "label": "Easy returns",   "value": "return" },
+            { "label": "Support",        "value": "support" }
+          ]
+        },
+        { "type": "text", "id": "text", "label": "Text", "default": "Free Shipping Above Rs.249" },
+        { "type": "color", "id": "bg_color", "label": "Background Color", "default": "#f6f6f6" },
+        { "type": "color", "id": "text_color", "label": "Color", "default": "#000000" },
+
+      ]
+    },
+    {
+    "type": "share",
+    "name": "Share",
+    "settings": [
+      { "type": "checkbox", "id": "show_label", "label": "Show label", "default": true },
+      { "type": "text", "id": "label", "label": "Label", "default": "Share:" },
+
+      { "type": "checkbox", "id": "show_fb", "label": "Facebook", "default": true },
+      { "type": "checkbox", "id": "show_x", "label": "X (Twitter)", "default": true },
+      { "type": "checkbox", "id": "show_pinterest", "label": "Pinterest", "default": true },
+      { "type": "checkbox", "id": "show_email", "label": "Email", "default": true },
+
+      { "type": "color", "id": "icon_color", "label": "Icon color", "default": "#111111" },
+      { "type": "color", "id": "icon_hover", "label": "Icon hover color", "default": "#ff2f74" },
+      { "type": "color", "id": "label_color", "label": "Label color", "default": "#6b7280" },
+      { "type": "text",  "id": "text_size",  "label": "Text size (px)", "default": "14" }
+    ]
+  },
+ 
+],
+"presets": [
+  {
+    "name": " custom (P) • Product section",
+    "category": "custom",
+    "blocks": [
+      { "type": "brand", "settings": { "text": "customapp" } },
+      { "type": "title" },
+      { "type": "price" },
+      { "type": "product_form" },
+      { "type": "benefit", "settings": { "icon": "truck",  "text": "Free Shipping Above Rs.249" } },
+      { "type": "benefit", "settings": { "icon": "cod",    "text": "Cash On Delivery (₹20)" } },
+      { "type": "share", "settings": { "show_label": true } }
+    ]
+  }
+]
+}
+{% endschema %}

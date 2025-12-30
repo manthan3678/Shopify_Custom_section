@@ -1,0 +1,419 @@
+<style>
+    #highlight-text-image-{{ section.id }} {
+      box-sizing: border-box;
+    }
+
+    .highlight-text-image-{{ section.id }} .highlight-text-image__container {
+      width: 100%;
+    }
+    .highlight-text-image__img-desktop {
+    display: block;
+  }
+  .highlight-text-image__img-mobile {
+    display: none;
+  }
+
+  @media (max-width: 767px) {
+    .highlight-text-image__img-desktop {
+      display: none;
+    }
+    .highlight-text-image__img-mobile {
+      display: block;
+      margin: 0 auto;
+    }
+  }
+
+
+    .highlight-text-image-{{ section.id }} .highlight-text-image__heading {
+      font-weight: 600;
+      line-height: 1.3;
+      display: inline-block;
+      word-break: break-word;
+      letter-spacing: normal;
+    }
+
+    .highlight-text-image-{{ section.id }} .highlight-text-image__inline-image {
+      display: inline-block;
+      vertical-align: middle;
+      margin: 10PX 6px;
+      border-radius: {{ section.settings.image_radius }}px;
+      overflow: hidden;
+      transition: border-radius 0.4s ease;
+      position: relative;
+      line-height: 0;
+    }
+
+    .highlight-text-image-{{ section.id }} .highlight-text-image__inline-image img {
+      display: block;
+      width: 100%;
+      height: auto;
+      {% comment %} PADDING:10PX; {% endcomment %}
+      {% comment %} margin:10px; {% endcomment %}
+      transition: transform 0.6s ease;
+      transform-origin: center center;
+    }
+
+    .highlight-text-image-{{ section.id }} .highlight-text-image__img-mobile {
+      display: none !important;
+    }
+
+
+    .highlight-text-image-{{ section.id }} .highlight-text-image__inline-image:hover {
+
+    }
+
+    .highlight-text-image-{{ section.id }} .highlight-text-image__inline-image:hover img {
+      transform: scale(1.05);
+
+    }
+
+    .highlight-text-image-{{ section.id }} .highlight-text-image__inline-image a {
+      display: block;
+      line-height: 0;
+    }
+
+    @media screen and (max-width: 767px) {
+      #highlight-text-image-{{ section.id }} {
+        padding-top: {{ section.settings.padding_top_mobile }}px !important;
+        padding-bottom: {{ section.settings.padding_bottom_mobile }}px !important;
+        padding-left: {{ section.settings.padding_left_mobile }}px !important;
+        padding-right: {{ section.settings.padding_right_mobile }}px !important;
+      }
+
+      .highlight-text-image-{{ section.id }} .highlight-text-image__heading {
+        font-size: {{ section.settings.heading_font_size_mobile }}px !important;
+      }
+
+      .highlight-text-image-{{ section.id }} .highlight-text-image__img-desktop {
+        display: none !important;
+      }
+      .highlight-text-image-{{ section.id }} .highlight-text-image__img-mobile {
+        display: block !important;
+      }
+    }
+</style>
+
+<section
+  id="highlight-text-image-{{ section.id }} scroll-trigger animate--slide-in"
+  class="highlight-text-image-{{ section.id }}"
+  style="
+    background-color: {{ section.settings.bg_color }};
+    max-width: {{ section.settings.max_width }}px;
+    margin: 0 auto;
+    padding-top: {{ section.settings.padding_top_desktop }}px;
+    padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+    padding-left: {{ section.settings.padding_left_desktop }}px;
+    padding-right: {{ section.settings.padding_right_desktop }}px;
+  "
+>
+  <div
+    class="highlight-text-image__container scroll-trigger animate--slide-in"
+    style="text-align: {{ section.settings.text_alignment }};"
+  >
+    {% assign heading_text = section.settings.heading %}
+    {% for block in section.blocks %}
+      {% assign placeholder = '[img' | append: forloop.index | append: ']' %}
+
+      {% capture image_html %}
+          <span class="highlight-text-image__inline-image highlight-text-image__inline-image--{{ forloop.index }} scroll-trigger animate--slide-in">
+            <a href="{{ block.settings.image_link | default: '#' }}" style="display:inline-block;">
+ 
+ {% if block.settings.image != blank %}
+  <img
+    src="{{ block.settings.image | img_url: '600x' }}"
+    height=""
+    width=""
+    alt="{{ block.settings.image.alt | escape }}"
+    loading="lazy"
+    style="
+      width: {{ block.settings.image_width_desktop }}px;
+      border-radius: {{ section.settings.image_radius }}px;
+    "
+    class="highlight-text-image__img-desktop"
+  >
+  <img
+    src="{{ block.settings.image | img_url: '300x' }}"
+    height=""
+    width=""
+    alt="{{ block.settings.image.alt | escape }}"
+    loading="lazy"
+    style="
+      width: {{ block.settings.image_width_mobile }}px;
+      border-radius: {{ section.settings.image_radius }}px;
+    "
+    class="highlight-text-image__img-mobile"
+  >
+
+{% else %}
+  <div
+    class="highlight-text-image__placeholder highlight-text-image__img-desktop"
+    style="
+      width: 200px;
+      height: 200px;
+      border-radius: {{ section.settings.image_radius }}px;
+      overflow: hidden;
+      background: #f5f5f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    "
+  >
+    {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+   
+  </div>
+
+
+{% endif %}
+<style>
+  .highlight-text-image__placeholder .highlight-text-image__img-mobile {
+    display: none !important;
+  }
+
+  @media screen and (max-width: 767px) {
+    .highlight-text-image__placeholder .highlight-text-image__img-desktop {
+      display: none !important;
+    }
+    .highlight-text-image__placeholder .highlight-text-image__img-mobile {
+      display: inline-block !important;
+    }
+  }
+</style>
+
+            </a>
+          </span>
+        {% endcapture %}
+
+      {% assign heading_text = heading_text | replace: placeholder, image_html %}
+    {% endfor %}
+
+    <div
+      class="highlight-text-image__heading scroll-trigger animate--slide-in"
+      style="
+        color: {{ section.settings.heading_color }};
+        font-size: {{ section.settings.heading_font_size_desktop }}px;
+      "
+    >
+      {{ heading_text }}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Highlight Text Images",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout & Style"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Section Max Width (px)",
+      "default": 1200,
+      "min": 600,
+      "max": 2000,
+      "step": 100,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+
+    {
+      "type": "header",
+      "content": "Heading Settings"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading Text",
+      "default": "Make you look [img1] and <br>feel glowy [img2] and healthy [img3]",
+      "info": "Use a specific placeholder format `[imgX]` where you want the image to appear. X is the image index. For example: `[img1]` will be replaced by the first image and use <br> to create a new line within the same content."
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_desktop",
+      "label": "Heading Font Size (Desktop)",
+      "default": 48,
+      "min": 20,
+      "max": 120,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_mobile",
+      "label": "Heading Font Size (Mobile)",
+      "default": 28,
+      "min": 12,
+      "max": 80,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Image Setting"
+    },
+    {
+      "type": "range",
+      "id": "image_radius",
+      "label": "Image Border Radius (px) ",
+      "default": 40,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Padding Top (Desktop)",
+      "default": 60,
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Padding Bottom (Desktop)",
+      "default": 60,
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_left_desktop",
+      "label": "Padding Left (Desktop)",
+      "default": 20,
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_right_desktop",
+      "label": "Padding Right (Desktop)",
+      "default": 20,
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding Top (Mobile)",
+      "default": 40,
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding Bottom (Mobile)",
+      "default": 40,
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_left_mobile",
+      "label": "Padding Left (Mobile)",
+      "default": 16,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_right_mobile",
+      "label": "Padding Right (Mobile)",
+      "default": 16,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image_block",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "url",
+          "id": "image_link",
+          "label": "Image Link"
+        },
+        {
+          "type": "range",
+          "id": "image_width_desktop",
+          "label": "Image Width (Desktop, px)",
+          "default": 200,
+          "min": 50,
+          "max": 600,
+          "step": 10,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "image_width_mobile",
+          "label": "Image Width (Mobile, px)",
+          "default": 120,
+          "min": 50,
+          "max": 300,
+          "step": 5,
+          "unit": "px"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Highlight Text with Images ",
+
+      "blocks": [{ "type": "image_block" }, { "type": "image_block" }, { "type": "image_block" }]
+    }
+  ]
+}
+{% endschema %}

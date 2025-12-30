@@ -1,0 +1,1162 @@
+<style>
+  .home-faq-section-{{ section.id }} .faq-image-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  }
+
+  .home-faq-section-{{ section.id }} .faq-image-wrapper--adapt {
+  aspect-ratio: auto;
+  padding-top: 0 !important;
+  height: auto !important;
+  padding-top: 0;
+  }
+  .home-faq-section-{{ section.id }} .faq-image-wrapper--square {
+  aspect-ratio: 1 / 1;
+  }
+  .home-faq-section-{{ section.id }} .faq-image-wrapper--portrait {
+  aspect-ratio: 3 / 4;
+  }
+  .home-faq-section-{{ section.id }} .faq-image-wrapper--landscape {
+  aspect-ratio: 16 / 9;
+  }
+
+  .home-faq-section-{{ section.id }} .faq-image-wrapper--square { padding-top: 100%; }
+  .home-faq-section-{{ section.id }} .faq-image-wrapper--portrait { padding-top: 133.3333%; }
+  .home-faq-section-{{ section.id }} .faq-image-wrapper--landscape { padding-top: 56.25%; }
+  .home-faq-section-{{ section.id }} .faq-image-wrapper--adapt { padding-top: 0; }
+
+  /* absolutely position image to fill the wrapper */
+  .home-faq-section-{{ section.id }} .faq-image-wrapper img,
+  .home-faq-section-{{ section.id }} .faq-image-wrapper .home-faq-section-{{ section.id }}__placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  }
+
+  /* ensure placeholders also fill correctly */
+  .home-faq-section-{{ section.id }} .home-faq-section-{{ section.id }}__placeholder {
+  min-height: 0;
+  }
+
+  :root {
+  --hf-transition: {{ section.settings.transition_duration }}s;
+  --hf-interval-ms: {{ section.settings.rotate_interval | times: 1000 }};
+  }
+
+  .home-faq-section-{{ section.id }} { box-sizing: border-box; }
+  .home-faq-section-{{ section.id }}__wrap { width: 100%; box-sizing: border-box; }
+  .home-faq-section-{{ section.id }}__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: CENTER;
+  }
+  .home-faq-section-{{ section.id }}__grid.reverse { direction: rtl; }
+  .home-faq-section-{{ section.id }}__grid.reverse .home-faq-section-{{ section.id }}__content { direction: ltr; }
+
+  /* MEDIA */
+  .home-faq-section-{{ section.id }}__media { position: relative; overflow: hidden; min-height: 480px;   display: flex; }
+  .home-faq-section-{{ section.id }}__main-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--hf-transition) ease, opacity var(--hf-transition) ease;
+  transform: translateX(0);
+  opacity: 1;
+  }
+  .home-faq-section-{{ section.id }}__placeholder {
+  background: linear-gradient(90deg, rgba(0,0,0,0.04), rgba(0,0,0,0.02));
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  }
+
+  /* CONTENT */
+  .home-faq-section-{{ section.id }}__top-label { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; color: {{ section.settings.top_label_color }}; }
+  .home-faq-section-{{ section.id }}__heading { margin: 0 0 18px; line-height: 1.05; font-weight: 600; color: {{ section.settings.heading_color }}; }
+  .home-faq-section-{{ section.id }}__heading-italic { display:block; font-style: italic; font-weight: 300; margin-top:6px; }
+
+  /* List */
+  .home-faq-section-{{ section.id }}__list-wrap { margin-top: 12px; position: relative; }
+  .home-faq-section-{{ section.id }}__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+
+  overflow-y: auto;
+  padding-right: 8px;
+  }
+
+  .home-faq-section-{{ section.id }}__item {
+  position: relative;
+  padding: 5px 0 10px 0;
+  transition: background .18s ease;
+  }
+
+
+  .home-faq-section-{{ section.id }}__trigger {
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0;
+  cursor: pointer;
+  outline: none;
+  }
+
+  .home-faq-section-{{ section.id }}__num {
+  min-width: 44px;
+  color: {{ section.settings.question_color }};
+  font-size: {{ section.settings.question_size_desktop }}px;
+  font-weight: 500;
+  }
+
+  .home-faq-section-{{ section.id }}__question { flex: 1; font-weight: 500; }
+
+  .home-faq-section-{{ section.id }}__icon { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
+  .home-faq-section-{{ section.id }}__icon svg { display: block; transition: transform .28s ease; }
+
+  /* Toggle icon visibility via CSS class on .active item */
+  .home-faq-section-{{ section.id }}__icon-plus { opacity: 1; transform: rotate(0deg); }
+  .home-faq-section-{{ section.id }}__icon-minus { opacity: 0; transform: rotate(-180deg); }
+  .home-faq-section-{{ section.id }}__item.active .home-faq-section-{{ section.id }}__icon-plus { opacity: 0; transform: rotate(-180deg); }
+  .home-faq-section-{{ section.id }}__item.active .home-faq-section-{{ section.id }}__icon-minus { opacity: 1; transform: rotate(0deg); margin-left:-35px; }
+
+  /* Answer with FAQ-like reveal (smooth) */
+  .home-faq-section-{{ section.id }}__answer {
+
+  padding: 0 58px;
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: max-height .45s ease, opacity .35s ease, transform .35s ease;
+  color: {{ section.settings.answer_color }};
+  font-size: {{ section.settings.answer_size_desktop }}px;
+  }
+  .home-faq-section-{{ section.id }}__item.active .home-faq-section-{{ section.id }}__answer {
+  max-height: 600px; /* large enough to reveal content */
+  opacity: 1;
+  transform: translateY(0);
+
+  padding: 0 58px;
+  }
+  }
+
+  /* Per-item bottom progress bar (inside the item) */
+  /* Per-item bottom progress bar (inside the item) */
+  .home-faq-section-{{ section.id }}__item-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: {{ section.settings.progress_height }}px;
+
+  overflow: hidden;
+  border-radius: 2px;
+  }
+
+  .home-faq-section-{{ section.id }}__item-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: {{ section.settings.progress_color }}!important;
+  transition: width linear;
+  transform-origin: left;
+  }
+
+
+  /* Responsive adjustments */
+  @media (max-width: 900px) {
+  .home-faq-section-{{ section.id }}__grid { grid-template-columns: 1fr; gap: 28px; }
+  .home-faq-section-{{ section.id }}__media { min-height: 260px; }
+  .home-faq-section-{{ section.id }}__heading {font-size: {{ section.settings.heading_size_mobile }}px!important;    text-align:center!important;}
+  .home-faq-section-{{ section.id }}__question { font-size: {{ section.settings.question_size_mobile }}px !important; }
+  .home-faq-section-{{ section.id }}__answer { font-size: {{ section.settings.answer_size_mobile }}px !important; }
+  .home-faq-section-{{ section.id }}__wrap{
+  padding: {{ section.settings.padding_top_mobile }}px {{ section.settings.padding_right_mobile  }}px {{ section.settings.padding_bottom_mobile  }}px {{ section.settings.padding_left_mobile  }}px !important;
+  }
+  .home-faq-section-{{ section.id }}__num {
+  min-width: 24px;
+  color: {{ section.settings.question_color }};
+  font-size: {{ section.settings.question_size_mobile }}px;
+  font-weight: 500;
+  }
+  .home-faq-section-{{ section.id }}__trigger {
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  padding: 0;
+  cursor: pointer;
+  outline: none;
+  }
+  .home-faq-section-{{ section.id }}__answer {
+
+  padding: 0 22px;
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: max-height .45s ease, opacity .35s ease, transform .35s ease;
+  color: {{ section.settings.answer_color }};
+  font-size: {{ section.settings.answer_size_desktop }}px;
+  letter-spacing: normal;
+  line-height: 20px;
+  }
+  .home-faq-section-{{ section.id }}__item.active .home-faq-section-{{ section.id }}__answer {
+  max-height: 600px; /* large enough to reveal content */
+  opacity: 1;
+  transform: translateY(0);
+
+  padding: 0 22px;
+  }
+  .home-faq-section-{{ section.id }}__top-label {
+  text-align:center;
+  }
+  }
+</style>
+
+<section class="home-faq-section-{{ section.id }} scroll-trigger animate--slide-in
+" style="background: {{ section.settings.bg_color }}; ">
+  <div
+    class="home-faq-section-{{ section.id }}__wrap scroll-trigger animate--slide-in
+"
+    style="
+      max-width: {{ section.settings.max_width }}px; margin:0 auto;
+      padding: {{ section.settings.padding_top_desktop }}px {{ section.settings.padding_right_desktop }}px {{ section.settings.padding_bottom_desktop }}px {{ section.settings.padding_left_desktop }}px;
+    "
+  >
+    <div class="home-faq-section-{{ section.id }}__grid {% if section.settings.layout == 'right' %}reverse{% endif %}">
+      <div class="home-faq-section-{{ section.id }}__media" aria-hidden="true">
+        <div class="faq-image-wrapper faq-image-wrapper--{{ section.settings.image_ratio }} scroll-trigger animate--slide-in
+">
+          {% if section.settings.image_mode == 'single' %}
+            {% if section.settings.single_image != blank %}
+              <img
+                id="home-faq-main-image-{{ section.id }}"
+                class="home-faq-section-{{ section.id }}__main-image"
+                src="{{ section.settings.single_image | image_url: width: 1600 }}"
+                alt="{{ section.settings.heading | escape }}"
+                width="{{ section.settings.single_image.width }}"
+                height="{{ section.settings.single_image.height }}"
+                style="border-radius: {{ section.settings.image_radius }}px;"
+                loading="lazy"
+              >
+            {% else %}
+              <div
+                id="home-faq-main-image-{{ section.id }}"
+                class="home-faq-section-{{ section.id }}__placeholder"
+                style="border-radius: {{ section.settings.image_radius }}px;  display: flex;"
+              >
+                {{ 'collection-1' | placeholder_svg_tag: 'placeholder-img' }}
+              </div>
+            {% endif %}
+          {% else %}
+            {%- assign first_block = section.blocks.first -%}
+            {% if first_block and first_block.settings.faq_image != blank %}
+              <img
+                id="home-faq-main-image-{{ section.id }}"
+                class="home-faq-section-{{ section.id }}__main-image"
+                src="{{ first_block.settings.faq_image | image_url: width: 1600 }}"
+                alt="{{ first_block.settings.faq_question | escape }}"
+                width="{{ first_block.settings.faq_image.width }}"
+                height="{{ first_block.settings.faq_image.height }}"
+                style="border-radius: {{ section.settings.image_radius }}px;"
+                loading="lazy"
+              >
+            {% else %}
+              <div
+                id="home-faq-main-image-{{ section.id }}"
+                class="home-faq-section-{{ section.id }}__placeholder "
+                style="border-radius: {{ section.settings.image_radius }}px;  display: flex;"
+              >
+                {{ 'collection-1' | placeholder_svg_tag: 'placeholder-img' }}
+              </div>
+            {% endif %}
+          {% endif %}
+        </div>
+      </div>
+
+      <style>
+        .home-faq-section__main-image {
+        transition: opacity 0.4s ease-in-out !important;
+        }
+        .home-faq-section__main-image.fade-out {
+        opacity: 0 !important;
+        }
+        .home-faq-section__main-image.fade-in {
+        opacity: 1 !important;
+        }
+      </style>
+
+      <!-- FAQ CONTENT SIDE -->
+      <div class="home-faq-section-{{ section.id }}__content scroll-trigger animate--slide-in
+">
+        {% if section.settings.top_label != blank %}
+          <div
+            class="home-faq-section-{{ section.id }}__top-label"
+            style="color: {{ section.settings.top_label_color }};  text-align: {{ section.settings.text_alignment }};"
+          >
+            {{ section.settings.top_label }}
+          </div>
+        {% endif %}
+
+        {% if section.settings.heading != blank %}
+          <h2
+            class="home-faq-section-{{ section.id }}__heading"
+            style="color: {{ section.settings.heading_color }}; font-size: {{ section.settings.heading_size_desktop }}px; text-align: {{ section.settings.text_alignment }};"
+          >
+            {{ section.settings.heading }}
+            {% if section.settings.heading_italic != blank %}
+              <em class="home-faq-section-{{ section.id }}__heading-italic">{{ section.settings.heading_italic }}</em>
+            {% endif %}
+          </h2>
+        {% endif %}
+
+        <div class="home-faq-section-{{ section.id }}__list-wrap">
+          <div class="home-faq-section-{{ section.id }}__list">
+            {% for block in section.blocks %}
+              {% assign q = block.settings.faq_question | default: 'Question' %}
+              {% assign a = block.settings.faq_answer | default: 'Answer' %}
+              {% assign img = block.settings.faq_image %}
+
+              <div
+                class="home-faq-section-{{ section.id }}__item"
+                data-index="{{ forloop.index0 }}"
+                {% if section.settings.image_mode == 'per_question' and img != blank %}
+                  data-img="{{ img | image_url: width:1600 }}"
+                {% endif %}
+              >
+                <button class="home-faq-section-{{ section.id }}__trigger" aria-expanded="false">
+                  <div class="home-faq-section-{{ section.id }}__num">
+                    {% if forloop.index < 10 %}0{% endif -%}
+                    {{- forloop.index }}.
+                  </div>
+                  <div
+                    class="home-faq-section-{{ section.id }}__question"
+                    style="color: {{ section.settings.question_color }}; font-size: {{ section.settings.question_size_desktop }}px;"
+                  >
+                    {{ q }}
+                  </div>
+                  <div class="home-faq-section-{{ section.id }}__icon" aria-hidden="true">
+                    <!-- SVG plus/minus: plus visible when closed, minus when open (toggle via CSS class) -->
+                    <svg
+                      class="home-faq-section-{{ section.id }}__icon-plus"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path d="M12 5v14M5 12h14" stroke="{{ section.settings.icon_color }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <svg
+                      class="home-faq-section-{{ section.id }}__icon-minus"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path d="M5 12h14" stroke="{{ section.settings.icon_color }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                </button>
+
+                <div
+                  class="home-faq-section-{{ section.id }}__answer"
+                  style="color: {{ section.settings.answer_color }}; font-size: {{ section.settings.answer_size_desktop }}px;"
+                >
+                  {{ a }}
+                </div>
+
+                <div
+                  class="home-faq-section-{{ section.id }}__item-progress "
+                  style="    background: #80808045 !important;"
+                >
+                  <div
+                    class="home-faq-section-{{ section.id }}__item-progress-fill"
+                    style="background: {{ section.settings.progress_color }}; height: {{ section.settings.progress_height }}px; display:block;    margin-top: 20px;"
+                  ></div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% comment %}
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+        var sid = {{ section.id | json }};
+        var mainImg = document.getElementById("home-faq-main-image-" + sid);
+        var imageMode = {{ section.settings.image_mode | json }};
+
+
+        if (imageMode === "per_question" && mainImg) {
+        var items = document.querySelectorAll(".home-faq-section-" + sid + "__item");
+        items.forEach(function (item) {
+        var trigger = item.querySelector(".home-faq-section-" + sid + "__trigger");
+        var newImg = item.getAttribute("data-img");
+
+        if (!trigger || !newImg) return;
+
+        trigger.addEventListener("click", function () {
+
+        if (mainImg.src.includes(newImg)) return;
+
+        mainImg.classList.add("fade-out");
+        setTimeout(function () {
+        mainImg.src = newImg;
+        mainImg.classList.remove("fade-out");
+        mainImg.classList.add("fade-in");
+        setTimeout(function () {
+        mainImg.classList.remove("fade-in");
+        }, 400);
+        }, 300);
+        });
+        });
+        }
+        });
+      </script>
+      <script>
+    document.addEventListener('DOMContentLoaded', function () {
+    const root = document.querySelector('.home-faq-section-{{ section.id }}');
+    if (!root) return;
+
+    const items = Array.from(root.querySelectorAll('.home-faq-section-{{ section.id }}__item'));
+    const mainImg = root.querySelector('.home-faq-section-{{ section.id }}__main-image');
+    const autoRotate = {{ section.settings.auto_rotate | json }};
+    const rotateInterval = ({{ section.settings.rotate_interval | default: 5 }}) * 1000;
+    const transitionDuration = ({{ section.settings.transition_duration | default: 0.8 }}) * 1000;
+    const trigger = "{{ section.settings.trigger | default: 'hover' }}"; // 'hover' or 'click'
+    let current = 0;
+    let rotateTimer = null;
+    let isHovering = false;
+
+    // Helpers for per-item progress
+    function resetProgressAll() {
+    items.forEach(it => {
+    const fill = it.querySelector('.home-faq-section-{{ section.id }}__item-progress-fill');
+    if (fill) {
+    fill.style.transition = 'none';
+    fill.style.width = '0%';
+    }
+    });
+    }
+
+    function startProgress(index) {
+    const it = items[index];
+    if (!it) return;
+    const fill = it.querySelector('.home-faq-section-{{ section.id }}__item-progress-fill');
+    if (!fill) return;
+
+    fill.style.transition = 'none';
+    fill.style.width = '0%';
+    void fill.offsetWidth; // force reflow
+
+    if (autoRotate && !isHovering) {
+    fill.style.transition = `width ${rotateInterval}ms linear`;
+    fill.style.width = '100%';
+    } else {
+    fill.style.width = '0%';
+    }
+    }
+
+    function stopProgressAllKeepCurrent() {
+    items.forEach(it => {
+    const f = it.querySelector('.home-faq-section-{{ section.id }}__item-progress-fill');
+    if (f) {
+    const computedWidth = window.getComputedStyle(f).width;
+    f.style.transition = 'none';
+    const parent = f.parentElement;
+    if (parent) {
+    const parentWidth = parent.offsetWidth || 1;
+    const px = parseFloat(computedWidth) || 0;
+    const percent = Math.min(100, (px / parentWidth) * 100);
+    f.style.width = percent + '%';
+    }
+    }
+    });
+    }
+
+    // Activate item (open accordion, change image)
+    function activate(index) {
+    if (!items[index]) return;
+    items.forEach(it => it.classList.remove('active'));
+    const it = items[index];
+    // Smooth open/close animation
+    items.forEach(itm => {
+      const ans = itm.querySelector('.home-faq-section-{{ section.id }}__answer');
+      if (ans) {
+        ans.style.maxHeight = itm === it ? ans.scrollHeight + 'px' : '0px';
+        ans.style.opacity = itm === it ? '1' : '0';
+        ans.style.transform = itm === it ? 'translateY(0)' : 'translateY(8px)';
+      }
+    });
+    it.classList.add('active');
+
+    {% comment %} it.classList.add('active'); {% endcomment %}
+
+    // swap image with fade+slide if main image exists and item has data-img
+    const newImg = it.dataset.img;
+    if (newImg && mainImg) {
+    if (mainImg.src !== newImg) {
+      // Create temporary new image for crossfade
+      const tempImg = new Image();
+      tempImg.src = newImg;
+      tempImg.className = mainImg.className;
+      tempImg.style.position = 'absolute';
+      tempImg.style.top = '0';
+      tempImg.style.left = '0';
+      tempImg.style.width = '100%';
+      tempImg.style.height = '100%';
+      tempImg.style.objectFit = 'cover';
+      tempImg.style.opacity = '0';
+      tempImg.style.transition = `opacity ${transitionDuration}ms ease`;
+      mainImg.parentNode.appendChild(tempImg);
+
+      // Fade new image in while fading old one out
+      requestAnimationFrame(() => {
+        tempImg.style.opacity = '1';
+        mainImg.style.transition = `opacity ${transitionDuration}ms ease`;
+        mainImg.style.opacity = '0';
+      });
+
+      // After transition, swap and remove old image
+      setTimeout(() => {
+        mainImg.src = newImg;
+        mainImg.style.opacity = '1';
+        tempImg.remove();
+      }, transitionDuration);
+    }
+
+
+    current = index;
+    resetProgressAll();
+    startProgress(current);
+    }
+
+    function startAutoRotate() {
+    stopAutoRotate();
+    if (!autoRotate || items.length <= 1) return;
+    startProgress(current);
+    rotateTimer = setInterval(() => {
+    const next = (current + 1) % items.length;
+    activate(next);
+    }, rotateInterval);
+    }
+
+    function stopAutoRotate() {
+    if (rotateTimer) { clearInterval(rotateTimer); rotateTimer = null; }
+    stopProgressAllKeepCurrent();
+    }
+
+    // Event binding
+    items.forEach((it, idx) => {
+    const triggerEl = it.querySelector('.home-faq-section-{{ section.id }}__trigger');
+
+    // hover trigger
+    it.addEventListener('mouseenter', () => {
+    isHovering = true;
+    activate(idx);
+    stopAutoRotate();
+    });
+    it.addEventListener('mouseleave', () => {
+    isHovering = false;
+    if (autoRotate) startAutoRotate();
+    });
+
+    // click trigger or to support accessibility toggling
+    triggerEl.addEventListener('click', (e) => {
+    if (trigger === 'click') {
+    const isActive = it.classList.contains('active');
+    if (isActive) {
+    it.classList.remove('active');
+    // stop progress
+    stopProgressAllKeepCurrent();
+    } else {
+    activate(idx);
+    }
+    // temporarily pause auto-rotate then resume
+    if (autoRotate) {
+    stopAutoRotate();
+    setTimeout(() => { if (!isHovering) startAutoRotate(); }, rotateInterval);
+    }
+    }
+    });
+    });
+
+    // Pause auto-rotate while user is over the whole section
+    root.addEventListener('mouseenter', () => {
+    isHovering = true; stopAutoRotate();
+    });
+    root.addEventListener('mouseleave', () => {
+    isHovering = false; if (autoRotate) startAutoRotate();
+    });
+
+    // init
+    if (items.length) {
+    activate(0);
+    }
+    if (autoRotate) startAutoRotate();
+    });
+      </script>
+      <script>
+        document.addEventListener('shopify:section:load', (event) => {
+          const section = event.target;
+          if (!section || !section.classList.contains('home-faq-section')) return;
+
+          // Reinitialize your section’s custom JS logic here
+          initHomeFaqSection(section);
+        });
+
+        document.addEventListener('shopify:section:select', (event) => {
+          const section = event.target;
+          if (!section || !section.classList.contains('home-faq-section')) return;
+
+          // Optional: reinit or refresh visual elements when selected
+          initHomeFaqSection(section);
+        });
+
+        function initHomeFaqSection(section) {
+          // Example: re-bind collapsible FAQ items
+          const faqItems = section.querySelectorAll('.faq-item');
+          faqItems.forEach((item) => {
+            const header = item.querySelector('.faq-question');
+            const content = item.querySelector('.faq-answer');
+            if (!header || !content) return;
+
+            header.onclick = () => {
+              item.classList.toggle('open');
+              content.style.maxHeight = item.classList.contains('open') ? content.scrollHeight + 'px' : null;
+            };
+          });
+
+          // Example: re-run animations or progress bar logic
+          // (put your JS reinitialization here)
+        }
+      </script>
+  {% endcomment %}
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+  var sid = {{ section.id | json }};
+  var root = document.querySelector(".home-faq-section-" + sid);
+  if (!root) return;
+
+  var items = Array.from(root.querySelectorAll(".home-faq-section-" + sid + "__item"));
+  var mainImg = root.querySelector(".home-faq-section-" + sid + "__main-image");
+  var autoRotate = {{ section.settings.auto_rotate | json }};
+  var rotateInterval = ({{ section.settings.rotate_interval | default: 5 }}) * 1000;
+  var transitionDuration = ({{ section.settings.transition_duration | default: 0.8 }}) * 1000;
+  var trigger = "{{ section.settings.trigger | default: 'hover' }}";
+  var current = 0;
+  var rotateTimer = null;
+  var isHovering = false;
+
+  // ----------------------------
+  // Smooth crossfade image logic
+  // ----------------------------
+ function crossfadeImage(newSrc) {
+  if (!mainImg || !newSrc) return;
+
+  const cleanMain = mainImg.src.split("?")[0];
+  const cleanNew = newSrc.split("?")[0];
+  if (cleanMain === cleanNew) return;
+
+  const wrapper = mainImg.parentElement;
+  wrapper.style.position = "relative";
+
+  const temp = new Image();
+  temp.src = newSrc;
+
+  // Get main image border radius
+  const mainStyle = window.getComputedStyle(mainImg);
+  const borderRadius = mainStyle.borderRadius;
+
+  // Apply same layout and radius to temp
+  temp.style.position = "absolute";
+  temp.style.inset = "0";
+  temp.style.width = "100%";
+  temp.style.height = "100%";
+  temp.style.objectFit = "cover";
+  temp.style.borderRadius = borderRadius;
+  temp.style.opacity = "0";
+  temp.style.transition = `opacity ${transitionDuration}ms ease-in-out`;
+  wrapper.appendChild(temp);
+
+  // Wait for new image load to avoid flashing
+  temp.onload = () => {
+    requestAnimationFrame(() => {
+      temp.style.opacity = "1";
+      mainImg.style.transition = "none";
+      mainImg.style.opacity = "1";
+    });
+
+    setTimeout(() => {
+      mainImg.src = newSrc;
+      mainImg.style.opacity = "1";
+      mainImg.style.borderRadius = borderRadius; // Ensure it's retained
+      temp.remove();
+    }, transitionDuration);
+  };
+}
+
+
+  // ----------------------------
+  // Progress bar helpers
+  // ----------------------------
+  function resetProgressAll() {
+    items.forEach(it => {
+      const fill = it.querySelector(".home-faq-section-" + sid + "__item-progress-fill");
+      if (fill) {
+        fill.style.transition = "none";
+        fill.style.width = "0%";
+      }
+    });
+  }
+
+  function startProgress(index) {
+    const it = items[index];
+    if (!it) return;
+    const fill = it.querySelector(".home-faq-section-" + sid + "__item-progress-fill");
+    if (!fill) return;
+
+    fill.style.transition = "none";
+    fill.style.width = "0%";
+    void fill.offsetWidth; // reflow
+    if (autoRotate && !isHovering) {
+      fill.style.transition = `width ${rotateInterval}ms linear`;
+      fill.style.width = "100%";
+    }
+  }
+
+  function stopProgressAllKeepCurrent() {
+    items.forEach(it => {
+      const f = it.querySelector(".home-faq-section-" + sid + "__item-progress-fill");
+      if (f) {
+        const computedWidth = window.getComputedStyle(f).width;
+        const parent = f.parentElement;
+        if (parent) {
+          const parentWidth = parent.offsetWidth || 1;
+          const px = parseFloat(computedWidth) || 0;
+          const percent = Math.min(100, (px / parentWidth) * 100);
+          f.style.transition = "none";
+          f.style.width = percent + "%";
+        }
+      }
+    });
+  }
+
+  // ----------------------------
+  // Activate FAQ item
+  // ----------------------------
+  function activate(index) {
+    if (!items[index]) return;
+
+    items.forEach(it => it.classList.remove("active"));
+    const it = items[index];
+
+    items.forEach(itm => {
+      const ans = itm.querySelector(".home-faq-section-" + sid + "__answer");
+      if (ans) {
+        ans.style.maxHeight = itm === it ? ans.scrollHeight + "px" : "0px";
+        ans.style.opacity = itm === it ? "1" : "0";
+        ans.style.transform = itm === it ? "translateY(0)" : "translateY(8px)";
+      }
+    });
+    it.classList.add("active");
+
+    const newImg = it.dataset.img;
+    if (newImg) crossfadeImage(newImg);
+
+    current = index;
+    resetProgressAll();
+    startProgress(current);
+  }
+
+  // ----------------------------
+  // Auto-rotate control
+  // ----------------------------
+  function startAutoRotate() {
+    stopAutoRotate();
+    if (!autoRotate || items.length <= 1) return;
+    startProgress(current);
+    rotateTimer = setInterval(() => {
+      const next = (current + 1) % items.length;
+      activate(next);
+    }, rotateInterval);
+  }
+
+  function stopAutoRotate() {
+    if (rotateTimer) {
+      clearInterval(rotateTimer);
+      rotateTimer = null;
+    }
+    stopProgressAllKeepCurrent();
+  }
+
+  // ----------------------------
+  // Event bindings
+  // ----------------------------
+  items.forEach((it, idx) => {
+    const triggerEl = it.querySelector(".home-faq-section-" + sid + "__trigger");
+    if (!triggerEl) return;
+
+    it.addEventListener("mouseenter", () => {
+      isHovering = true;
+      if (trigger === "hover") activate(idx);
+      stopAutoRotate();
+    });
+
+    it.addEventListener("mouseleave", () => {
+      isHovering = false;
+      if (autoRotate) startAutoRotate();
+    });
+
+    triggerEl.addEventListener("click", (e) => {
+      if (trigger === "click") {
+        const isActive = it.classList.contains("active");
+        if (isActive) {
+          it.classList.remove("active");
+          stopProgressAllKeepCurrent();
+        } else {
+          activate(idx);
+        }
+        if (autoRotate) {
+          stopAutoRotate();
+          setTimeout(() => { if (!isHovering) startAutoRotate(); }, rotateInterval);
+        }
+      }
+    });
+  });
+
+  // 🟢 Remove hover pause from main image area
+  const imageArea = root.querySelector(".home-faq-section-" + sid + "__media");
+  if (imageArea) {
+    imageArea.addEventListener("mouseenter", () => { /* do nothing */ });
+    imageArea.addEventListener("mouseleave", () => { /* do nothing */ });
+  }
+
+  // ----------------------------
+  // Init
+  // ----------------------------
+  if (items.length) activate(0);
+  if (autoRotate) startAutoRotate();
+});
+
+// ----------------------------
+// Re-initialize for Shopify editor
+// ----------------------------
+document.addEventListener("shopify:section:load", (event) => {
+  const section = event.target;
+  if (section && section.classList.contains("home-faq-section")) {
+    const script = section.querySelector("script");
+    if (script) eval(script.innerText);
+  }
+});
+  </script>
+
+  {% schema %}
+{
+  "name": "Home FAQ Section ",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout Setting"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Section Max Width (px)",
+      "min": 600,
+      "max": 2000,
+      "step": 100,
+      "default": 1200
+    },
+    { "type": "color", "id": "bg_color", "label": "Background Color", "default": "#ffffff" },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Image position",
+      "options": [
+        { "value": "left", "label": "Image Left" },
+        { "value": "right", "label": "Image Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Content Setting"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment",
+      "default": "center",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ]
+    },
+
+    { "type": "text", "id": "top_label", "label": "Top small label (optional)", "default": "FAQ" },
+    { "type": "color", "id": "top_label_color", "label": "Top label color", "default": "#111111" },
+
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Frequently Asked Questions" },
+
+    { "type": "color", "id": "heading_color", "label": "Heading color", "default": "#111111" },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "label": "Heading size desktop (px)",
+      "min": 20,
+      "max": 90,
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading size mobile (px)",
+      "min": 16,
+      "max": 48,
+      "default": 24
+    },
+
+    { "type": "color", "id": "question_color", "label": "Question color", "default": "#111111" },
+    {
+      "type": "range",
+      "id": "question_size_desktop",
+      "label": "Question size desktop (px)",
+      "min": 14,
+      "max": 36,
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "question_size_mobile",
+      "label": "Question size mobile (px)",
+      "min": 12,
+      "max": 28,
+      "default": 16
+    },
+
+    { "type": "color", "id": "answer_color", "label": "Answer color", "default": "#333333" },
+    {
+      "type": "range",
+      "id": "answer_size_desktop",
+      "label": "Answer size desktop (px)",
+      "min": 12,
+      "max": 22,
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "answer_size_mobile",
+      "label": "Answer size mobile (px)",
+      "min": 12,
+      "max": 20,
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Image Settings"
+    },
+    {
+      "type": "radio",
+      "id": "image_mode",
+      "label": "Image Mode",
+      "options": [
+        { "value": "single", "label": "Single Image for Section" },
+        { "value": "per_question", "label": "Image per Question" }
+      ],
+      "default": "per_question"
+    },
+    {
+      "type": "image_picker",
+      "id": "single_image",
+      "label": "Single Image",
+      "info": "Shown when 'Single Image for Section' is selected"
+    },
+
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image aspect ratio",
+      "options": [
+        { "value": "adapt", "label": "Adapt" },
+        { "value": "square", "label": "Square" },
+        { "value": "portrait", "label": "Portrait" },
+        { "value": "landscape", "label": "Landscape" }
+      ],
+      "default": "adapt"
+    },
+    {
+      "type": "range",
+      "id": "image_radius",
+      "label": "Image border radius (px)",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "header",
+      "content": "Faqs Setting"
+    },
+
+    { "type": "checkbox", "id": "auto_rotate", "label": "Enable Auto-Rotate", "default": true },
+    {
+      "type": "range",
+      "id": "rotate_interval",
+      "label": "Change FAQ every (seconds)",
+      "min": 2,
+      "max": 20,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "transition_duration",
+      "label": "Image transition duration (seconds)",
+      "min": 0.1,
+      "max": 2,
+      "step": 0.1,
+      "default": 0.2
+    },
+
+    { "type": "color", "id": "progress_color", "label": "Progress bar color", "default": "#000000" },
+    {
+      "type": "range",
+      "id": "progress_height",
+      "label": "Progress bar thickness (px)",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "default": 2
+    },
+
+    { "type": "color", "id": "icon_color", "label": "Plus/Minus icon color", "default": "#111111" },
+
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Padding Top (Desktop)",
+      "default": 60,
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Padding Bottom (Desktop)",
+      "default": 60,
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_left_desktop",
+      "label": "Padding Left (Desktop)",
+      "default": 20,
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_right_desktop",
+      "label": "Padding Right (Desktop)",
+      "default": 20,
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding Top (Mobile)",
+      "default": 40,
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding Bottom (Mobile)",
+      "default": 40,
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_left_mobile",
+      "label": "Padding Left (Mobile)",
+      "default": 16,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_right_mobile",
+      "label": "Padding Right (Mobile)",
+      "default": 16,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "FAQ Item",
+      "settings": [
+        { "type": "image_picker", "id": "faq_image", "label": "Image for this FAQ (optional)" },
+        { "type": "text", "id": "faq_question", "label": "Question", "default": "What is your return policy?" },
+        { "type": "textarea", "id": "faq_answer", "label": "Answer", "default": "Our return policy is..." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home FAQ (image + faqs)",
+      "blocks": [{ "type": "faq" }, { "type": "faq" }, { "type": "faq" }]
+    }
+  ]
+}
+  {% endschema %}
+</section>
