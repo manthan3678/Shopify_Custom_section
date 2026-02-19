@@ -1,0 +1,961 @@
+<section class="blocksy-page-pricing-{{section.id }}">
+  <div class="blocksy_pricing_table_section blocksy_pricing_table_section-{{ section.id }} blocksy_padding-{{ section.id }}">
+    <div class="blocksy_pricing_t">
+      <div class="blocksy_headings_wrapper">
+        <h2 class="blocksy_pricing_table_heading">{{ section.settings.heading }}</h2>
+        <p class="blocksy_pricing_table_subheading">{{ section.settings.subheading }}</p>
+      </div>
+      <div class="blocksy_pricing_table_swiper blocksy_pricing_table_swiper-{{ section.id }}">
+        <div class="blocksy_pricing_table_wrapper swiper-wrapper">
+          {% for block in section.blocks %}
+            <div class="blocksy_pricing_table swiper-slide">
+              <div class="blocksy_pricing_table_container">
+                {% comment %} Heading & Content {% endcomment %}
+                <div class="blocksy_pricing_table_title_subheading">
+                  <div class="blocksy_card_title_tag">
+                    <h4 class="blocksy_pricing_table_title">{{ block.settings.card_title }}</h4>
+
+                    {% if block.settings.tag_name != blank %}
+                      <span class="blocksy_pricing_table_tag">{{ block.settings.tag_name }}</span>
+                    {% endif %}
+                  </div>
+                  <p class="blocksy_pricing_table_content">{{ block.settings.card_content }}</p>
+                </div>
+                {% comment %} Price And Interval {% endcomment %}
+                <div class="blocksy_pricing_table_price_container">
+                  <h2 class="blocksy_card_price">{{ block.settings.card_price }}</h2>
+                  <p class="blocksy_card_price_text">{{ block.settings.price_interval_text }}</p>
+                </div>
+                {% comment %} Points {% endcomment %}
+                <div class="blocksy_card_benefits">
+                  {{ block.settings.points }}
+                </div>
+                {% comment %} Button {% endcomment %}
+                <div class="blocksy_price_table_btn_container">
+                  <a class="bloksy_price_table_btn" href="{{ block.settings.card_btn_url }}">
+                    <span class="bloksy_price_table_btn-inner">
+                      {{- block.settings.card_btn_label -}}
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+   /* Section Padding */
+   .blocksy-page-pricing-{{section.id }}{
+    background:#0E2647;
+    margin-top:130px;
+    overflow:hidden;
+    position:relative;
+   }
+   .blocksy-page-pricing-{{section.id }}::before {
+    content: "";
+    position: absolute;
+
+    width:100%;
+    height:100%;
+
+    background-image: url({{ 'templates-texture.png' | asset_img_url }});
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position:center 5px;
+
+
+    z-index:1;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    opacity: 1; /* optional tuning */
+    pointer-events: none;
+   }
+   .blocksy_padding-{{ section.id }} {
+       padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+       padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+   }
+
+   /* Section Background */
+   .blocksy_pricing_table_section-{{ section.id }} {
+       background-color: {{ section.settings.bg_color }};
+       max-width: {{ section.settings.section_width }}px;
+       margin: 0 auto;
+       padding-inline: 2rem;
+   }
+
+   /* Titles & Content */
+   .blocksy_pricing_table_section .blocksy_pricing_table_title {
+       font-size: {{ section.settings.title_font_size }}px;
+       color: {{ section.settings.title_color }};
+       letter-spacing: 0;
+       font-weight: {{ section.settings.title_font_weight }};
+       line-height: 100%;
+       margin: 0 0 1.2rem;
+   }
+
+   .blocksy_pricing_table_section .blocksy_pricing_table_content {
+       font-size: {{ section.settings.content_font_size }}px;
+       font-weight: {{ section.settings.content_font_weight }};
+       color: {{ section.settings.content_color }};
+       line-height: 23px;
+       letter-spacing: 0;
+       margin: 0;
+   }
+
+   /* Price */
+   .blocksy_pricing_table_section .blocksy_card_price {
+       font-size: {{ section.settings.price_font_size }}px;
+       font-weight: {{ section.settings.price_font_weight }};
+       color: {{ section.settings.price_color }};
+       letter-spacing: 0;
+       line-height: 100%;
+       margin: 0;
+   }
+
+   .blocksy_pricing_table_section .blocksy_card_price_text {
+       font-size: {{ section.settings.interval_text_font_size }}px;
+       font-weight: {{ section.settings.interval_text_font_weight }};
+       color: {{ section.settings.interval_text_color }};
+       letter-spacing: 0;
+       line-height: 100%;
+       margin: 0;
+   }
+
+   /* Swiper */
+   .blocksy_pricing_table_section .blocksy_pricing_table_swiper {
+       position: relative;
+       z-index:2;
+   }
+
+   .blocksy_pricing_table_swiper,
+   .blocksy_pricing_table_swiper .swiper-wrapper,
+   .blocksy_pricing_table_swiper .swiper-slide {
+       overflow: visible;
+   }
+
+   .blocksy_pricing_table_swiper .swiper-slide {
+       display:flex;
+       height:auto;
+   }
+   /* Cards */
+   .blocksy_pricing_table_section .blocksy_pricing_table {
+       position: relative;
+       z-index: 1;
+       background: linear-gradient(180deg, #0E2647 0%, #00548C 100%);
+       border-radius: {{ section.settings.card_border_radius }}px;
+       transition: all 0.3s ease-in-out;
+   }
+
+   .blocksy_pricing_table::before {
+       content: "";
+       position: absolute;
+       top: -3px;
+       left: -3px;
+       right: -3px;
+       bottom: -3px;
+       border-radius: calc({{ section.settings.card_border_radius }}px + 3px);
+       background: linear-gradient(180deg, #6CCFF6 0%, #B4F76A 100%);
+       opacity: 0;
+       transition: opacity 0.3s ease;
+       z-index: -1;
+   }
+
+   .blocksy_pricing_table:hover::before {
+       opacity: 1;
+   }
+
+   /* Button */
+  .blocksy_pricing_table_section .bloksy_price_table_btn {
+       letter-spacing: 0;
+       font-size: {{ section.settings.btn_text_font_size }}px;
+       text-transform: capitalize;
+       text-decoration: none;
+       color: {{ section.settings.btn_label_color }};
+       font-weight: {{ section.settings.btn_label_font_weight }};
+       background: {{ section.settings.btn_bg_color }};
+       width: 100%;
+       border-radius: {{ section.settings.card_btn_border_radius }}px;
+       display: flex;
+       justify-content: center;
+       transition: all 0.3s ease-in-out;
+       border: 1px solid;
+       padding: 1rem;
+   }
+
+   /* Benefits List */
+   .blocksy_pricing_table_section .blocksy_card_benefits {
+       font-size: {{ section.settings.points_font_size }}px;
+       font-weight: {{ section.settings.points_font_weight }};
+       color: {{ section.settings.points_text_color }};
+       line-height: 100%;
+       letter-spacing: 0;
+   }
+
+   .blocksy_pricing_table_section .blocksy_card_benefits ul {
+       list-style: none;
+       padding-inline: 2rem;
+       padding-inline-start: 0;
+   }
+
+   .blocksy_pricing_table_section .blocksy_card_benefits ul li {
+       position: relative;
+       padding-block: 1.5rem;
+       padding-left: 3rem;
+       padding-right: 2rem;
+       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+   }
+
+   .blocksy_pricing_table_section .blocksy_card_benefits ul li::before {
+       content: "";
+       position: absolute;
+       left: 0;
+       top: 50%;
+       transform: translateY(-50%);
+       width: 20px;
+       height: 20px;
+       background: url("https://cdn.shopify.com/s/files/1/0931/7358/0142/files/pricing_table_svg.svg?v=1770629830") no-repeat center;
+       background-size: contain;
+   }
+
+   /* Tags */
+   .blocksy_pricing_table_section .blocksy_pricing_table_tag {
+       font-size: {{ section.settings.tag_font_size }}px;
+       font-weight: {{ section.settings.tag_font_weight }};
+       color: {{ section.settings.tag_text_color }};
+       background: {{ section.settings.tag_bg_color }};
+       line-height: 100%;
+       letter-spacing: 0;
+       padding: 0.9rem 2.4rem;
+       border-radius: {{ section.settings.tag_border_radius }}px;
+       transition: all 0.3s ease-in-out;
+   }
+
+   /* Title Tag Wrapper */
+   .blocksy_pricing_table_section .blocksy_card_title_tag {
+       display: flex;
+       justify-content: space-between;
+       align-items: start;
+   }
+
+   /* Card Container */
+   .blocksy_pricing_table_section .blocksy_pricing_table_container {
+       position: relative;
+       z-index: 1;
+       padding: 5rem 2.3rem 3.8rem;
+       background: linear-gradient(180deg, #0E2647 0%, #00548C 100%);
+       border-radius: {{ section.settings.card_border_radius }}px;
+       width:100%;
+   }
+
+   /* Price Container */
+   .blocksy_pricing_table_section .blocksy_pricing_table_price_container {
+       display: flex;
+       align-items: end;
+       padding: 2.5rem 1.2rem;
+       border-top: 1px solid rgba(255, 255, 255, 0.3);
+       border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+   }
+
+   /* Title & Subheading */
+   .blocksy_pricing_table_section .blocksy_pricing_table_title_subheading {
+       margin-bottom: 2.5rem;
+   }
+
+   /* Button Container */
+   .blocksy_pricing_table_section .blocksy_price_table_btn_container {
+       display: flex;
+       margin-bottom: 2rem;
+   }
+
+   /* Headings */
+   .blocksy_pricing_table_section .blocksy_pricing_table_heading {
+       font-size: {{ section.settings.heading_font_size }}px;
+       font-weight: {{ section.settings.heading_font_weight }};
+       color: {{ section.settings.heading_color }};
+       text-transform: capitalize;
+       letter-spacing: 0;
+       margin: 0 0 2rem 0;
+   }
+
+   .blocksy_pricing_table_section .blocksy_pricing_table_heading strong {
+       font-weight: {{ section.settings.heading_font_weight }} !important;
+       color: {{ section.settings.heading_highligted_color }};
+   }
+
+   .blocksy_pricing_table_section .blocksy_pricing_table_subheading {
+       font-size: {{ section.settings.subheading_font_size }}px;
+       font-weight: {{ section.settings.subheading_font_weight }};
+       color: {{ section.settings.subheading_color }};
+       letter-spacing: 0;
+       line-height: 30px;
+       margin: 0;
+       width: 100%;
+       max-width: 800px;
+       display: flex;
+       justify-content: center;
+       align-items: center;
+       margin: auto;
+   }
+
+   .blocksy_pricing_table_section .blocksy_headings_wrapper {
+       margin-bottom: 6rem;
+       text-align: {{ section.settings.heading_alignment }};
+       position: relative;
+       z-index: 2;
+   }
+
+   /* Swiper Pagination */
+   .blocksy_pricing_table_section .swiper-pagination {
+       z-index: 1;
+   }
+
+   .blocksy_pricing_table_section .swiper-pagination-bullet-active {
+       background: {{ section.settings.pagination_active_dot_color }};
+   }
+
+   /* Responsive: Mobile */
+   @media screen and (max-width: 749px) {
+      .blocksy-page-pricing-{{section.id }}{
+        margin-top:64px;
+      }
+       .blocksy_pricing_table_section .blocksy_pricing_table_heading {
+           font-size: {{ section.settings.heading_font_size_mobile }}px;
+       }
+
+       .blocksy_pricing_table_section .blocksy_pricing_table_subheading {
+           font-size: {{ section.settings.subheading_font_size_mob }}px;
+       }
+       .blocksy_pricing_table_section .blocksy_headings_wrapper {
+          margin-bottom: 3rem;
+      }
+
+       .blocksy_pricing_table_section .blocksy_pricing_table_swiper {
+           padding-bottom: 4rem;
+       }
+       /* Card Container */
+      .blocksy_pricing_table_section .blocksy_pricing_table_container {
+          padding: 3rem 2rem;
+      }
+       .blocksy_pricing_table_section .blocksy_pricing_table_title{
+           font-size: {{ section.settings.title_font_size_mob }}px;
+       }
+       .blocksy_pricing_table_section .blocksy_pricing_table_content{
+          font-size: {{ section.settings.content_font_size_mob }}px;
+       }
+       .blocksy_pricing_table_section .blocksy_card_price {
+          font-size: {{ section.settings.price_font_size_mob }}px;
+       }
+       .blocksy_pricing_table_section .blocksy_card_price_text {
+          font-size: {{ section.settings.interval_text_font_size_mob }}px;
+       }
+       .blocksy_pricing_table_section .blocksy_card_benefits {
+          font-size: {{ section.settings.points_font_size_mob }}px;
+       }
+        /* Tags */
+       .blocksy_pricing_table_section .blocksy_pricing_table_tag {
+          font-size: {{ section.settings.tag_font_size_mob }}px;
+       }
+       .blocksy_pricing_table_section .bloksy_price_table_btn {
+       letter-spacing: 0;
+       font-size: {{ section.settings.btn_text_font_size_mob }}px;
+       }
+
+   /* Responsive: Desktop */
+   @media screen and (min-width: 750px) {
+       .blocksy_padding-{{ section.id }} {
+           padding-top: {{ section.settings.padding_top }}px;
+           padding-bottom: {{ section.settings.padding_bottom }}px;
+       }
+
+       .blocksy_pricing_table_section .blocksy_pricing_table:hover {
+           transform: translateY(-10px);
+       }
+
+       .blocksy_pricing_table_section .blocksy_pricing_table_wrapper {
+           padding: 7rem 0 0;
+       }
+   }
+</style>
+
+<script>
+  var swiper = new Swiper('.blocksy_pricing_table_swiper-{{ section.id }}', {
+    slidesPerView: {{ section.settings.card_to_show }},
+    spaceBetween: 30,
+    pagination: {
+      el: '.swiper-pagination',
+      clickable: true,
+    },
+    breakpoints: {
+        300: {
+          slidesPerView: 1,
+          spaceBetween: 10,
+        },
+        640: {
+          slidesPerView: 2,
+          spaceBetween: 20,
+        },
+        990: {
+          slidesPerView: {{ section.settings.card_to_show }},
+          spaceBetween: 30,
+        }
+      },
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Pricing Table",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Pricing table"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Perfect plan for growing teams!"
+    },
+    {
+      "type": "number",
+      "id": "heading_font_size",
+      "label": "Heading font size",
+      "default": 60,
+      "info": "In px"
+    },
+    {
+      "type": "number",
+      "id": "heading_font_size_mobile",
+      "label": "Heading font size (Mobile)",
+      "default": 60,
+      "info": "In px"
+    },
+    {
+      "type": "number",
+      "id": "subheading_font_size",
+      "label": "Subheading font size",
+      "default": 18,
+      "info": "In px"
+    },
+    {
+      "type": "number",
+      "id": "subheading_font_size_mob",
+      "label": "Subheading font size (Mobile)",
+      "default": 18,
+      "info": "In px"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_weight",
+      "min": 100,
+      "max": 900,
+      "step": 100,
+      "default": 700,
+      "label": "Heading font weight"
+    },
+    {
+      "type": "range",
+      "id": "subheading_font_weight",
+      "min": 100,
+      "max": 900,
+      "step": 100,
+      "default": 400,
+      "label": "Subheading font weight"
+    },
+    {
+      "type": "color_background",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "heading_highligted_color",
+      "label": "Heading Highlighted color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "subheading_color",
+      "label": "Subheading color",
+      "default": "#000000"
+    },
+    {
+      "type": "color_background",
+      "id": "pagination_active_dot_color",
+      "label": "Pagination active dot color",
+      "default": "#8c60f3"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "number",
+      "id": "section_width",
+      "label": "Section width",
+      "default": 1200,
+      "info": "In pixels(px)"
+    },
+
+    {
+      "type": "header",
+      "content": "Price card settings"
+    },
+    {
+      "type": "range",
+      "id": "card_to_show",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 3,
+      "label": "Number of cards in a row"
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "min": 0,
+      "max": 100,
+      "unit": "px",
+      "label": "Card border radius",
+      "default": 30,
+      "step": 5
+    },
+    {
+      "type": "range",
+      "id": "tag_border_radius",
+      "min": 0,
+      "max": 100,
+      "unit": "px",
+      "label": "Card tag border radius",
+      "default": 30,
+      "step": 5
+    },
+    {
+      "type": "range",
+      "id": "card_btn_border_radius",
+      "min": 0,
+      "max": 100,
+      "unit": "px",
+      "label": "Card button border radius",
+      "default": 10,
+      "step": 5
+    },
+    {
+      "type": "number",
+      "id": "title_font_size",
+      "label": "Title font size",
+      "default": 20,
+      "info": "In px"
+    },
+    {
+      "type": "number",
+      "id": "title_font_size_mob",
+      "label": "Title font size (Mobile)",
+      "default": 20,
+      "info": "In px"
+    },
+    {
+      "type": "number",
+      "id": "content_font_size",
+      "label": "Content font size",
+      "default": 16,
+      "info": "In px"
+    },
+    {
+      "type": "number",
+      "id": "content_font_size_mob",
+      "label": "Content font size (Mobile)",
+      "default": 16,
+      "info": "In px"
+    },
+    {
+      "type": "number",
+      "id": "price_font_size",
+      "label": "Price font size",
+      "default": 30,
+      "info": "In px"
+    },
+    {
+      "type": "number",
+      "id": "price_font_size_mob",
+      "label": "Price font size (Mobile)",
+      "default": 30,
+      "info": "In px"
+    },
+    {
+      "type": "number",
+      "id": "interval_text_font_size",
+      "label": "Price interval text font size",
+      "default": 14,
+      "info": "In px"
+    },
+    {
+      "type": "number",
+      "id": "interval_text_font_size_mob",
+      "label": "Price interval text font size (Mobile)",
+      "default": 14,
+      "info": "In px"
+    },
+    {
+      "type": "number",
+      "id": "btn_text_font_size",
+      "label": "Button text font size",
+      "default": 20,
+      "info": "In px"
+    },
+    {
+      "type": "number",
+      "id": "btn_text_font_size_mob",
+      "label": "Button text font size (Mobile)",
+      "default": 20,
+      "info": "In px"
+    },
+    {
+      "type": "number",
+      "id": "points_font_size",
+      "label": "Benefits texts font size",
+      "default": 16,
+      "info": "In px"
+    },
+    {
+      "type": "number",
+      "id": "points_font_size_mob",
+      "label": "Benefits texts font size (Mobile)",
+      "default": 16,
+      "info": "In px"
+    },
+    {
+      "type": "number",
+      "id": "tag_font_size",
+      "label": "Tag font size",
+      "default": 14,
+      "info": "In px"
+    },
+    {
+      "type": "number",
+      "id": "tag_font_size_mob",
+      "label": "Tag font size (Mobile)",
+      "default": 14,
+      "info": "In px"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color",
+      "default": "#000"
+    },
+    {
+      "type": "color",
+      "id": "card_icon_color",
+      "label": "Icon color",
+      "default": "#000"
+    },
+    {
+      "type": "color",
+      "id": "content_color",
+      "label": "Content color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "price_color",
+      "label": "Price color",
+      "default": "#000"
+    },
+    {
+      "type": "color",
+      "id": "interval_text_color",
+      "label": "Price interval text color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "btn_label_color",
+      "label": "Button label color",
+      "default": "#fff"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg_color",
+      "label": "Button background color",
+      "default": "#8C60F3"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg_hov_color",
+      "label": "Button hover background color",
+      "default": "#000"
+    },
+    {
+      "type": "color",
+      "id": "btn_box_shadow_color",
+      "label": "Button box shadow color",
+      "default": "#BEA5F9"
+    },
+    {
+      "type": "color",
+      "id": "points_text_color",
+      "label": "Benefits text color",
+      "default": "#000"
+    },
+    {
+      "type": "color",
+      "id": "points_icon_color",
+      "label": "Benefits icon color",
+      "default": "#8A2BE2"
+    },
+    {
+      "type": "color",
+      "id": "tag_text_color",
+      "label": "Tag text color",
+      "default": "#fff"
+    },
+    {
+      "type": "color_background",
+      "id": "tag_bg_color",
+      "label": "Tag background color",
+      "default": "#8C60F3"
+    },
+    {
+      "type": "color",
+      "id": "tag_box_shadow_color",
+      "label": "Tag box shadow color",
+      "default": "#BEA5F9"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card background color",
+      "default": "#F8F6FC"
+    },
+    {
+      "type": "range",
+      "id": "title_font_weight",
+      "min": 100,
+      "max": 900,
+      "step": 100,
+      "default": 600,
+      "label": "Title font weight"
+    },
+
+    {
+      "type": "range",
+      "id": "content_font_weight",
+      "min": 100,
+      "max": 900,
+      "step": 100,
+      "default": 400,
+      "label": "Content font weight"
+    },
+
+    {
+      "type": "range",
+      "id": "price_font_weight",
+      "min": 100,
+      "max": 900,
+      "step": 100,
+      "default": 600,
+      "label": "Price font weight"
+    },
+
+    {
+      "type": "range",
+      "id": "interval_text_font_weight",
+      "min": 100,
+      "max": 900,
+      "step": 100,
+      "default": 400,
+      "label": "Price interval text font weight"
+    },
+
+    {
+      "type": "range",
+      "id": "btn_label_font_weight",
+      "min": 100,
+      "max": 900,
+      "step": 100,
+      "default": 600,
+      "label": "Button label font weight"
+    },
+
+    {
+      "type": "range",
+      "id": "points_font_weight",
+      "min": 100,
+      "max": 900,
+      "step": 100,
+      "default": 400,
+      "label": "Benefits text font weight"
+    },
+
+    {
+      "type": "range",
+      "id": "tag_font_weight",
+      "min": 100,
+      "max": 900,
+      "step": 100,
+      "default": 600,
+      "label": "Tag text font weight"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Price table",
+      "settings": [
+        {
+          "type": "select",
+          "id": "card_icon",
+          "label": "Choose icon",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "rocket",
+              "label": "Rocket"
+            },
+            {
+              "value": "coffee_mug",
+              "label": "Coffee mug"
+            },
+            {
+              "value": "diamond",
+              "label": "Diamond"
+            }
+          ],
+          "default": "rocket"
+        },
+        {
+          "type": "textarea",
+          "id": "custom_card_icon",
+          "label": "SVG code for custom icon",
+          "info": "Recommended to add 50x50px of svg only"
+        },
+        {
+          "type": "text",
+          "id": "card_title",
+          "label": "Card title",
+          "default": "Title"
+        },
+        {
+          "type": "text",
+          "id": "card_content",
+          "label": "Content",
+          "default": "Perfect for individual and early-stage"
+        },
+        {
+          "type": "text",
+          "id": "card_price",
+          "label": "Price",
+          "default": "$0"
+        },
+        {
+          "type": "text",
+          "id": "price_interval_text",
+          "label": "Price interval text",
+          "default": "/month"
+        },
+        {
+          "type": "text",
+          "id": "card_btn_label",
+          "label": "Button label",
+          "default": "Get started"
+        },
+        {
+          "type": "url",
+          "id": "card_btn_url",
+          "label": "Button url",
+          "default": "/"
+        },
+        {
+          "type": "richtext",
+          "id": "points",
+          "label": "Benefits",
+          "info": "Add the points in list format",
+          "default": "<ul><li>Access to all basic features</li><li>Advanced analytics dashboard</li><li>Secure data encryption</li><li>Priority customer support</li><li>Free updates included</li></ul>"
+        },
+        {
+          "type": "text",
+          "id": "tag_name",
+          "label": "Tag name",
+          "default": "Standard"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Blocksy Pricing",
+      "category": "Blocksy",
+      "blocks": [
+        {
+          "type": "card"
+        },
+        {
+          "type": "card"
+        },
+        {
+          "type": "card"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

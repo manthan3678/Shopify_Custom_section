@@ -1,0 +1,623 @@
+<style>
+  .why-blocksy {
+    position: relative;
+    padding: 120px 24px;
+    overflow: hidden;
+  }
+
+  .why-blocksy::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+
+    background-image: url({{ 'why-blocky-texture.png' | asset_img_url }});
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    z-index: 2;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    opacity: 1;
+    pointer-events: none;
+  }
+
+  .why-blocksy__header {
+    text-align: center;
+    margin-bottom: 7rem;
+  }
+
+  .why-blocksy__title {
+    margin: 0 0 2rem;
+    font-family: inherit;
+    font-size: {{ section.settings.heading_font_size_desktop }}px;
+    font-weight: 700;
+    color: {{ section.settings.heading_color }};
+  }
+
+  .why-blocksy__title strong {
+    font-weight: 700 !important;
+    color: {{ section.settings.heading_highlight_color }};
+  }
+
+  .why-blocksy__subtitle p {
+    margin: 0;
+    font-size: {{ section.settings.description_font_size_desktop }}px;
+    font-weight: 500;
+    color: {{ section.settings.description_color }};
+  }
+
+  .why-blocksy__comparison {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    perspective: 1600px;
+    transform-style: preserve-3d;
+  }
+
+  .comparison-card {
+    position: relative;
+    width: 494px;
+    color: #fff;
+    box-sizing: border-box;
+  }
+
+  .comparison-card__title {
+    text-align: center;
+    font-size: {{ section.settings.block_heading_font_size_desktop }}px;
+    font-weight: 500;
+    color: {{ section.settings.block_heading_color }};
+  }
+
+  .comparison-card--center {
+    position: relative;
+    width: 494px;
+    padding: 0;
+    border-radius: 15px;
+    z-index: 3;
+  }
+
+  .comparison-card--center .comparison-card__inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 30px;
+    background: linear-gradient(180deg, #9DD53C 0%, #1689C8 100%);
+    border-radius: 15px;
+    z-index: 1;
+  }
+
+  .comparison-card--center::before {
+    content: "";
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    width: calc(100% + 6px);   /* add twice the offset for right/bottom */
+    height: calc(100% + 6px);  /* add twice the offset for bottom */
+    border-radius: 18px;
+    padding: 5px;
+    background: linear-gradient(216.62deg, #6CCFF6 0%, #FFFFFF 100%);
+    box-sizing: border-box;
+    z-index: 0;
+  }
+
+  .comparison-card--center .comparison-card__title {
+    margin: 4rem 0;
+    font-weight: 600;
+  }
+
+  .comparison-card--side {
+    background: linear-gradient(180deg, #0E2647 0%, #00548C 100%);
+    z-index: 1;
+  }
+
+  .comparison-card--left {
+    position: relative;
+    border-top-left-radius: 30px;
+    border-bottom-left-radius: 30px;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    transform: translate3d(0px, 60px, -20px) rotateY(18deg);
+    transform-origin: center right;
+    overflow: visible;
+  }
+
+  /* Inner content */
+  .comparison-card--left .comparison-card__inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 30px 0 30px 30px;
+    background: linear-gradient(180deg, #0E2647 0%, #00548C 100%);
+    border-top-left-radius: 27px;
+    border-bottom-left-radius: 27px;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    z-index: 1;
+  }
+
+  /* Left-only gradient border using pseudo-element */
+  .comparison-card--left::before {
+    content: "";
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    width: calc(100% + 6px);
+    height: calc(100% + 6px);
+    border-top-left-radius: 30px;
+    border-bottom-left-radius: 30px;
+    background: linear-gradient(180deg, #B4F76A 0%, #1689C8 100%);
+    z-index: 0;
+  }
+
+  .comparison-card--right {
+    position: relative;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: 30px;
+    border-bottom-right-radius: 30px;
+    transform: translate3d(0px, 60px, -20px) rotateY(-18deg);
+    transform-origin: center left;
+    overflow: visible;
+  }
+
+  .comparison-card--right .comparison-card__inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 30px 30px 30px 0;
+    background: linear-gradient(180deg, #0E2647 0%, #00548C 100%);
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: 27px;
+    border-bottom-right-radius: 27px;
+    z-index: 1;
+  }
+
+  .comparison-card--right::before {
+    content: "";
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    width: calc(100% + 6px);
+    height: calc(100% + 6px);
+    padding: 5px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: 30px;
+    border-bottom-right-radius: 30px;
+    background: linear-gradient(180deg, #B4F76A 0%, #1689C8 100%);
+    box-sizing: border-box;
+    z-index: 0;
+  }
+
+  /* ===============================
+     List Styling
+  =============================== */
+  .comparison-card__list {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0 0;
+  }
+
+  .comparison-card--side .comparison-card__list {
+  }
+
+  .comparison-card__list li {
+    position: relative;
+    font-size: {{ section.settings.block_list_font_size_desktop }}px;
+    font-weight: 400;
+    color: {{ section.settings.block_list_color }};
+    border-top: 1px solid rgba(255, 255, 255, 0.6);
+  }
+  .comparison-card--left .comparison-card__list li{
+    padding:16px 50px;
+  }
+  .comparison-card--center .comparison-card__list li{
+    padding:16px 20px;
+  }
+  .comparison-card--right .comparison-card__list li{
+    padding:16px 80px;
+  }
+
+  .comparison-card__list li::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 4px;
+    background-color: {{ section.settings.block_list_color }};
+    border-radius: 50%;
+  }
+  .comparison-card--left .comparison-card__list li::before{
+    left:20px;
+  }
+  .comparison-card--center .comparison-card__list li::before{
+    left:0;
+  }
+  .comparison-card--right .comparison-card__list li::before{
+    left:45px;
+  }
+  @media (max-width:1550px){
+    .comparison-card__list li {
+      padding:16px 40px !important;
+    }
+    .comparison-card__list li::before{
+      left:24px !important;
+    }
+  }
+  {% comment %} FIXED Mobile Horizontal Scroll {% endcomment %}
+  @media (max-width: 960px) {
+
+    /* Reset desktop 3D styles */
+    .why-blocksy__comparison {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      justify-content: flex-start;
+
+      perspective: none;
+      transform-style: flat;
+
+      overflow-x: auto;
+      overflow-y: hidden;
+
+      gap: 16px;
+
+      {% comment %} padding: 20px 16px 40px; {% endcomment %}
+      padding: 20px 0;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+
+      scroll-snap-type: x mandatory;
+    }
+
+    /* Hide scrollbar */
+    .why-blocksy__comparison::-webkit-scrollbar {
+      display: none;
+    }
+
+    .why-blocksy__comparison {
+      scrollbar-width: none;
+    }
+
+    /* Reset ALL card transforms */
+    .comparison-card,
+    .comparison-card--left,
+    .comparison-card--right,
+    .comparison-card--center {
+      transform: none !important;
+    }
+
+    /* Make cards proper scroll items */
+    .comparison-card {
+      flex: 0 0 90%;
+      max-width: 340px;
+      margin: 0;
+      scroll-snap-align: start;
+    }
+
+    /* Prevent pseudo elements from blocking scroll */
+    .comparison-card::before {
+      pointer-events: none;
+    }
+
+    .comparison-card--left .comparison-card__inner,
+    .comparison-card--right .comparison-card__inner {
+      border-top-left-radius: 27px;
+      border-bottom-left-radius: 27px;
+      border-top-right-radius: 27px;
+      border-bottom-right-radius: 27px;
+    }
+
+    .comparison-card--left::before,
+    .comparison-card--left,
+    .comparison-card--right::before,
+    .comparison-card--right {
+      border-top-left-radius: 30px;
+      border-bottom-left-radius: 30px;
+      border-top-right-radius: 30px;
+      border-bottom-right-radius: 30px;
+    }
+
+    .comparison-card--center::before,
+    .comparison-card--center .comparison-card__inner {
+      border-radius: 30px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .why-blocksy {
+      padding: 64px 15px;
+    }
+
+    .why-blocksy__header {
+      margin-bottom: 4rem;
+    }
+
+    .why-blocksy__title {
+      font-size: {{ section.settings.heading_font_size_mobile }}px;
+    }
+
+    .why-blocksy__subtitle p {
+      font-size: {{ section.settings.description_font_size_mobile }}px;
+    }
+    .comparison-card__inner{
+     padding:20px !important;
+    }
+    .comparison-card--center .comparison-card__title {
+      margin: 2rem 0;
+    }
+    .comparison-card__title {
+      font-size: {{ section.settings.block_heading_font_size_mobile }}px;
+    }
+    .comparison-card__list li {
+      padding:16px !important;
+      font-size: {{ section.settings.block_list_font_size_mobile }}px;
+    }
+    .comparison-card__list li::before{
+      left:0 !important;
+    }
+  }
+</style>
+
+<section class="why-blocksy">
+  <!-- Section Header -->
+  <div class="why-blocksy__header">
+    <h2 class="why-blocksy__title">{{ section.settings.heading }}</h2>
+    <div class="why-blocksy__subtitle">{{ section.settings.subheading }}</div>
+  </div>
+
+  <div class="why-blocksy__comparison">
+    {% for block in section.blocks %}
+      {% assign card_type = block.settings.card_type %}
+
+      <div
+        class="
+          comparison-card
+          {% if card_type == 'center' %}
+            comparison-card--center
+          {% else %}
+            comparison-card--side
+            {% if card_type == 'left' %}comparison-card--left{% endif %}
+            {% if card_type == 'right' %}comparison-card--right{% endif %}
+          {% endif %}
+        "
+      >
+        <div class="comparison-card__inner">
+          <h3 class="comparison-card__title">
+            {{ block.settings.title }}
+          </h3>
+          {% assign items = block.settings.items_raw | newline_to_br | split: '<br />' %}
+
+          <ul class="comparison-card__list">
+            {% for item in items %}
+              {% if item != blank %}
+                <li>{{ item }}</li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% schema %}
+{
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "WHY BLOCKSY"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "heading_highlight_color",
+      "label": "Highlighted heading color",
+      "default": "#7CCF3A"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_desktop",
+      "label": "Heading font size (Desktop)",
+      "min": 24,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_mobile",
+      "label": "Heading font size (Mobile)",
+      "min": 18,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "richtext",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description color",
+      "default": "#666666"
+    },
+    {
+      "type": "range",
+      "id": "description_font_size_desktop",
+      "label": "Description font size (Desktop)",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "description_font_size_mobile",
+      "label": "Description font size (Mobile)",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Block Settings"
+    },
+    {
+      "type": "range",
+      "id": "block_heading_font_size_desktop",
+      "label": "Block heading font size (Desktop)",
+      "min": 14,
+      "max": 36,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "block_heading_font_size_mobile",
+      "label": "Block heading font size (Mobile)",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "block_heading_color",
+      "label": "Block heading color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "block_list_font_size_desktop",
+      "label": "Block list font size (Desktop)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "block_list_font_size_mobile",
+      "label": "Block list font size (Mobile)",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "block_list_color",
+      "label": "Block list color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top_desktop",
+      "label": "Section Top Padding (Desktop)",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom_desktop",
+      "label": "Section Bottom Padding (Desktop)",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top_mobile",
+      "label": "Section Top Padding (Mobile)",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom_mobile",
+      "label": "Section Bottom Padding (Mobile)",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 100
+    }
+  ],
+  "blocks": [
+    {
+      "type": "comparison_card",
+      "name": "Comparison Card",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "select",
+          "id": "card_type",
+          "label": "Card Position",
+          "options": [
+            { "value": "left", "label": "Left (Side)" },
+            { "value": "center", "label": "Center (Featured)" },
+            { "value": "right", "label": "Right (Side)" }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Card Title",
+          "default": "Others"
+        },
+        {
+          "type": "textarea",
+          "id": "items_raw",
+          "label": "List items (one per line)",
+          "default": "Item one\nItem two\nItem three"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Why Blocksy",
+      "blocks": [{ "type": "comparison_card" }, { "type": "comparison_card" }, { "type": "comparison_card" }]
+    }
+  ]
+}
+{% endschema %}

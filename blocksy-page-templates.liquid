@@ -1,0 +1,736 @@
+<style>
+   .template-tabs-section-{{section.id}} {
+     overflow:hidden;
+     position:relative;
+     background:#0E2647;
+   }
+   .template-tabs-section-{{section.id}}::before {
+     content: "";
+     position: absolute;
+
+     {% comment %} width: 1534px;
+     height: 1000px; {% endcomment %}
+     width:100%;
+     height:100%;
+
+     {% comment %} background: linear-gradient(180deg, #1689C8 0%, #6FAE27 100%); {% endcomment %}
+     background-image: url({{ 'templates-texture.png' | asset_img_url }});
+     background-size: cover;
+     background-repeat: no-repeat;
+     {% comment %} background-position: center; {% endcomment %}
+     background-position:bottom;
+
+
+     z-index:2;
+     top: 0;
+     left: 50%;
+     transform: translateX(-50%);
+
+     opacity: 1; /* optional tuning */
+     pointer-events: none;
+   }
+
+   .template-tabs-section-{{section.id}} .blocksy-template-header{
+     text-align:center;
+     padding:7rem 0;
+   }
+   .template-tabs-section-{{section.id}} .blocksy-template-header .blocksy-template-heading{
+     font-size:{{section.settings.heading_size_desktop }}px;
+     font-weight:700;
+     color:{{section.settings.heading_color }};
+     margin:0 0 2rem;
+   }
+   .template-tabs-section-{{section.id}} .blocksy-template-header .blocksy-template-heading strong{
+     color:{{section.settings.heading_highlight_color }};
+     font-weight:700 !important;
+   }
+   .template-tabs-section-{{section.id}} .blocksy-template-header .blocksy-template-description,
+   .template-tabs-section-{{section.id}} .blocksy-template-header p{
+     font-size:{{section.settings.description_size_desktop }}px;
+     font-weight:500;
+     color:{{section.settings.description_color }};
+     margin:0;
+   }
+   /* Tabs */
+  .template-tabs-section-{{section.id}} .tabs {
+     display: flex;
+     justify-content: center;
+     gap: 56px;
+     margin-bottom: 7.5rem;
+     flex-wrap: wrap;
+   }
+
+
+
+   .template-tabs-section-{{section.id}} .tabs .tab-btn {
+     flex: 0 0 auto;
+     white-space: nowrap;
+     position: relative;
+     border: none;
+     background: transparent;
+     padding: 0;
+     border-radius: 40px;
+     cursor: pointer;
+     overflow:visible;
+     z-index:1;
+   }
+   .template-tabs-section-{{section.id}} .tabs .tab-btn::before {
+     content: "";
+     position: absolute;
+     top: -1px;
+     left: -1px;
+     right: -1px;
+     bottom: -1px;
+     width: calc(100% + 2px);
+     height: calc( 100% + 2px);
+     padding: 2px;
+     border-radius: 40px;
+     background: linear-gradient(90deg, #B4F76A 0%, #6CCFF6 100%);
+     box-sizing: border-box;
+     z-index: 1;
+   }
+   .template-tabs-section-{{section.id}} .tabs .tab-btn .tab-btn-inner {
+     position: relative;
+     display: inline-block;
+     padding: 18px 32px;
+     font-weight: 600;
+     font-size: {{section.settings.tab_font_size_desktop}}px;
+     background: #0E2647;
+     color: #bff5d6;
+     border-radius: 36px; /* slightly smaller */
+     z-index: 1;
+     transition: all 0.3s ease;
+   }
+     /* Gradient text only */
+   .template-tabs-section-{{section.id}} .tabs .tab-btn .tab-btn-inner .tab-btn-text {
+     background: linear-gradient(90deg, #B4F76A 0%, #6CCFF6 100%);
+     -webkit-background-clip: text;
+     -webkit-text-fill-color: transparent;
+     background-clip: text;
+     color: transparent;
+   }
+
+   .template-tabs-section-{{section.id}} .tabs .tab-btn.active::before {
+     display: none;
+   }
+   .template-tabs-section-{{section.id}} .tabs .tab-btn:hover .tab-btn-inner{
+     background: {{section.settings.tab_hover_bg_color}};
+   }
+   .template-tabs-section-{{section.id}} .tabs .tab-btn.active .tab-btn-inner {
+     background: linear-gradient(180deg, #6CCFF6 0%, #B4F76A 100%);
+     color: {{section.settings.tab_active_text_color}};
+   }
+   .template-tabs-section-{{section.id}} .tabs .tab-btn.active .tab-btn-text{
+     -webkit-text-fill-color: {{section.settings.tab_active_text_color}}; /* fallback solid color */
+     color: {{section.settings.tab_active_text_color}};
+   }
+   /* Content */
+   .blocksy-templates-wrapper-{{section.id}}{
+     position:relative;
+     z-index:3;
+   }
+   {% comment %} .tab-content {
+     display: none;
+   }
+
+   .tab-content.active {
+     display: block;
+   } {% endcomment %}
+   .blocksy-templates-wrapper-{{section.id}} .tab-content {
+     position: absolute;
+     width: 100%;
+     left: 0;
+     top: 0;
+
+     opacity: 0;
+     {% comment %} transform: translateY(30px); {% endcomment %}
+     transform: translateY(40px) scale(0.98);
+     pointer-events: none;
+
+     transition:
+       opacity 0.5s ease,
+       transform 0.5s ease;
+   }
+
+   .blocksy-templates-wrapper-{{section.id}} {
+     position: relative;
+   }
+
+   .blocksy-templates-wrapper-{{section.id}} .tab-content.active {
+     opacity: 1;
+     {% comment %} transform: translateY(0); {% endcomment %}
+     transform: translateY(0) scale(1);
+     pointer-events: auto;
+     position: relative;
+   }
+
+   /* Cards */
+   .blocksy-templates-wrapper-{{section.id}} .tab-content .blocksy-template-swiper .template-card {
+     border-radius: 15px;
+     overflow: hidden;
+     background: #fff;
+     box-shadow: 0 25px 60px rgba(0,0,0,.25);
+   }
+
+   .blocksy-templates-wrapper-{{section.id}} .tab-content .blocksy-template-swiper .template-card img {
+     width: 100%;
+     height:100%;
+     object-fit:cover;
+     display: block;
+   }
+   .blocksy-templates-wrapper-{{section.id}} .tab-content .blocksy-template-swiper .template-card .placeholder-svg{
+     width: 100%;
+     height:100%;
+     object-fit:cover;
+     display: block;
+   }
+
+   .blocksy-templates-wrapper-{{section.id}} .tab-content .slider-arrows{
+     padding:6rem 0;
+     display:flex;
+     justify-content:center;
+     align-items:center;
+     gap:2rem;
+   }
+   .blocksy-templates-wrapper-{{section.id}} .tab-content .slider-arrows .template-slider-arrows{
+     height:4rem;
+     width:4rem;
+     background:#fff;
+     padding:1rem;
+     border-radius:50%;
+     border:none;
+     display:flex;
+     justify-content:center;
+     align-items:center;
+     cursor: pointer;
+     transition: transform .3s ease;
+   }
+   .blocksy-templates-wrapper-{{section.id}} .tab-content .slider-arrows .prev-arrow:hover{
+     transform: translateX(-6px);
+   }
+   {% comment %} .tab-content .slider-arrows .prev-arrow:hover svg path, .tab-content .slider-arrows .next-arrow:hover svg path {
+     fill: url(#paint0_linear_247_714);
+   } {% endcomment %}
+   {% comment %} fill="url(#paint0_linear_247_714)" {% endcomment %}
+   .blocksy-templates-wrapper-{{section.id}} .tab-content .slider-arrows .next-arrow:hover {
+     transform: translateX(6px);
+   }
+   .blocksy-templates-wrapper-{{section.id}} .template-slider-arrows.disabled {
+     opacity: 0.5;
+     cursor: not-allowed;
+     transform: none !important; /* prevent hover animation */
+   }
+
+   @media screen and (max-width:768px){
+       .template-tabs-section-{{section.id}} .blocksy-template-header{
+         padding:4rem 0;
+       }
+      .template-tabs-section-{{section.id}} .blocksy-template-header .blocksy-template-heading{
+         font-size:{{section.settings.heading_size_mobile }}px;
+       }
+       .template-tabs-section-{{section.id}} .blocksy-template-header .blocksy-template-description,
+       .template-tabs-section-{{section.id}} .blocksy-template-header p{
+         font-size:{{section.settings.description_size_mobile }}px;
+       }
+       .template-tabs-section-{{section.id}} .tabs {
+         justify-content: flex-start;
+         flex-wrap: nowrap;
+         overflow-x: auto;
+         gap: 16px;
+         padding: 0 16px;
+         margin-bottom: 4.5rem;
+         -webkit-overflow-scrolling: touch;
+         scroll-behavior: smooth;
+       }
+
+       .template-tabs-section-{{section.id}} .tabs::-webkit-scrollbar {
+         display: none;
+       }
+
+       .template-tabs-section-{{section.id}} .tabs .tab-btn {
+         white-space: nowrap;
+         flex: 0 0 auto;
+         padding: 1px;
+         font-size:{{section.settings.tab_font_size_mobile}}px;
+       }
+       .blocksy-templates-wrapper-{{section.id}} .tab-content .slider-arrows{
+         padding:4rem 0;
+       }
+       .blocksy-templates-wrapper-{{section.id}} .tab-content .slider-arrows .template-slider-arrows{
+         height:3rem;
+         width:3rem;
+         padding:0.8rem;
+       }
+   }
+</style>
+
+<section class="template-tabs-section-{{section.id}}">
+  <div class="page-width">
+    {% comment %} Header {% endcomment %}
+    <div class="blocksy-template-header" style="">
+      <h2 class="blocksy-template-heading">{{ section.settings.heading }}</h2>
+      {{ section.settings.description }}
+    </div>
+    {% comment %} Tabs {% endcomment %}
+    <div class="tabs">
+      {% assign categories = 'Fashion & Apparel,Beauty & Skincare,Home & Furniture,Kids & Lifestyle,Pet & Accessories,Fitness,Travel Bag'
+        | split: ','
+      %}
+      {% for cat in categories %}
+        <button class="tab-btn {% if forloop.first %}active{% endif %}" data-tab="{{ cat }}">
+          <span class="tab-btn-inner">
+            <span class="tab-btn-text">{{ cat }}</span>
+          </span>
+        </button>
+      {% endfor %}
+    </div>
+    {% comment %} Images {% endcomment %}
+    <div class="blocksy-templates-wrapper-{{section.id}}">
+      {% for cat in categories %}
+        <div class="tab-content {% if forloop.first %}active{% endif %}" data-content="{{ cat }}">
+          <div class="swiper blocksy-template-swiper">
+            <div class="swiper-wrapper">
+              {% for block in section.blocks %}
+                {% if block.settings.category == cat %}
+                  <div class="swiper-slide">
+                    <a
+                      href="{{ block.settings.link | default: '#' }}"
+                      class="template-card-link"
+                      {% if block.settings.link != blank %}
+                        aria-label="View template"
+                      {% endif %}
+                    >
+                      <div class="template-card">
+                        {% if block.settings.image %}
+                          {{ block.settings.image | image_url: width: 800 | image_tag }}
+                        {% else %}
+                          {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                        {% endif %}
+                      </div>
+                    </a>
+                  </div>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="slider-arrows">
+            <button class="template-slider-arrows prev-arrow" aria-label="Previous slide">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="16"
+                viewBox="0 0 20 16"
+                fill="none"
+              >
+                <path d="M0.319675 7.25276L7.54238 0.307091C7.74856 0.108826 8.02335 0 8.31636 0C8.60969 0 8.88432 0.108983 9.0905 0.307091L9.74626 0.937847C9.95228 1.1358 10.0658 1.4002 10.0658 1.68212C10.0658 1.96388 9.95228 2.2372 9.74626 2.43515L5.53264 6.49597H18.9195C19.5231 6.49597 20 6.95036 20 7.53092V8.42264C20 9.00321 19.5231 9.5034 18.9195 9.5034H5.48484L9.7461 13.5869C9.95212 13.7852 10.0656 14.0424 10.0656 14.3243C10.0656 14.6059 9.95212 14.8669 9.7461 15.065L9.09033 15.6937C8.88416 15.892 8.60952 16 8.31619 16C8.02319 16 7.74839 15.8905 7.54222 15.6923L0.319511 8.74677C0.112846 8.54788 -0.000810623 8.28239 3.8147e-06 8.00016C-0.000646591 7.71699 0.112846 7.45133 0.319675 7.25276Z" fill="#0E2647"/>
+              </svg>
+            </button>
+            <button class="template-slider-arrows next-arrow" aria-label="Next slide">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="16" viewBox="0 0 20 16" fill="none">
+                <path d="M19.6803 7.25276L12.4576 0.307091C12.2514 0.108826 11.9766 0 11.6836 0C11.3903 0 11.1157 0.108983 10.9095 0.307091L10.2537 0.937847C10.0477 1.1358 9.93423 1.4002 9.93423 1.68212C9.93423 1.96388 10.0477 2.2372 10.2537 2.43515L14.4674 6.49597H1.08048C0.476907 6.49597 0 6.95036 0 7.53092V8.42264C0 9.00321 0.476907 9.5034 1.08048 9.5034H14.5152L10.2539 13.5869C10.0479 13.7852 9.93439 14.0424 9.93439 14.3243C9.93439 14.6059 10.0479 14.8669 10.2539 15.065L10.9097 15.6937C11.1158 15.892 11.3905 16 11.6838 16C11.9768 16 12.2516 15.8905 12.4578 15.6923L19.6805 8.74677C19.8872 8.54788 20.0008 8.28239 20 8.00016C20.0006 7.71699 19.8872 7.45133 19.6803 7.25276Z" fill="#0E2647"/>
+                <defs>
+                <linearGradient id="paint0_linear_247_714" x1="20" y1="8" x2="0" y2="8" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#1689C8"/>
+                <stop offset="1" stop-color="#6FAE27"/>
+                </linearGradient>
+                </defs>
+              </svg>
+            </button>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const swipers = [];
+
+    {% comment %} document.querySelectorAll('.blocksy-template-swiper').forEach((el, index) => {
+      const container = el.closest('.tab-content');
+      const nextBtn = container.querySelector('.next-arrow');
+      const prevBtn = container.querySelector('.prev-arrow');
+
+      const swiper = new Swiper(el, {
+        slidesPerView: 3,
+        spaceBetween: 40,
+        speed: 600,
+        grabCursor: true,
+        breakpoints: {
+          0: { slidesPerView: 1.2, spaceBetween: 20 },
+          768: { slidesPerView: 2 },
+          1024: { slidesPerView: 3 },
+        },
+        on: {
+          init: function () {
+            toggleArrows(this);
+          },
+          resize: function () {
+            toggleArrows(this);
+          },
+        },
+      });
+
+      function toggleArrows(swiperInstance) {
+        const totalSlides = swiperInstance.slides.length;
+        const visibleSlides = swiperInstance.params.slidesPerView;
+
+        if (totalSlides <= visibleSlides) {
+          nextBtn.style.display = 'none';
+          prevBtn.style.display = 'none';
+        } else {
+          nextBtn.style.display = '';
+          prevBtn.style.display = '';
+        }
+      }
+
+      nextBtn.addEventListener('click', () => swiper.slideNext());
+      prevBtn.addEventListener('click', () => swiper.slidePrev());
+    }); {% endcomment %}
+    document.querySelectorAll('.blocksy-template-swiper').forEach((el) => {
+      const container = el.closest('.tab-content');
+      const nextBtn = container.querySelector('.next-arrow');
+      const prevBtn = container.querySelector('.prev-arrow');
+
+      const swiper = new Swiper(el, {
+        slidesPerView: 3,
+        spaceBetween: 40,
+        speed: 600,
+        grabCursor: true,
+        breakpoints: {
+          0: { slidesPerView: 1.2, spaceBetween: 20 },
+          768: { slidesPerView: 2 },
+          1024: { slidesPerView: 3 },
+        },
+        on: {
+          init: function () {
+            updateArrows(this);
+          },
+          resize: function () {
+            updateArrows(this);
+          },
+          slideChange: function () {
+            updateArrows(this);
+          },
+        },
+      });
+
+      function updateArrows(swiperInstance) {
+        const totalSlides = swiperInstance.slides.length;
+        const visibleSlides = swiperInstance.params.slidesPerView;
+
+        if (totalSlides <= visibleSlides) {
+          // Hide arrows if slides fit on screen
+          nextBtn.style.display = 'none';
+          prevBtn.style.display = 'none';
+        } else {
+          // Show arrows
+          nextBtn.style.display = '';
+          prevBtn.style.display = '';
+
+          // Disable arrows at start or end
+          prevBtn.disabled = swiperInstance.isBeginning;
+          nextBtn.disabled = swiperInstance.isEnd;
+
+          // Optional: add disabled styling
+          prevBtn.classList.toggle('disabled', swiperInstance.isBeginning);
+          nextBtn.classList.toggle('disabled', swiperInstance.isEnd);
+        }
+      }
+
+      nextBtn.addEventListener('click', () => swiper.slideNext());
+      prevBtn.addEventListener('click', () => swiper.slidePrev());
+    });
+
+
+    const tabs = document.querySelectorAll('.tab-btn');
+    const contents = document.querySelectorAll('.tab-content');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.classList.remove('active'));
+        contents.forEach((c) => c.classList.remove('active'));
+
+        tab.classList.add('active');
+
+        const activeContent = document.querySelector(`[data-content="${tab.dataset.tab}"]`);
+
+        activeContent.classList.add('active');
+
+        // Update swiper when tab becomes visible
+        const swiperEl = activeContent.querySelector('.blocksy-template-swiper');
+        if (swiperEl && swiperEl.swiper) {
+          swiperEl.swiper.update();
+        }
+      });
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Blocksy Template Tabs",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Heading"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading Text",
+      "default": "Explore Our <span>Templates</span>"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "label": "Heading Font Size (Desktop)",
+      "min": 24,
+      "max": 72,
+      "step": 1,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading Font Size (Mobile)",
+      "min": 18,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "heading_highlight_color",
+      "label": "Heading Highlight Color",
+      "default": "#6fffb0"
+    },
+
+    {
+      "type": "header",
+      "content": "Description"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description Text"
+    },
+    {
+      "type": "range",
+      "id": "description_size_desktop",
+      "label": "Description Font Size (Desktop)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "description_size_mobile",
+      "label": "Description Font Size (Mobile)",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description Color",
+      "default": "#cfeee0"
+    },
+
+    {
+      "type": "header",
+      "content": "Tab Buttons"
+    },
+    {
+      "type": "range",
+      "id": "tab_font_size_desktop",
+      "label": "Tab Font Size (Desktop)",
+      "min": 12,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "tab_font_size_mobile",
+      "label": "Tab Font Size (Mobile)",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "tab_active_text_color",
+      "label": "Active Tab Text Color",
+      "default": "#fff"
+    },
+    {
+      "type": "color",
+      "id": "tab_hover_bg_color",
+      "label": "Tab Hover Background Color",
+      "default": "#fff"
+    },
+
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Padding Top (Desktop)",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Padding Bottom (Desktop)",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding Top (Mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding Bottom (Mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 50
+    }
+  ],
+  "blocks": [
+    {
+      "type": "template",
+      "name": "Template Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "category",
+          "label": "Category"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Template Image"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Template Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Blocksy Template Tabs",
+      "blocks": [
+        {
+          "type": "template",
+          "settings": {
+            "category": "Fashion & Apparel"
+          }
+        },
+        {
+          "type": "template",
+          "settings": {
+            "category": "Fashion & Apparel"
+          }
+        },
+        {
+          "type": "template",
+          "settings": {
+            "category": "Fashion & Apparel"
+          }
+        },
+
+        {
+          "type": "template",
+          "settings": {
+            "category": "Home & Furniture"
+          }
+        },
+        {
+          "type": "template",
+          "settings": {
+            "category": "Home & Furniture"
+          }
+        },
+        {
+          "type": "template",
+          "settings": {
+            "category": "Home & Furniture"
+          }
+        },
+        {
+          "type": "template",
+          "settings": {
+            "category": "Home & Furniture"
+          }
+        },
+
+        {
+          "type": "template",
+          "settings": {
+            "category": "Beauty & Skincare"
+          }
+        },
+        {
+          "type": "template",
+          "settings": {
+            "category": "Beauty & Skincare"
+          }
+        },
+        {
+          "type": "template",
+          "settings": {
+            "category": "Beauty & Skincare"
+          }
+        },
+        {
+          "type": "template",
+          "settings": {
+            "category": "Beauty & Skincare"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

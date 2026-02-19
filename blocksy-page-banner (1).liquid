@@ -1,0 +1,865 @@
+<style>
+  .blksy-heromediamarquee-{{ section.id }} {
+    {% comment %} background:{{ section.settings.gradient_color }}; {% endcomment %}
+    background: linear-gradient(254.86deg, #0E2647 0%, #00548C 118.58%);
+    padding-block: 36px;
+    overflow: hidden;
+    position: relative;
+    z-index: 3;
+  }
+
+  .blksy-heromediamarquee-{{ section.id }}::before {
+    content: "";
+    position: absolute;
+
+    {% comment %}
+    width: 1534px;
+    height: 1000px;
+    {% endcomment %}
+
+    width: 100%;
+    height: 100%;
+
+    {% comment %}
+    background: linear-gradient(180deg, #1689C8 0%, #6FAE27 100%);
+    {% endcomment %}
+
+    background-image: url({{ 'texture-1section-1.png' | asset_img_url }});
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    {% comment %} background-position: center; {% endcomment %}
+    background-position: 200px center;
+
+    z-index: 1;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    opacity: 1; /* optional tuning */
+    pointer-events: none;
+  }
+
+  .blksy-heromediamarquee-{{ section.id }} .blksy-herommaqcontainer {
+    width: 100%;
+    max-width: {{ section.settings.custom_width }}px;
+    margin: 0 auto;
+    padding: 0 50px;
+    position: relative;
+    z-index: 3;
+  }
+
+  .blksy-heromediamarquee-{{ section.id }} .blsy-hmmheading {
+    line-height: 130%;
+    word-break: break-word;
+    font-weight: 600;
+    font-size: {{ section.settings.heading_font_size }}px;
+    font-family: inherit;
+    color: {{ section.settings.text_color }};
+    margin: 0 0 4rem 0;
+  }
+
+  .blsy-hmmheading strong {
+    font-weight: 600 !important;
+    color: {{ section.settings.hightligted_color }};
+  }
+
+  .blksy-heromediamarquee-{{ section.id }} .blsy-hmmdesc {
+    color: {{ section.settings.text_color }};
+    line-height: 175%;
+    letter-spacing: 0;
+    font-family: inherit;
+    font-size: {{ section.settings.desc_font_size }}px;
+    margin: 0 0 5rem 0;
+  }
+  .blksy-text-inner-one .blksy-buttons{
+    display:flex;
+    justify-content:start;
+    align-items:center;
+    gap:3rem;
+  }
+
+  .blksy-heromediamarquee-{{ section.id }} a.blsy-hmmbutton {
+    display: inline-block;
+    text-decoration: none;
+    font-size: {{ section.settings.button_font_size }}px;
+    background: {{ section.settings.btnbg_color }};
+    color: {{ section.settings.btnlb_color }};
+    padding: 20px 52px;
+    line-height: 100%;
+    text-align: center;
+    font-weight: 600;
+    transition: all 0.3s ease 0s;
+
+    {% if section.settings.showbtnborder==true %}
+      border: 1px solid {{ section.settings.btnlb_color }};
+    {% endif %}
+
+    border-radius: {{ section.settings.border_radiusbtn }}px;
+  }
+
+  {% comment %}
+  .blksy-heromediamarquee-{{ section.id }} a.blsy-hmmbutton:hover{
+    color:;
+    background:#fff;
+  }
+  {% endcomment %}
+
+  .blksy-heromediamarquee-{{ section.id }}
+  .blksy-heromqscrolllink:hover h3.blksy-heromqmtitle,
+  .blksy-heromediamarquee-{{ section.id }}
+  .blksy-heromqscrolllink:hover .blksy-heromqmdesc {
+    color: {{ section.settings.hover_text_color }};
+  }
+
+  .blksy-heromedmqwrapper {
+    display: flex;
+    height: 100%;
+    gap: 50px;
+    align-items: center;
+  }
+
+  .blksy-heromqtextwrapper {
+    width: calc(90% - 32px);
+  }
+
+  .blksy-heromediamarquee-{{ section.id }} .blksy-heromqtextwrapper {
+    text-align: {{ section.settings.text_alignment }};
+  }
+  .blksy-heromqtextwrapper .hero-divider{
+    display:block !important;
+    width: 100%;
+    height: 1px;
+    background-color: rgb(255, 255, 255);
+    margin: 12rem 0 0;
+  }
+  .blksy-heromqtextwrapper .hero-subtext {
+    margin:5rem 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .blksy-heromediamarquee-{{ section.id }}
+  .blksy-heromqmedia svg.placeholder-svg,
+  .blksy-heromediamarquee-{{ section.id }}
+  .blksy-heromqmedia img {
+    height: 100%;
+    width: 100%;
+    display: block;
+    border-radius: {{ section.settings.border_radiusblk }}px;
+  }
+
+  .blksy-heromqscrollingwrapper {
+    display: flex;
+    gap: 20px;
+    width: calc(60% - 32px);
+  }
+
+  .blksy-heromqscrollingitm-4 {
+    width: calc(25% - 15px);
+  }
+
+  .blksy-heromqscrollingitm-3 {
+    width: calc(33.33% - 13.33px);
+  }
+
+  .blksy-heromqscrollingitm-2 {
+    width: calc(50% - 10px);
+  }
+
+  .blksy-heromqscrollingitm-1 {
+    width: 100%;
+  }
+
+  .blksy-heromqitmflx {
+    display: flex;
+    gap: 20px;
+    flex-direction: column;
+  }
+
+  .blksy-heromediamarquee-{{ section.id }} .blksy-heromqscrolllink {
+    display: block;
+    border-radius: {{ section.settings.border_radiusblk }}px;
+    border: 1px solid {{ section.settings.border_color }};
+    {% comment %} padding: 6px 6px 32px; {% endcomment %}
+    text-decoration: none;
+    background: {{ section.settings.blk_background_color }};
+    transition: all 0.25s ease 0s;
+  }
+
+  .blksy-heromediamarquee-{{ section.id }} .blksy-heromqscrolllink:hover {
+    background: {{ section.settings.hover_background_color }};
+  }
+
+  .blksy-heromediamarquee-{{ section.id }} h3.blksy-heromqmtitle {
+    margin: 0;
+    line-height: 130%;
+    word-break: break-word;
+    transition: all 0.25s ease 0s;
+    margin-top: 12px;
+    font-size: {{ section.settings.mqh_font_size }}px;
+    font-weight: 700;
+    background: linear-gradient(180deg, #6CCFF6 0%, #B4F76A 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+
+    {% comment %} color:{{section.settings.blkhead_color}}; {% endcomment %}
+    {% comment %} color: linear-gradient(180deg, #6CCFF6 0%, #B4F76A 100%); {% endcomment %}
+  }
+
+  .blksy-heromediamarquee-{{ section.id }} .blksy-heromqmdesc {
+    margin: 0;
+    text-decoration: none;
+    word-break: break-word;
+    text-wrap: wrap;
+    transition: all 0.25s ease 0s;
+    font-size: {{ section.settings.mqd_font_size }}px;
+    font-weight: 700;
+    background: linear-gradient(180deg, #6CCFF6 0%, #B4F76A 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+
+    {% comment %} color:{{section.settings.blkdesc_color}}; {% endcomment %}
+  }
+
+  @keyframes hmqmoveUp {
+    from { transform: translateY(0); }
+    to { transform: translateY(-50%); }
+  }
+
+  @keyframes hmqmoveDown {
+    from { transform: translateY(-50%); }
+    to { transform: translateY(0); }
+  }
+
+  .blksy-heromqitmflx.hmqto_top {
+    animation: hmqmoveUp 55s linear infinite;
+    will-change: transform;
+  }
+
+  .blksy-heromqitmflx.hmqto_bottom {
+    animation: hmqmoveDown 55s linear infinite;
+    will-change: transform;
+  }
+
+  .blksy-heromqitmflx:hover {
+    animation-play-state: paused;
+  }
+
+  .blksy-heromqmedia.square img {
+    object-fit: cover;
+    aspect-ratio: 1;
+  }
+
+  .blksy-heromqmedia.portrait img {
+    object-fit: cover;
+    aspect-ratio: 4/5;
+  }
+
+  @media (min-width: 1200px) {
+    .blksy-heromediamarquee-{{ section.id }} .blksy-heromedmqwrapper {
+      height: {{ section.settings.custom_height }}px;
+    }
+  }
+
+  @media (max-width: 1199px) {
+    .blksy-heromedmqwrapper {
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .blksy-heromqtextwrapper,
+    .blksy-heromqscrollingwrapper {
+      width: 100%;
+    }
+
+    .blksy-heromqscrollingwrapper {
+      flex-direction:column;
+      overflow: visible;
+    }
+
+    .blksy-heromqitmflx {
+      flex-direction: row;
+      width: max-content;
+      animation: none;
+    }
+
+    .blksy-heromqitmflx.hmqto_top {
+      animation: hmqmoveLeft 40s linear infinite;
+    }
+
+    .blksy-heromqitmflx.hmqto_bottom {
+      animation: hmqmoveRight 40s linear infinite;
+    }
+
+    .blksy-heromqscrolllink {
+      min-width: 260px;
+      max-width:260px;
+    }
+    .blksy-heromqmedia {
+      height: 100%;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+
+  @keyframes hmqmoveLeft {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @keyframes hmqmoveRight {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
+  }
+
+  @media (max-width: 767px) {
+    .blksy-heromediamarquee-{{ section.id }} .blksy-herommaqcontainer {
+      padding: 0 15px;
+    }
+    .blksy-text-inner-one{
+      text-align:center;
+    }
+    .blksy-heromediamarquee-{{ section.id }} .blsy-hmmheading {
+      font-size: 40px;
+      margin: 0 0 3rem;
+    }
+
+    .blksy-heromediamarquee-{{ section.id }} .blsy-hmmdesc {
+      font-size: 16px;
+      margin: 0 0 3rem 0;
+    }
+    .blksy-text-inner-one .blksy-buttons{
+      flex-direction:column;
+    }
+
+    .blksy-heromediamarquee-{{ section.id }} a.blsy-hmmbutton {
+      padding: 13px 33px;
+      font-size: 15px;
+      width: 100%;
+    }
+
+    .blksy-heromediamarquee-{{ section.id }} h3.blksy-heromqmtitle {
+      font-size: 64px;
+    }
+
+    .blksy-heromediamarquee-{{ section.id }} .blksy-heromqmdesc {
+      font-size: 32px;
+    }
+    .blksy-heromqtextwrapper .hero-divider{
+      margin: 6rem 0 0;
+    }
+    .blksy-heromqtextwrapper .hero-subtext {
+      margin:3rem 0;
+      font-size: 16px;
+      text-align:center;
+    }
+  }
+</style>
+
+<div class="blksy-heromediamarquee-{{ section.id }}">
+  <div class="blksy-herommaqcontainer">
+    <div class="blksy-heromedmqwrapper">
+      {% comment %} text wrapper {% endcomment %}
+      <div class="blksy-heromqtextwrapper">
+        <div class="blksy-text-inner-one">
+          <h2 class="blsy-hmmheading">{{ section.settings.heading }}</h2>
+          <p class="blsy-hmmdesc">{{ section.settings.description }}</p>
+          <div class="blksy-buttons">
+            <a class="blsy-hmmbutton" href="{{ section.settings.button_link1 }}">
+              {{- section.settings.button_label1 -}}
+            </a>
+            <a class="blsy-hmmbutton" href="{{ section.settings.button_link2 }}">
+              {{- section.settings.button_label2 -}}
+            </a>
+          </div>
+        </div>
+        {% comment %} divider {% endcomment %}
+        <div class="hero-divider"></div>
+        {% comment %} para {% endcomment %}
+        <p class="hero-subtext">
+          {{ section.settings['bottom-description'] }}
+        </p>
+      </div>
+      {% comment %} Media {% endcomment %}
+      <div class="blksy-heromqscrollingwrapper">
+        {% assign total_blocks = section.blocks.size %}
+        {% for block in section.blocks %}
+          <div class="blksy-heromqscrollingitm-{{ total_blocks }} blksy-heromqitmflx {{ block.settings.marquee_direction }}">
+            {% for i in (1..6) %}
+              {% comment %} Image 1 {% endcomment %}
+              {% if block.settings.image1 or block.settings.block_heading1 or block.settings.block_heading1 %}
+                <a
+                  href="{{ block.settings.block_url1 }}"
+                  class="blksy-heromqscrolllink"
+                  style="{% if block.settings.image1 %} border:none; {% endif %}"
+                >
+                  <div class="blksy-heromqmedia {{ section.settings.image_ratio }}">
+                    {%- if block.settings.image1 != blank %}
+                      {{ block.settings.image1 | image_url: width: 1200 | image_tag }}
+                    {% endif -%}
+                    {% if block.settings.block_heading1 != blank or block.settings.block_description1 != blank %}
+                      <div style="padding:2rem 1.5rem">
+                        {% if block.settings.block_heading1 != blank %}
+                          <h3 class="blksy-heromqmtitle">{{ block.settings.block_heading1 }}</h3>
+                        {% endif %}
+                        {% if block.settings.block_description1 %}
+                          <h3 class="blksy-heromqmdesc">{{ block.settings.block_description1 }}</h3>
+                        {% endif %}
+                      </div>
+                    {% endif %}
+                  </div>
+                </a>
+              {% endif %}
+
+              {% comment %} Image 2 {% endcomment %}
+              {% if block.settings.image2 or block.settings.block_heading2 or block.settings.block_heading2 %}
+                <a
+                  href="{{ block.settings.block_url2 }}"
+                  class="blksy-heromqscrolllink"
+                  style="{% if block.settings.image2 %} border:none; {% endif %}"
+                >
+                  <div class="blksy-heromqmedia">
+                    {%- if block.settings.image2 != blank %}
+                      {{ block.settings.image2 | image_url: width: 1200 | image_tag }}
+                    {% endif -%}
+                    {% if block.settings.block_heading2 != blank or block.settings.block_description2 != blank %}
+                      <div style="padding:2rem 1.5rem">
+                        {% if block.settings.block_heading2 != blank %}
+                          <h3 class="blksy-heromqmtitle">{{ block.settings.block_heading2 }}</h3>
+                        {% endif %}
+
+                        {% if block.settings.block_description2 != blank %}
+                          <h3 class="blksy-heromqmdesc">{{ block.settings.block_description2 }}</h3>
+                        {% endif %}
+                      </div>
+                    {% endif %}
+                  </div>
+                </a>
+              {% endif %}
+
+              {% comment %} Image 3 {% endcomment %}
+              {% if block.settings.image3 or block.settings.block_heading3 or block.settings.block_heading3 %}
+                <a
+                  href="{{ block.settings.block_url3 }}"
+                  class="blksy-heromqscrolllink"
+                  style="{% if block.settings.image3 %} border:none; {% endif %}"
+                >
+                  <div class="blksy-heromqmedia">
+                    {%- if block.settings.image3 != blank %}
+                      {{ block.settings.image3 | image_url: width: 1200 | image_tag }}
+                    {% endif -%}
+
+                    {% if block.settings.block_heading3 != blank or block.settings.block_description3 != blank %}
+                      <div style="padding:2rem 1.5rem">
+                        {% if block.settings.block_heading3 != blank %}
+                          <h3 class="blksy-heromqmtitle">{{ block.settings.block_heading3 }}</h3>
+                        {% endif %}
+
+                        {% if block.settings.block_description3 != blank %}
+                          <h3 class="blksy-heromqmdesc">{{ block.settings.block_description3 }}</h3>
+                        {% endif %}
+                      </div>
+                    {% endif %}
+                  </div>
+                </a>
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Custom Blocky Banner",
+  "tag": "section",
+  "class": "blocksy-hero-media-marquee",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "range",
+      "id": "custom_width",
+      "label": "Custom max width (px)",
+      "min": 1000,
+      "max": 2000,
+      "step": 10,
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "custom_height",
+      "label": "Custom height (px)",
+      "min": 400,
+      "max": 2000,
+      "step": 50,
+      "default": 650
+    },
+    {
+      "type": "header",
+      "content": "Content Settings"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Meet our team"
+    },
+    {
+      "type": "color",
+      "id": "hightligted_color",
+      "label": "Hightlighted color"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "We’re proud of the diverse skills and experience each person brings."
+    },
+    {
+      "type": "textarea",
+      "id": "bottom-description",
+      "label": "Bottom Description"
+    },
+    {
+      "type": "text",
+      "id": "button_label1",
+      "label": "Button label",
+      "default": "Learn more"
+    },
+    {
+      "type": "url",
+      "id": "button_link1",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "button_label2",
+      "label": "Button label",
+      "default": "Learn more"
+    },
+    {
+      "type": "url",
+      "id": "button_link2",
+      "label": "Button link"
+    },
+    {
+      "type": "checkbox",
+      "id": "showbtnborder",
+      "label": "Show button border",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image Ratio",
+      "default": "default",
+      "options": [
+        {
+          "value": "default",
+          "label": "default"
+        },
+        {
+          "value": "square",
+          "label": "square"
+        },
+        {
+          "value": "portrait",
+          "label": "portrait"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Section Typography"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size",
+      "label": "Heading font size (px)",
+      "min": 16,
+      "max": 80,
+      "step": 1,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "desc_font_size",
+      "label": "Description font size (px)",
+      "min": 10,
+      "max": 40,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "button_font_size",
+      "label": "Button font size (px)",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Marquee Block Typography"
+    },
+    {
+      "type": "range",
+      "id": "mqh_font_size",
+      "label": "Marquee Heading font size (px)",
+      "min": 16,
+      "max": 50,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "mqd_font_size",
+      "label": "Marquee Description font size (px)",
+      "min": 10,
+      "max": 100,
+      "step": 1,
+      "default": 13
+    },
+    {
+      "type": "header",
+      "content": "Color Settings"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#000"
+    },
+    {
+      "type": "color",
+      "id": "btnlb_color",
+      "label": "Button Label Color",
+      "default": "#000"
+    },
+    {
+      "type": "color",
+      "id": "btnbg_color",
+      "label": "Button background Color",
+      "default": "#fff"
+    },
+    {
+      "type": "header",
+      "content": "Marquee Block Color Settings"
+    },
+    {
+      "type": "color_background",
+      "id": "blk_background_color",
+      "label": "Block background color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color_background",
+      "id": "hover_background_color",
+      "label": "Block Hover background color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color_background",
+      "id": "hover_text_color",
+      "label": "Block Hover text color",
+      "default": "#000"
+    },
+    {
+      "type": "color",
+      "id": "blkhead_color",
+      "label": "Block Heading Color",
+      "default": "#000"
+    },
+    {
+      "type": "color",
+      "id": "blkdesc_color",
+      "label": "Block Description Color",
+      "default": "#000"
+    },
+    {
+      "type": "color_background",
+      "id": "border_color",
+      "label": "Border color",
+      "default": "#E5E5E5"
+    },
+    {
+      "type": "header",
+      "content": "Border Settings"
+    },
+    {
+      "type": "range",
+      "id": "border_radiusbtn",
+      "label": "Border radius button",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "border_radiusblk",
+      "label": "Border radius Blocks",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    }
+  ],
+  "blocks": [
+    {
+      "type": "media_block",
+      "name": "Media block",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Image 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "image1",
+          "label": "Image 1"
+        },
+        {
+          "type": "url",
+          "id": "block_url1",
+          "label": "Image 1 Url"
+        },
+        {
+          "type": "text",
+          "id": "block_heading1",
+          "label": "Heading 1",
+          "default": "Title"
+        },
+        {
+          "type": "text",
+          "id": "block_description1",
+          "label": "Description 1",
+          "default": "Description about Image 1"
+        },
+        {
+          "type": "header",
+          "content": "Image 2"
+        },
+        {
+          "type": "image_picker",
+          "id": "image2",
+          "label": "Image 2"
+        },
+        {
+          "type": "url",
+          "id": "block_url2",
+          "label": "Image 2 Url"
+        },
+        {
+          "type": "text",
+          "id": "block_heading2",
+          "label": "Heading 2",
+          "default": "Title"
+        },
+        {
+          "type": "text",
+          "id": "block_description2",
+          "label": "Description 2",
+          "default": "Description about Image 2"
+        },
+        {
+          "type": "header",
+          "content": "Image 3"
+        },
+        {
+          "type": "image_picker",
+          "id": "image3",
+          "label": "Image 3"
+        },
+        {
+          "type": "url",
+          "id": "block_url3",
+          "label": "Image 3 Url"
+        },
+        {
+          "type": "text",
+          "id": "block_heading3",
+          "label": "Heading 3",
+          "default": "Title"
+        },
+        {
+          "type": "text",
+          "id": "block_description3",
+          "label": "Description 3",
+          "default": "Description about Image 3"
+        },
+        {
+          "type": "header",
+          "content": "Marquee Settings"
+        },
+        {
+          "type": "select",
+          "id": "marquee_direction",
+          "label": "Marquee direction",
+          "default": "hmqto_bottom",
+          "options": [
+            {
+              "value": "hmqto_bottom",
+              "label": "Top to bottom"
+            },
+            {
+              "value": "hmqto_top",
+              "label": "Bottom to top"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "max_blocks": 2,
+  "presets": [
+    {
+      "name": "Custom Blocky Banner",
+      "category": "Blocksy",
+      "blocks": [
+        {
+          "type": "media_block"
+        },
+        {
+          "type": "media_block"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
