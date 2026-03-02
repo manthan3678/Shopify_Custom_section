@@ -1,0 +1,726 @@
+<style>
+    .blocksy-featured-product-hero-{{section.id}} {
+      position: relative;
+      margin-top:{{section.settings.section_margin_top }}px;
+      margin-bottom:{{ section.settings.section_margin_bottom }}px;
+    }
+
+    .blocksy-featured-product-hero-{{section.id}} .blocksy-fph-hero-image img {
+      width: 100%;
+      height:100%;
+      object-fit:cover;
+      display: block;
+    }
+
+    .blocksy-featured-product-hero-{{section.id}} .desktop-only { display: block; }
+    .blocksy-featured-product-hero-{{section.id}} .mobile-only { display: none; }
+
+    .blocksy-featured-product-hero-{{section.id}} .blocksy-fph-product-overlay {
+      position: absolute;
+      bottom: 0px;
+      right: 0px;
+      max-width: 480px;
+
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .blocksy-featured-product-hero-{{section.id}} .blocksy-fph-product-overlay.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+  .blocksy-fph-product-card {
+      background: {{section.settings.box_bg_color}};
+      border:1px solid {{section.settings.box_border_color }};
+      padding: 25px 16px;
+  }
+  .blocksy-fph-product-card .blocksy-fph-product-title{
+      margin:0 0 2rem;
+      font-size: {{section.settings.title_font_size_desktop}}px;
+      font-weight:400;
+      color:{{section.settings.title_color}};
+      text-transform: uppercase;
+  }
+  .blocksy-fph-product-card .blocksy-fph-product-price{
+      margin:0 0 1.6rem;
+  }
+
+  .blocksy-fph-product-card .blocksy-fph-product-price .current-price{
+      font-size: {{section.settings.price_font_size_desktop}}px;
+      font-weight:400;
+      color:{{section.settings.price_color }}
+  }
+  .blocksy-fph-product-card .blocksy-fph-product-price .compare-price{
+      color:{{section.settings.compare_price_color }};
+  }
+  .blocksy-fph-product-card .blocksy-fph-product-description{
+    margin: 0 0 3rem
+  }
+  .blocksy-fph-product-card .blocksy-fph-product-description p{
+      font-size:{{section.settings.desc_font_size_desktop}}px;
+      font-weight:400;
+      color:{{section.settings.desc_color }};
+      line-height:24px;
+      margin:0 0 0.6rem;
+  }
+  .blocksy-fph-product-card .blocksy-fph-product-description a{
+      font-size:11px;
+      font-weight:400;
+      text-transform:uppercase;
+      color:#000;
+  }
+
+  .blocksy-fph-product-card .blocksy-fph-product-variants{
+     margin:0 0 3rem;
+  }
+  .blocksy-fph-product-variants.variant-row {
+      display: flex;
+      justify-content: space-between;
+      flex-direction: row-reverse;
+  }
+  .blocksy-fph-variant-options {
+      display: flex;
+      gap:10px;
+  }
+  .blocksy-fph-variant-group .variant-label{
+     margin: 0 0 1rem;
+     color:#4E5454;
+     font-size:14px;
+  }
+  .blocksy-fph-variant-box,
+  .blocksy-fph-variant-swatch {
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+
+  /* SIZE SELECTED  */
+  .blocksy-fph-variant-group input[type="radio"]:checked + .blocksy-fph-variant-box {
+    background-color: #000;
+    color: #fff;
+    border-color: #000;
+  }
+  /* COLOR SELECTED  */
+  .blocksy-fph-variant-group input[type="radio"]:checked + .blocksy-fph-variant-swatch {
+    border: 1px solid #000;
+  }
+
+  label.blocksy-fph-variant-swatch {
+      display: inline-block;
+      height: 30px;
+      width: 30px;
+      border-radius:100%;
+  }
+
+  label.blocksy-fph-variant-box {
+      display: inline-block;
+      height: 40px;
+      width: 40px;
+      border: 1px solid;
+      font-size:12px;
+      color:#4E5454;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+  }
+  .blocksy-fph-product-purchase {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .blocksy-fph-product-card .blocksy-fph-product-stock{
+   margin: 0 0 1.6rem;
+  }
+  .blocksy-fph-product-card .blocksy-fph-product-stock p.in-stock{
+    display:flex;
+    gap:1rem;
+    align-items:center;
+    font-size:11px;
+    margin:0;
+  }
+
+  /* Quantity Box */
+  .blocksy-fph-product-quantity {
+    display: flex;
+    align-items: center;
+    border: 1px solid #000;
+  }
+
+  .qty-btn {
+    background: none;
+    border: none;
+    padding: 13px 14px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+
+  .qty-input {
+    width: 40px;
+    text-align: center;
+    background:none;
+    border: none;
+    outline: none;
+  }
+
+  /* Add To Cart */
+  .blocksy-fph-product-atc {
+    flex: 1;
+  }
+
+  .banner-add-to-cart-btn {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #000;
+    background: {{section.settings.atc_bg_color}};
+    color: {{section.settings.atc_text_color}};
+    cursor: pointer;
+    font-size:12px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:1rem;
+    transition: all 0.4s ease-in-out;
+  }
+  .banner-add-to-cart-btn:hover {
+    background: {{section.settings.atc_hover_bg_color}};
+    color: {{section.settings.atc_hover_text_color}};
+  }
+  .banner-add-to-cart-btn span svg path {
+    fill: {{section.settings.atc_text_color}};
+    transition: all 0.4s ease-in-out;
+  }
+  .banner-add-to-cart-btn:hover span svg path{
+    fill:{{section.settings.atc_hover_text_color}};
+  }
+  .blocksy-fph-product-details{
+    margin-top:1.3rem;
+    display:inline-block;
+    color:#000;
+    text-transform:uppercase;
+    font-size:11px;
+  }
+
+
+  @media (max-width: 768px) {
+      .desktop-only { display: none !important; }
+      .mobile-only { display: block !important; }
+
+      .blocksy-fph-product-overlay {
+        position: static !important;
+        max-width: 100% !important;
+        padding: 15px !important;
+      }
+      .blocksy-fph-product-card .blocksy-fph-product-title{
+        font-size: {{section.settings.title_font_size_mobile}}px;
+      }
+      .blocksy-fph-product-card .blocksy-fph-product-price .current-price{
+        font-size: {{section.settings.price_font_size_mobile}}px;
+      }
+      .blocksy-fph-product-card .blocksy-fph-product-description p{
+        font-size:{{section.settings.desc_font_size_mobile}}px;
+      }
+      .blocksy-fph-product-variants.variant-row {
+        flex-direction: column;
+        gap:1rem;
+      }
+      .blocksy-fph-product-purchase {
+        flex-direction:column;
+      }
+      .blocksy-fph-product-card .blocksy-fph-product-stock p.in-stock{
+        font-size:13px;
+      }
+      .blocksy-fph-product-quantity{
+        width:100%;
+        justify-content: space-evenly;
+      }
+      .blocksy-fph-product-atc{
+        width:100%;
+      }
+      .banner-add-to-cart-btn{
+        font-size:14px;
+        gap:2rem;
+      }
+  }
+</style>
+{% assign product = section.settings.product %}
+
+<section class="blocksy-featured-product-hero-{{section.id}}">
+  <!-- Desktop Image -->
+  <div class="blocksy-fph-hero-image desktop-only">
+    {% if section.settings.desktop_image != blank %}
+      {{ section.settings.desktop_image | image_url: width: 2000 | image_tag }}
+    {% else %}
+      {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+    {% endif %}
+  </div>
+
+  <!-- Mobile Image -->
+  <div class="blocksy-fph-hero-image mobile-only">
+    {% if section.settings.mobile_image != blank %}
+      {{ section.settings.mobile_image | image_url: width: 1000 | image_tag }}
+    {% else %}
+      {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+    {% endif %}
+  </div>
+
+  {% if product != blank %}
+    <div class="blocksy-fph-product-overlay">
+      <div class="blocksy-fph-product-card">
+        {% form 'product', product %}
+          <input
+            type="hidden"
+            name="id"
+            value="{{ product.selected_or_first_available_variant.id }}"
+            class="variant-id-input"
+          >
+
+          {% for block in section.blocks %}
+            {% case block.type %}
+              {% when 'title' %}
+                <h2 class="blocksy-fph-product-title">
+                  {{ product.title }}
+                </h2>
+
+              {% when 'price' %}
+                <div class="blocksy-fph-product-price">
+                  <span class="current-price">
+                    {{ product.price | money }}
+                  </span>
+                  {% if product.compare_at_price > product.price %}
+                    <span class="compare-price">
+                      {{ product.compare_at_price | money }}
+                    </span>
+                  {% endif %}
+                </div>
+
+              {% when 'description' %}
+                <div class="blocksy-fph-product-description">
+                  <p>{{ product.description | strip_html | truncate: 150 }}</p>
+                  <a href="{{ product.url }}">View Product +</a>
+                </div>
+
+              {% when 'variants' %}
+                <div class="blocksy-fph-product-variants variant-row">
+                  {% unless product.has_only_default_variant %}
+                    {% for option in product.options_with_values %}
+                      <div class="blocksy-fph-variant-group">
+                        <p class="variant-label">
+                          {{ option.name }}:
+                          <span class="selected-option-value">
+                            {{ option.selected_value }}
+                          </span>
+                        </p>
+
+                        <div class="blocksy-fph-variant-options">
+                          {% for value in option.values %}
+                            {% assign option_name_downcase = option.name | downcase %}
+
+                            <input
+                              type="radio"
+                              id="{{ option.name | handle }}-{{ value | handle }}"
+                              name="options[{{ option.name }}]"
+                              value="{{ value }}"
+                              {% if option.selected_value == value %}
+                                checked
+                              {% endif %}
+                              hidden
+                            >
+                            {% assign current_variant = product.variants | where: 'option1', value | first %}
+
+                            {% if option_name_downcase contains 'color' %}
+                              <!-- COLOR SWATCH -->
+                              <label
+                                for="{{ option.name | handle }}-{{ value | handle }}"
+                                class="blocksy-fph-variant-swatch"
+                                style="background-color: {{ current_variant.metafields.custom.color_hex }};"
+                                title="{{ value }}"
+                              ></label>
+                            {% endif %}
+
+                            {% if option_name_downcase contains 'size' %}
+                              <!-- SIZE BOX -->
+                              <label
+                                for="{{ option.name | handle }}-{{ value | handle }}"
+                                class="blocksy-fph-variant-box"
+                              >
+                                {{ value }}
+                              </label>
+                            {% endif %}
+                          {% endfor %}
+                        </div>
+                      </div>
+                    {% endfor %}
+                  {% endunless %}
+                </div>
+
+              {% when 'stock' %}
+                <div class="blocksy-fph-product-stock">
+                  {% if product.available %}
+                    <p class="in-stock">
+                      <span
+                        style="
+                          display: flex;
+                          justify-content: center;
+                          align-items: center;
+                        "
+                      >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 13 13" fill="none">
+                          <path d="M9.37331 4.43751C9.57167 4.63587 9.57167 4.95742 9.37331 5.15569L5.9666 8.56249C5.76823 8.76076 5.44678 8.76076 5.24842 8.56249L3.62669 6.94067C3.42833 6.7424 3.42833 6.42085 3.62669 6.22259C3.82496 6.02422 4.14651 6.02422 4.34477 6.22259L5.60746 7.48528L8.65513 4.43751C8.85349 4.23924 9.17504 4.23924 9.37331 4.43751ZM13 6.5C13 10.0929 10.0924 13 6.5 13C2.90713 13 0 10.0924 0 6.5C0 2.90713 2.90762 0 6.5 0C10.0929 0 13 2.90762 13 6.5ZM11.9844 6.5C11.9844 3.4685 9.53111 1.01562 6.5 1.01562C3.4685 1.01562 1.01562 3.46889 1.01562 6.5C1.01562 9.5315 3.46889 11.9844 6.5 11.9844C9.5315 11.9844 11.9844 9.53111 11.9844 6.5Z" fill="#739837"/>
+                        </svg>
+                      </span>
+                      <span>In Stock</span>
+                    </p>
+                  {% else %}
+                    <span class="out-stock">Out of Stock</span>
+                  {% endif %}
+                </div>
+
+              {% when 'add_to_cart' %}
+                <div class="blocksy-fph-product-purchase">
+                  <div class="blocksy-fph-product-quantity">
+                    <button type="button" class="qty-btn minus">−</button>
+                    <input type="number" name="quantity" value="1" min="1" class="qty-input">
+                    <button type="button" class="qty-btn plus">+</button>
+                  </div>
+
+                  <div class="blocksy-fph-product-atc">
+                    <button
+                      type="submit"
+                      class="banner-add-to-cart-btn"
+                      {% unless product.available %}
+                        disabled
+                      {% endunless %}
+                    >
+                      <span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 17 17" fill="none">
+                          <path d="M8.34545 15.1455C8.34545 15.5122 8.23669 15.8708 8.03291 16.1758C7.82913 16.4808 7.53949 16.7185 7.20061 16.8588C6.86174 16.9992 6.48885 17.0359 6.1291 16.9644C5.76936 16.8928 5.43891 16.7162 5.17955 16.4568C4.92018 16.1975 4.74356 15.867 4.672 15.5073C4.60044 15.1475 4.63717 14.7746 4.77753 14.4357C4.9179 14.0969 5.1556 13.8072 5.46058 13.6035C5.76556 13.3997 6.12411 13.2909 6.49091 13.2909C6.98261 13.2914 7.45404 13.4869 7.80173 13.8346C8.14942 14.1823 8.34496 14.6537 8.34545 15.1455ZM12.6727 13.2909C12.3059 13.2909 11.9474 13.3997 11.6424 13.6035C11.3374 13.8072 11.0997 14.0969 10.9593 14.4357C10.819 14.7746 10.7823 15.1475 10.8538 15.5073C10.9254 15.867 11.102 16.1975 11.3614 16.4568C11.6207 16.7162 11.9512 16.8928 12.3109 16.9644C12.6707 17.0359 13.0436 16.9992 13.3824 16.8588C13.7213 16.7185 14.0109 16.4808 14.2147 16.1758C14.4185 15.8708 14.5273 15.5122 14.5273 15.1455C14.5268 14.6537 14.3312 14.1823 13.9835 13.8346C13.6359 13.4869 13.1644 13.2914 12.6727 13.2909ZM16.8476 4.25185L15.6363 10.5505C15.5544 10.9733 15.328 11.3545 14.9961 11.6289C14.6641 11.9033 14.2471 12.0537 13.8164 12.0545H5.34078C4.93203 12.0528 4.5353 11.9161 4.21228 11.6656C3.88925 11.4151 3.65803 11.0649 3.55455 10.6695C3.54002 10.6358 1.65673 1.23636 1.65673 1.23636H0.618182C0.45423 1.23636 0.296993 1.17123 0.181061 1.0553C0.0651297 0.939371 0 0.782134 0 0.618182C0 0.45423 0.0651297 0.296993 0.181061 0.181061C0.296993 0.0651297 0.45423 0 0.618182 0H1.65673C1.94241 0.000555065 2.21912 0.0998039 2.44003 0.280947C2.66094 0.46209 2.81247 0.714 2.86898 0.994036L3.2266 2.78182H15.6335C15.8157 2.78181 15.9956 2.82207 16.1604 2.89969C16.3252 2.97732 16.4708 3.09041 16.5868 3.23087C16.7028 3.37133 16.7863 3.53568 16.8314 3.71218C16.8765 3.88868 16.882 4.07297 16.8476 4.25185ZM12.3636 7.41818C12.3636 7.25423 12.2985 7.09699 12.1826 6.98106C12.0666 6.86513 11.9094 6.8 11.7455 6.8H10.2V5.25455C10.2 5.09059 10.1349 4.93336 10.0189 4.81742C9.90301 4.70149 9.74577 4.63636 9.58182 4.63636C9.41787 4.63636 9.26063 4.70149 9.1447 4.81742C9.02876 4.93336 8.96364 5.09059 8.96364 5.25455V6.8H7.41818C7.25423 6.8 7.09699 6.86513 6.98106 6.98106C6.86513 7.09699 6.8 7.25423 6.8 7.41818C6.8 7.58213 6.86513 7.73937 6.98106 7.8553C7.09699 7.97123 7.25423 8.03636 7.41818 8.03636H8.96364V9.58182C8.96364 9.74577 9.02876 9.90301 9.1447 10.0189C9.26063 10.1349 9.41787 10.2 9.58182 10.2C9.74577 10.2 9.90301 10.1349 10.0189 10.0189C10.1349 9.90301 10.2 9.74577 10.2 9.58182V8.03636H11.7455C11.9094 8.03636 12.0666 7.97123 12.1826 7.8553C12.2985 7.73937 12.3636 7.58213 12.3636 7.41818Z" fill="black"/>
+                        </svg>
+                      </span>
+                      <span> Add to Cart </span>
+                    </button>
+                  </div>
+                </div>
+              {% when 'view_product_details' %}
+                <a href="{{ product.url }}" class="blocksy-fph-product-details"> View Full Details + </a>
+            {% endcase %}
+          {% endfor %}
+        {% endform %}
+        <script type="application/json" class="product-variants-data">
+          {{ product.variants | json }}
+        </script>
+      </div>
+    </div>
+  {% endif %}
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const section = document.querySelector('.blocksy-featured-product-hero-{{ section.id }}');
+    if (!section) return;
+
+    const form = section.querySelector('form');
+    const variantInput = form.querySelector('.variant-id-input');
+    const variantsData = JSON.parse(section.querySelector('.product-variants-data').textContent);
+
+    const optionInputs = form.querySelectorAll("input[type='radio']");
+
+    document.addEventListener('change', function (e) {
+      if (e.target.matches(".blocksy-fph-variant-group input[type='radio']")) {
+        const group = e.target.closest('.blocksy-fph-variant-group');
+        const label = group.querySelector('.selected-option-value');
+        if (label) {
+          label.textContent = e.target.value;
+        }
+      }
+    });
+    function updateVariant() {
+      let selectedOptions = [];
+
+      const optionGroups = form.querySelectorAll('.blocksy-fph-variant-group');
+
+      optionGroups.forEach((group) => {
+        const checked = group.querySelector("input[type='radio']:checked");
+        if (checked) {
+          selectedOptions.push(checked.value);
+        }
+      });
+
+      const matchedVariant = variantsData.find((variant) => {
+        return selectedOptions.every((option, index) => {
+          return variant[`option${index + 1}`] === option;
+        });
+      });
+
+      if (matchedVariant) {
+        variantInput.value = matchedVariant.id;
+      }
+    }
+
+    optionInputs.forEach((input) => {
+      input.addEventListener('change', updateVariant);
+    });
+
+    /* Quantity Buttons */
+    section.addEventListener('click', function (e) {
+      if (e.target.classList.contains('plus')) {
+        const input = e.target.closest('.blocksy-fph-product-quantity').querySelector('.qty-input');
+        input.value = parseInt(input.value) + 1;
+      }
+
+      if (e.target.classList.contains('minus')) {
+        const input = e.target.closest('.blocksy-fph-product-quantity').querySelector('.qty-input');
+        if (input.value > 1) {
+          input.value = parseInt(input.value) - 1;
+        }
+      }
+    });
+  });
+</script>
+
+{% comment %}  {% endcomment %}
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const section = document.querySelector('.blocksy-featured-product-hero-{{ section.id }}');
+    if (!section) return;
+
+    const overlay = section.querySelector('.blocksy-fph-product-overlay');
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            overlay.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.3,
+      }
+    );
+
+    observer.observe(section);
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Featured Product Hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "desktop_image",
+      "label": "Desktop Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile Image"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Select Product"
+    },
+    {
+      "type": "header",
+      "content": "Typography - Product Title"
+    },
+    {
+      "type": "range",
+      "id": "title_font_size_desktop",
+      "label": "Title Font Size (Desktop)",
+      "min": 14,
+      "max": 60,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "title_font_size_mobile",
+      "label": "Title Font Size (Mobile)",
+      "min": 12,
+      "max": 40,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title Color",
+      "default": "#000000"
+    },
+
+    {
+      "type": "header",
+      "content": "Typography - Description"
+    },
+    {
+      "type": "range",
+      "id": "desc_font_size_desktop",
+      "label": "Description Font Size (Desktop)",
+      "min": 12,
+      "max": 30,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "desc_font_size_mobile",
+      "label": "Description Font Size (Mobile)",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "desc_color",
+      "label": "Description Color",
+      "default": "#666666"
+    },
+
+    {
+      "type": "header",
+      "content": "Typography - Price"
+    },
+    {
+      "type": "range",
+      "id": "price_font_size_desktop",
+      "label": "Price Font Size (Desktop)",
+      "min": 14,
+      "max": 40,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "price_font_size_mobile",
+      "label": "Price Font Size (Mobile)",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "price_color",
+      "label": "Price Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "compare_price_color",
+      "label": "Compare Price Color",
+      "default": "#999999"
+    },
+
+    {
+      "type": "header",
+      "content": "Product Box Styling"
+    },
+    {
+      "type": "color",
+      "id": "box_bg_color",
+      "label": "Box Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "box_border_color",
+      "label": "Box Border Color",
+      "default": "#000"
+    },
+
+    {
+      "type": "header",
+      "content": "Add To Cart Button"
+    },
+    {
+      "type": "color",
+      "id": "atc_bg_color",
+      "label": "Button Background Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "atc_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "atc_hover_bg_color",
+      "label": "Button Hover Background",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "atc_hover_text_color",
+      "label": "Button Hover Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "qty_border_color",
+      "label": "Quantity Border Color",
+      "default": "#e5e5e5"
+    },
+
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top",
+      "label": "Margin Top",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom",
+      "label": "Margin Bottom",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "default": 60,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    { "type": "title", "name": "Product Title" },
+    { "type": "price", "name": "Price" },
+    { "type": "description", "name": "Description" },
+    { "type": "variants", "name": "Variants" },
+    { "type": "stock", "name": "Stock Status" },
+    { "type": "quantity", "name": "Quantity Selector" },
+    { "type": "add_to_cart", "name": "Add to Cart Button" },
+    { "type": "view_product_details", "name": "View Product Details" }
+  ],
+  "presets": [
+    {
+      "name": "Blocksy (H) • Featured Product Hero",
+      "blocks": [
+        { "type": "title" },
+        { "type": "price" },
+        { "type": "description" },
+        { "type": "variants" },
+        { "type": "stock" },
+        { "type": "add_to_cart" }
+      ]
+    }
+  ]
+}
+{% endschema %}

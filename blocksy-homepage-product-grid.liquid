@@ -1,0 +1,859 @@
+<style>
+  .homepage-product-grid-{{ section.id }}{
+     padding-top:{{ section.settings.padding_top }}px;
+     padding-bottom:{{section.settings.padding_bottom }}px;
+  }
+  .homepage-product-grid-{{ section.id }} .blocksy-container-page-width{
+    max-width:1600px;
+    margin: auto;
+    padding-left: {{ section.settings.padding_left }}px;
+    padding-right:{{ section.settings.padding_right }}px;
+  }
+  {% if section.settings.section_width == "page-width" %}
+    .homepage-product-grid-{{ section.id }} .hp-product-grid-header{
+     border-top:1px solid #000;
+     border-right:1px solid #000;
+     border-left:1px solid #000;
+    }
+  {% endif %}
+  .homepage-product-grid-{{ section.id }} .hp-product-grid-header{
+     border-top:1px solid #000;
+  }
+  .homepage-product-grid-{{ section.id }} .hp-product-grid-header .product-grid-heading{
+     font-size:var(--product-grid-heading-size);
+     line-height:calc(var(--product-grid-heading-size) * 1.2);
+     color:var(--product-grid-heading-color);
+     text-align:var(--procut-grid-heading-alignment);
+     margin:0;
+     padding:2rem 0;
+  }
+
+  .homepage-product-grid-{{ section.id }} .hp-product-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-row-column), 1fr);
+    border-top: 1px solid;
+  }
+  .hp-grid-product-card {
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    border-left:1px solid #000;
+    height: 100%;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .hp-grid-product-card.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* only row-ending cards */
+  .hp-grid-product-card.is-row-end {
+    border-right: 1px solid #000;
+  }
+  .hp-grid-product-card a {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+  }
+  .hp-grid-product-card .product-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  .hp-grid-product-card .product-image-wrap.is-switching img {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+
+  .product-image-wrap {
+    position: relative;
+  }
+
+  /* SALE BADGE */
+  .sale-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #fff;
+    color: #A1785B;
+    font-size: 11px;
+    padding: 8px 18px;
+    z-index: 2;
+  }
+
+  /* ADD TO CART BUTTON */
+  .hp-grid-product-card .add-to-cart-form {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 2;
+    pointer-events: auto;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+  }
+  .hp-grid-product-card:hover .add-to-cart-form {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .add-to-cart-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: #382819;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .grid-product-info {
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid;
+    border-bottom: 1px solid;
+  }
+  .info-title-price {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border-right:1px solid;
+    padding:1.2rem;
+  }
+  .product-info-title {
+    font-size: {{section.settings.title_font_size_desktop}}px;
+    font-weight: 400;
+    color: {{section.settings.title_color}};
+    margin: 0;
+    line-height: 1.2;
+  }
+  .product-info-price {
+    font-size: {{section.settings.price_font_size}}px;
+    color: {{section.settings.price_color}};
+    font-weight: 500;
+  }
+
+  .product-info-price s {
+    color: {{section.settings.compare_price_color}};
+    font-size: {{section.settings.compare_price_font_size}}px;
+    margin-left: 6px;
+  }
+  .product-color-swatches {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 0px;
+    position: relative;
+    padding-right: 1.2rem;
+    z-index: 3;
+  }
+
+  .selected-color-text {
+    font-size: 13px;
+    margin: 1px;
+    white-space: nowrap;
+  }
+
+  .color-swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: inline-block;
+    border: 1px solid #999;
+    cursor: pointer;
+    box-sizing: border-box;
+  }
+
+  /* 🔥 SELECTED */
+  .color-swatch.is-active {
+    border: 1px solid #000;
+  }
+  @media screen and (max-width:1200px){
+    .homepage-product-grid-{{ section.id }} .hp-product-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .product-info-title {
+      font-size: 16px;
+    }
+  }
+  @media screen and (max-width:1024px){
+    .homepage-product-grid-{{ section.id }} .hp-product-grid {
+      grid-template-columns: repeat(var(--grid-row-column-tab), 1fr);
+    }
+  }
+  @media screen and (max-width: 768px){
+    .homepage-product-grid-{{ section.id }} .hp-product-grid-header .product-grid-heading{
+     font-size:var(--product-grid-heading-size-mob);
+     line-height:calc(var(--product-grid-heading-size-mob) * 1.2);
+    }
+    {% if section.settings.enable_mobile_carousel %}
+      .hp-product-grid.mobile-carousel {
+        display: flex !important;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        align-items: stretch !important;
+      }
+
+      .hp-product-grid.mobile-carousel .hp-grid-product-card {
+        min-width: 85%;
+        flex: 0 0 auto;
+        scroll-snap-align: start;
+        border-right: none;
+
+        display:flex;
+        flex-direction:column;
+        height:auto;
+      }
+
+      .hp-product-grid.mobile-carousel::-webkit-scrollbar {
+        display: none;
+      }
+      .hp-product-grid.mobile-carousel .hp-grid-product-card .grid-product-info {
+        flex-direction:column;
+        gap:1.2rem;
+        padding:1.2rem;
+        height: 100%;
+      }
+      .hp-product-grid.mobile-carousel .hp-grid-product-card .grid-product-info .info-title-price {
+        justify-content:center;
+        align-items: center;
+        width:100%;
+        border-right: 0px;
+        padding: 0;
+      }
+    {% else %}
+      .homepage-product-grid-{{ section.id }} .hp-product-grid {
+        grid-template-columns: repeat(var(--grid-row-column-mobile), 1fr);
+      }
+    {% endif %}
+    .product-info-title {
+      font-size: {{section.settings.title_font_size_mobile}}px;
+    }
+    .product-info-price {
+      font-size: {{section.settings.price_font_size_mob}}px;
+    }
+    .selected-color-text {
+      font-size: 15px;
+    }
+
+  }
+</style>
+
+<section class="homepage-product-grid-{{ section.id }}">
+  <div class="blocksy-container-{{ section.settings.section_width }}">
+    <div class="hp-product-grid-header">
+      <h2
+        class="product-grid-heading"
+        style="
+          --product-grid-heading-size:{{ section.settings.heading_font_size }}px;
+          --product-grid-heading-size-mob:{{section.settings.heading_font_size_mob }}px;
+          --product-grid-heading-color:{{ section.settings.heading_color }};
+          --procut-grid-heading-alignment:{{section.settings.heading_alignment }};
+        "
+      >
+        {{ section.settings.heading }}
+      </h2>
+    </div>
+    <div
+      class="hp-product-grid {% if section.settings.enable_mobile_carousel  %}mobile-carousel{% endif %}"
+      style="
+        --grid-row-column:{{section.settings.columns_desktop }};
+        --grid-row-column-tab:{{ section.settings.columns_tablet }};
+        --grid-row-column-mobile: {{ section.settings.columns_mobile }};
+      "
+    >
+      {% for product in section.settings.collection.products %}
+        <div class="hp-grid-product-card">
+          <div class="product-image-wrap">
+            {% if product.compare_at_price > product.price %}
+              <span class="sale-badge">SALE</span>
+            {% endif %}
+
+            <div class="add-to-cart-form">
+              <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+              <button type="button" class="add-to-cart-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 17 17" fill="none">
+                  <path d="M8.34545 15.1455C8.34545 15.5122 8.23669 15.8708 8.03291 16.1758C7.82913 16.4808 7.53949 16.7185 7.20061 16.8588C6.86174 16.9992 6.48885 17.0359 6.1291 16.9644C5.76936 16.8928 5.43891 16.7162 5.17955 16.4568C4.92018 16.1975 4.74356 15.867 4.672 15.5073C4.60044 15.1475 4.63717 14.7746 4.77753 14.4357C4.9179 14.0969 5.1556 13.8072 5.46058 13.6035C5.76556 13.3997 6.12411 13.2909 6.49091 13.2909C6.98261 13.2914 7.45404 13.4869 7.80173 13.8346C8.14942 14.1823 8.34496 14.6537 8.34545 15.1455ZM12.6727 13.2909C12.3059 13.2909 11.9474 13.3997 11.6424 13.6035C11.3374 13.8072 11.0997 14.0969 10.9593 14.4357C10.819 14.7746 10.7823 15.1475 10.8538 15.5073C10.9254 15.867 11.102 16.1975 11.3614 16.4568C11.6207 16.7162 11.9512 16.8928 12.3109 16.9644C12.6707 17.0359 13.0436 16.9992 13.3824 16.8588C13.7213 16.7185 14.0109 16.4808 14.2147 16.1758C14.4185 15.8708 14.5273 15.5122 14.5273 15.1455C14.5268 14.6537 14.3312 14.1823 13.9835 13.8346C13.6359 13.4869 13.1644 13.2914 12.6727 13.2909ZM16.8476 4.25185L15.6363 10.5505C15.5544 10.9733 15.328 11.3545 14.9961 11.6289C14.6641 11.9033 14.2471 12.0537 13.8164 12.0545H5.34078C4.93203 12.0528 4.5353 11.9161 4.21228 11.6656C3.88925 11.4151 3.65803 11.0649 3.55455 10.6695C3.54002 10.6358 1.65673 1.23636 1.65673 1.23636H0.618182C0.45423 1.23636 0.296993 1.17123 0.181061 1.0553C0.0651297 0.939371 0 0.782134 0 0.618182C0 0.45423 0.0651297 0.296993 0.181061 0.181061C0.296993 0.0651297 0.45423 0 0.618182 0H1.65673C1.94241 0.000555065 2.21912 0.0998039 2.44003 0.280947C2.66094 0.46209 2.81247 0.714 2.86898 0.994036L3.2266 2.78182H15.6335C15.8157 2.78181 15.9956 2.82207 16.1604 2.89969C16.3252 2.97732 16.4708 3.09041 16.5868 3.23087C16.7028 3.37133 16.7863 3.53568 16.8314 3.71218C16.8765 3.88868 16.882 4.07297 16.8476 4.25185ZM12.3636 7.41818C12.3636 7.25423 12.2985 7.09699 12.1826 6.98106C12.0666 6.86513 11.9094 6.8 11.7455 6.8H10.2V5.25455C10.2 5.09059 10.1349 4.93336 10.0189 4.81742C9.90301 4.70149 9.74577 4.63636 9.58182 4.63636C9.41787 4.63636 9.26063 4.70149 9.1447 4.81742C9.02876 4.93336 8.96364 5.09059 8.96364 5.25455V6.8H7.41818C7.25423 6.8 7.09699 6.86513 6.98106 6.98106C6.86513 7.09699 6.8 7.25423 6.8 7.41818C6.8 7.58213 6.86513 7.73937 6.98106 7.8553C7.09699 7.97123 7.25423 8.03636 7.41818 8.03636H8.96364V9.58182C8.96364 9.74577 9.02876 9.90301 9.1447 10.0189C9.26063 10.1349 9.41787 10.2 9.58182 10.2C9.74577 10.2 9.90301 10.1349 10.0189 10.0189C10.1349 9.90301 10.2 9.74577 10.2 9.58182V8.03636H11.7455C11.9094 8.03636 12.0666 7.97123 12.1826 7.8553C12.2985 7.73937 12.3636 7.58213 12.3636 7.41818Z" fill="white"/>
+                </svg>
+              </button>
+            </div>
+
+            <a href="{{ product.url }}">
+              {% if product.featured_image != blank %}
+                {{ product.featured_image | image_url: width: 900 | image_tag }}
+              {% else %}
+                {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              {% endif %}
+            </a>
+          </div>
+          <input
+            type="hidden"
+            class="color-option-index"
+            value="
+              {% for option in product.options %}
+                {% if option == 'Color' %}
+                  {{ forloop.index0 }}
+                {% endif %}
+              {% endfor %}
+            "
+          >
+          <div class="grid-product-info">
+            {% comment %} Price & Title {% endcomment %}
+            <div class="info-title-price">
+              <h3 class="product-info-title">{{ product.title }}</h3>
+              <div class="product-info-price">
+                {{ product.price | money }}
+                {% if product.compare_at_price > product.price %}
+                  <s>{{ product.compare_at_price | money }}</s>
+                {% endif %}
+              </div>
+            </div>
+
+            {% if section.settings.enable_color_swatches %}
+              {% comment %} Swatches {% endcomment %}
+              <div class="product-color-swatches">
+                {% for option in product.options_with_values %}
+                  {% if option.name == 'Color' %}
+                    <p class="selected-color-text">
+                      Color : <span class="selected-color-name">{{ option.values.first }}</span>
+                    </p>
+
+                    <div>
+                      {% for value in option.values %}
+                        {% assign matched_variant = null %}
+
+                        {% for variant in product.variants %}
+                          {% if variant.option1 == value %}
+                            {% assign matched_variant = variant %}
+                            {% break %}
+                          {% endif %}
+                        {% endfor %}
+
+                        <span
+                          class="color-swatch{% if forloop.first %} is-active{% endif %}"
+                          data-color="{{ value }}"
+                          title="{{ value }}"
+                          style="background-color: {{ matched_variant.metafields.custom.color_hex }};"
+                        ></span>
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+          <script type="application/json" class="product-variants-data">
+            {{ product.variants | json }}
+          </script>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% comment %} Swatches Script {% endcomment %}
+{% comment %}
+  <script>
+    document.addEventListener('click', function (e) {
+      const swatch = e.target.closest('.color-swatch');
+      if (!swatch) return;
+
+      const card = swatch.closest('.hp-grid-product-card');
+      if (!card) return;
+
+      const selectedColor = swatch.dataset.color.trim().toLowerCase();
+
+      // UI update
+      const wrapper = card.querySelector('.product-color-swatches');
+      wrapper.querySelectorAll('.color-swatch').forEach((s) => s.classList.remove('is-active'));
+
+      swatch.classList.add('is-active');
+
+      const label = wrapper.querySelector('.selected-color-name');
+      if (label) label.textContent = swatch.dataset.color;
+
+      // Get variants JSON
+      const jsonEl = card.querySelector('.product-variants-data');
+      if (!jsonEl) return;
+
+      const variants = JSON.parse(jsonEl.textContent);
+
+      // Find variant by matching ANY option containing the color
+      const matchedVariant = variants.find((v) => v.options.some((opt) => opt && opt.toLowerCase() === selectedColor));
+
+      if (!matchedVariant) {
+        console.warn('Variant not found');
+        return;
+      }
+
+      // Update hidden input
+      const input = card.querySelector('input[name="id"]');
+      input.value = matchedVariant.id;
+
+      // Update price
+      // Update price
+      const priceBox = card.querySelector('.product-info-price');
+      if (priceBox) {
+        const formatMoney = (cents) => {
+          return (cents / 100).toLocaleString('en-IN', {
+            style: 'currency',
+            currency: 'INR',
+          });
+        };
+
+        let html = formatMoney(matchedVariant.price);
+
+        if (matchedVariant.compare_at_price && matchedVariant.compare_at_price > matchedVariant.price) {
+          html += ` <s>${formatMoney(matchedVariant.compare_at_price)}</s>`;
+        }
+
+        priceBox.innerHTML = html;
+      }
+    });
+  </script>
+{% endcomment %}
+<script>
+  document.addEventListener('click', function (e) {
+    const swatch = e.target.closest('.color-swatch');
+    if (!swatch) return;
+
+    const card = swatch.closest('.hp-grid-product-card');
+    if (!card) return;
+
+    const selectedColor = swatch.dataset.color.trim().toLowerCase();
+
+    // ---------- UI Update ----------
+    const wrapper = card.querySelector('.product-color-swatches');
+
+    if (wrapper) {
+      wrapper.querySelectorAll('.color-swatch').forEach((s) => s.classList.remove('is-active'));
+
+      swatch.classList.add('is-active');
+
+      const label = wrapper.querySelector('.selected-color-name');
+      if (label) label.textContent = swatch.dataset.color;
+    }
+
+    // ---------- Get Variants ----------
+    const jsonEl = card.querySelector('.product-variants-data');
+    if (!jsonEl) return;
+
+    const variants = JSON.parse(jsonEl.textContent);
+
+    const matchedVariant = variants.find((v) => v.options.some((opt) => opt && opt.toLowerCase() === selectedColor));
+
+    if (!matchedVariant) {
+      console.warn('Variant not found');
+      return;
+    }
+
+    // ---------- Update Variant ID ----------
+    const input = card.querySelector('input[name="id"]');
+    if (input) input.value = matchedVariant.id;
+
+    // ---------- Update Price ----------
+    const priceBox = card.querySelector('.product-info-price');
+    if (priceBox) {
+      const formatMoney = (cents) => {
+        return (cents / 100).toLocaleString('en-IN', {
+          style: 'currency',
+          currency: 'INR',
+        });
+      };
+
+      let html = formatMoney(matchedVariant.price);
+
+      if (matchedVariant.compare_at_price && matchedVariant.compare_at_price > matchedVariant.price) {
+        html += ` <s>${formatMoney(matchedVariant.compare_at_price)}</s>`;
+      }
+
+      priceBox.innerHTML = html;
+    }
+
+    // ---------- Update Image ----------
+    if (matchedVariant.featured_image && matchedVariant.featured_image.src) {
+      const imageWrap = card.querySelector('.product-image-wrap');
+      const img = imageWrap ? imageWrap.querySelector('img') : null;
+
+      if (!img) return;
+
+      let newSrc = matchedVariant.featured_image.src;
+
+      if (newSrc.startsWith('//')) {
+        newSrc = 'https:' + newSrc;
+      }
+
+      imageWrap.classList.add('is-switching');
+
+      const tempImg = new Image();
+      tempImg.src = newSrc;
+
+      tempImg.onload = function () {
+        img.src = newSrc;
+        img.srcset = newSrc + ' 900w';
+        imageWrap.classList.remove('is-switching');
+      };
+    }
+  });
+</script>
+
+{% comment %} Cart Script {% endcomment %}
+<script>
+  document.addEventListener('click', function (e) {
+    const btn = e.target.closest('.add-to-cart-btn');
+    if (!btn) return;
+
+    const card = btn.closest('.hp-grid-product-card');
+    if (!card) return;
+
+    const input = card.querySelector('input[name="id"]');
+    if (!input || !input.value) {
+      console.error('Variant ID missing');
+      return;
+    }
+
+    const variantId = input.value;
+
+    fetch('/cart/add.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        id: variantId,
+        quantity: 1,
+      }),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        //  Redirect to cart page
+        window.location.href = '/cart';
+      })
+      .catch((err) => {
+        console.error('Cart error:', err);
+      });
+  });
+</script>
+
+{% comment %} Border Script {% endcomment %}
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const grid = document.querySelector('.hp-product-grid');
+    if (!grid) return;
+
+    const cols = parseInt(getComputedStyle(grid).getPropertyValue('--grid-row-column'));
+
+    if (!cols) return;
+
+    const cards = grid.querySelectorAll('.hp-grid-product-card');
+
+    cards.forEach((card, index) => {
+      card.classList.remove('is-row-end');
+
+      if ((index + 1) % cols === 0) {
+        card.classList.add('is-row-end');
+      }
+    });
+  });
+</script>
+{% comment %} Animation {% endcomment %}
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const cards = document.querySelectorAll('.hp-grid-product-card');
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    cards.forEach((card) => observer.observe(card));
+  });
+</script>
+{% schema %}
+{
+  "name": "Product Grid / Slider",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Select collection"
+    },
+
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "Section width",
+      "default": "full-width",
+      "options": [
+        { "value": "page-width", "label": "Page width" },
+        { "value": "full-width", "label": "Full width" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "section-max-width",
+      "label": "Max Width",
+      "min": 0,
+      "max": 2000,
+      "step": 50,
+      "default": 1900,
+      "unit": "px",
+      "info": "Use this when you select page width"
+    },
+    {
+      "type": "header",
+      "content": "Section heading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading text",
+      "default": "Featured products"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "default": "center",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size",
+      "label": "Heading font size",
+      "min": 14,
+      "max": 100,
+      "step": 1,
+      "default": 36,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_mob",
+      "label": "Heading font size (Mobile)",
+      "min": 14,
+      "max": 80,
+      "step": 1,
+      "default": 26,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#111111"
+    },
+
+    {
+      "type": "header",
+      "content": "Grid settings"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns (Desktop)",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "columns_tablet",
+      "label": "Columns (Tablet)",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Columns (Mobile)",
+      "default": "1",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 Column"
+        },
+        {
+          "value": "2",
+          "label": "2 Columns"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_mobile_carousel",
+      "label": "Enable carousel on mobile only",
+      "default": true
+    },
+
+    {
+      "type": "header",
+      "content": "Product title"
+    },
+    {
+      "type": "range",
+      "id": "title_font_size_desktop",
+      "label": "Title font size (Desktop)",
+      "min": 12,
+      "max": 30,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "title_font_size_mobile",
+      "label": "Title font size (Mobile)",
+      "min": 12,
+      "max": 26,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color",
+      "default": "#111111"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_color_swatches",
+      "label": "Enable Color Swatches",
+      "default": true,
+      "info": "To show color swatches you must create a Variant metafield:\n\nName: Color Hex\nNamespace: custom\nKey: color_hex\nType: Color\n\nThen go to each Variant and add the hex color value inside the Color Hex metafield."
+    },
+
+    {
+      "type": "header",
+      "content": "Price"
+    },
+    {
+      "type": "range",
+      "id": "price_font_size",
+      "label": "Price font size",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "price_font_size_mob",
+      "label": "Price font size (Mobile)",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "price_color",
+      "label": "Price color",
+      "default": "#111111"
+    },
+
+    {
+      "type": "header",
+      "content": "Compare at price"
+    },
+    {
+      "type": "range",
+      "id": "compare_price_font_size",
+      "label": "Compare price font size",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "compare_price_color",
+      "label": "Compare price color",
+      "default": "#999999"
+    },
+    {
+      "type": "header",
+      "content": "Section spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_left",
+      "label": "Padding left",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 50,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_right",
+      "label": "Padding right",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 50,
+      "unit": "px"
+    }
+  ],
+
+  "presets": [
+    {
+      "name": "Blocksy (H) • Product Grid",
+      "category": "Blocksy"
+    }
+  ]
+}
+{% endschema %}

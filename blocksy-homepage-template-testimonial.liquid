@@ -1,0 +1,782 @@
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"
+>
+
+<style>
+    .blocksy-testimonial-section-{{ section.id }} {
+      position: relative;
+      padding-top:{{section.settings.testimonials_padding_top}}px;
+      padding-bottom:{{section.settings.testimonials_padding_bottom}}px;
+      margin-top:{{section.settings.testimonials_margin_top}}px;
+      margin-bottom:{{section.settings.testimonials_margin_bottom}}px;
+      color: #fff;
+    }
+    /* Swiper Arrow Start  */
+    .testimonial-prev-btn-{{ section.id }}, .testimonial-next-btn-{{ section.id }}{
+      border: 1px solid #E6E6E6;
+      height: 40px !important;
+      width: 40px !important;
+      border-radius: 50% !important;
+      color:var(--testimonial-arrow-color) !important;
+      display:flex !important;
+    }
+    .testimonial-prev-btn-{{ section.id }} svg, .testimonial-next-btn-{{ section.id }} svg{
+      height:1.8rem;
+      width:1.8rem;
+    }
+    .testimonial-prev-btn-{{ section.id }}:after, .testimonial-next-btn-{{ section.id }}:after {
+      font-size: 18px !important;
+      font-weight:700;
+      text-transform: none !important;
+      letter-spacing: 0;
+      font-variant: initial;
+      line-height: 1;
+      color:var(--testimonial-arrow-color) !important;
+    }
+    .testimonial-pagination-{{ section.id }} .swiper-pagination-bullet-active {
+      opacity: var(--swiper-pagination-bullet-opacity, 1);
+      background: var(--testimonial-pagination-dots-color, var(--slider-dots-color)) !important;
+    }
+    .testimonial-swiper-{{ section.id }}{
+      border-top:1px solid #000;
+      border-bottom:1px solid #000;
+    }
+    .testimonial-swiper-{{ section.id }} .swiper-wrapper .swiper-slide{
+      border-right: 1px solid #000;
+      box-sizing: border-box;
+      height: auto;
+      display: flex;
+    }
+    .testimonial-swiper-{{ section.id }} .swiper-slide:first-child {
+      border-left: 1px solid #000;
+    }
+    .testimonial-pagination-{{ section.id }} .swiper-pagination-bullet {
+      background:lightgray;
+    }
+    /* Swiper Arrow End */
+    .blocksy-testimonial-inner {
+      position: relative;
+      z-index: 1;
+    }
+    .blocksy-container-{{section.id}}{
+      max-width:{{ section.settings.section_max_width }}px;
+      margin:auto;
+      padding-right: {{ section.settings.testimonial-padding-right}}px;
+      padding-left:{{section.settings.testimonial-padding-left}}px;
+    }
+    .blocksy-testimonial-inner .blocksy-testimonials-heading-section{
+      text-align:var(--testimonial-text-alignment);
+    }
+    .blocksy-testimonial-heading {
+      font-size: var(--testimonials-heading-font-size);
+      color: var(--testimonials-heading-color);
+      margin-bottom: 2rem;
+    }
+    .blocksy-testimonial-cards{
+      text-align:var(--testimonial-block-text-alignment);
+      background-color:var(--testimonial-block-bg-color);
+      transition: none;
+    }
+    .blocksy-testimonial-cards .author-images img{
+     height:100%;
+     width:100%;
+     object-fit:cover;
+     object-position:center;
+     image-rendering: auto;
+     backface-visibility: hidden;
+     transform: translateZ(0);
+    }
+    .blocksy-testimonial-cards .blocksy-testimonial-star svg{
+      height:12px !important;
+      width:15px !important;
+      fill: var(--blocksy-testimonial-star-color);
+    }
+    .blocksy-testimonial-cards .blocksy-testimonial-block-text{
+      font-size:var(--testimonial-block-text-quote-size);
+      color:var(--testimonial-block-text-quote-color);
+      font-weight: 400;
+      line-height: calc(var(--testimonial-block-text-quote-size) * 1.2);
+      margin:0rem 0 0.5rem 0;
+    }
+    .blocksy-testimonial-cards .blocksy-testimonial-block-content{
+      font-size:var(--blocksy-testimonial-block-content-font-size);
+      color:var(--blocksy-testimonial-block-content-color);
+      font-weight:400;
+      line-height: calc(var(--blocksy-testimonial-block-content-font-size) * 1.2);
+      margin:1rem 0;
+    }
+    .blocksy-testimonial-author-name{
+     display:flex;
+     gap:{{section.settings.gap_bwtween_auth_loc}}px;
+    }
+    .blocksy-testimonial-author-name .blocksy-testimonial-author-location{
+      font-size:var(--blocksy-testimonial-block-author-location-size);
+      color:var(--blocksy-testimonial-block-author-location-color);
+    }
+    .blocksy-testimonial-author-name .blocksy-testimonial-author-name-strong{
+      font-size: var(--blocksy-testimonial-block-author-font-size);
+      color: var(--blocksy-testimonial-block-author-color);
+    }
+  @media screen and (max-width:1024px){
+    .blocksy-testimonial-heading {
+      font-size: 4rem;
+    }
+    .blocksy-testimonial-cards .blocksy-testimonial-star svg{
+      height:13px !important;
+      width:15px !important;
+      fill: var(--blocksy-testimonial-star-color);
+    }
+    .blocksy-testimonial-cards .blocksy-testimonial-block-text{
+      font-size:2.2rem;
+    }
+    .blocksy-testimonial-cards .blocksy-testimonial-block-content{
+      font-size:1.3rem;
+      line-height: 1.4rem;
+    }
+    .blocksy-testimonial-author-name .blocksy-testimonial-author-location{
+      font-size:1.3rem;
+    }
+    .blocksy-testimonial-author-name .blocksy-testimonial-author-name-strong{
+     font-size:1.3rem;
+    }
+  }
+  @media screen and (max-width:768px){
+    .blocksy-container-{{section.id}}{
+     padding: 0rem;
+    }
+    .swiper-button-prev.testimonial-prev-btn-{{ section.id }}{
+      left:0;
+    }
+    .swiper-button-next.testimonial-next-btn-{{ section.id }}{
+      right:0;
+    }
+    .testimonial-prev-btn-{{ section.id }}, .testimonial-next-btn-{{ section.id }}{
+      height: 32px !important;
+      width: 32px !important;
+      border-radius: 50% !important;
+    }
+
+    .testimonial-prev-btn-{{ section.id }}:after, .testimonial-next-btn-{{ section.id }}:after {
+      font-size: 10px !important;
+    }
+    .blocksy-testimonial-cards .blocksy-testimonial-block-text{
+      font-size:2.2rem;
+    }
+    .blocksy-testimonial-heading {
+      font-size: 2.5rem;
+    }
+     {% if section.settings.section_width == "full" %}
+    .blocksy-testimonial-wrapper{
+      padding: 0rem;
+    }
+    {% endif %}
+    .blocksy-testimonial-cards{
+      border-right:none;
+    }
+    .blocksy-testimonial-cards .blocksy-testimonial-block-content{
+      font-size:1.3rem;
+      line-height: 1.4rem;
+    }
+    .blocksy-testimonial-author-name .blocksy-testimonial-author-location{
+      font-size:1.3rem;
+    }
+    .blocksy-testimonial-author-name .blocksy-testimonial-author-name-strong{
+     font-size:1.3rem;
+    }
+  }
+</style>
+<div
+  class="blocksy-testimonial-section-{{ section.id }}"
+  style="
+    --testimonials-heading-font-size:{{ section.settings.testimonial-heading_size }}px;
+    --testimonials-heading-color:{{ section.settings.testimonial-heading_color }};
+    --testimonial-arrow-color:{{ section.settings.testimonials-arrows-color }};
+    --testimonial-pagination-dots-color:{{ section.settings.dot_color }};
+    --testimonial-text-alignment:{{ section.settings.testimonial-text-content-alignment}};
+    --testimonial-block-bg-color:{{section.settings.testimonial_block_bg_color }};
+    --testimonial-block-text-alignment:{{section.settings.text_alignment }};
+    --testimonial-block-text-quote-size:{{section.settings.testimonial-block-text-quote-size }}px;
+    --testimonial-block-text-quote-color:{{section.settings.testimonial-block-text-quote-color }};
+    --blocksy-testimonial-star-color:{{ section.settings.testimonial-block-star_color }};
+    --blocksy-testimonial-block-content-font-size:{{section.settings.testimonial-block-quote_size}}px;
+    --blocksy-testimonial-block-content-color:{{ section.settings.testimonial-block-quote_color }};
+    --blocksy-testimonial-block-author-font-size:{{ section.settings.testimonial-block-author_name_size}}px;
+    --blocksy-testimonial-block-author-color:{{ section.settings.testimonial-block-author_name_color }};
+    --blocksy-testimonial-block-author-location-size:{{ section.settings.testimonial-block-author_location_size }}px;
+    --blocksy-testimonial-block-author-location-color:{{section.settings.testimonial-block-author_location_color }};
+  "
+>
+  <div class="blocksy-testimonial-inner {% if section.settings.section_width == "page" %}blocksy-container-{{section.id}}{% endif %}">
+    <div class="blocksy-testimonials-heading-section">
+      {% if section.settings['testimonials-heading'] != blank %}
+        <h2 class="blocksy-testimonial-heading">{{ section.settings['testimonials-heading'] }}</h2>
+      {% endif %}
+    </div>
+    <div class="blocksy-testimonial-wrapper testimonial-{{ section.id }}">
+      <div class="swiper testimonial-swiper-{{ section.id }}">
+        <div class="swiper-wrapper">
+          {% for block in section.blocks %}
+            <div class="swiper-slide">
+              <div class="blocksy-testimonial-cards">
+                <div class="author-images" style="height:320px; width:100%;">
+                  {% if block.settings['testimonial-block-author_image'] != blank %}
+                    {{
+                      block.settings['testimonial-block-author_image']
+                      | image_url: width: 1200
+                      | image_tag: loading: 'lazy', sizes: '(min-width: 1200px) 20vw, (min-width: 768px) 33vw, 90vw'
+                    }}
+
+                  {% else %}
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      width="40"
+                      height="40"
+                      fill="#000"
+                    >
+                      <circle cx="12" cy="8" r="4"></circle>
+                      <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
+                    </svg>
+                  {% endif %}
+                </div>
+                {% comment %} Content {% endcomment %}
+                <div class="testimonial-content" style="padding:1.8rem 1.3rem;">
+                  {% if block.settings['testimonial-block-text-quote'] %}
+                    <h3 class="blocksy-testimonial-block-text">{{ block.settings['testimonial-block-text-quote'] }}</h3>
+                  {% endif %}
+                  {% if section.settings['testimonial-block-show_stars'] %}
+                    <div class="blocksy-testimonial-star">
+                      {% for i in (1..block.settings['testimonial-block-star_count']) -%}
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          xmlns:xlink="http://www.w3.org/1999/xlink"
+                          version="1.1"
+                          id="Capa_1"
+                          x="0px"
+                          y="0px"
+                          viewBox="0 0 512 512"
+                          style="enable-background:new 0 0 512 512;"
+                          xml:space="preserve"
+                        >
+                          <g>
+                              <g>
+                                  <polygon  points="512,197.816 325.961,185.585 255.898,9.569 185.835,185.585 0,197.816 142.534,318.842 95.762,502.431     255.898,401.21 416.035,502.431 369.263,318.842   "/>
+                              </g>
+                          </g>
+                          <g>
+                          </g>
+                          <g>
+                          </g>
+                          <g>
+                          </g>
+                          <g>
+                          </g>
+                          <g>
+                          </g>
+                          <g>
+                          </g>
+                          <g>
+                          </g>
+                          <g>
+                          </g>
+                          <g>
+                          </g>
+                          <g>
+                          </g>
+                          <g>
+                          </g>
+                          <g>
+                          </g>
+                          <g>
+                          </g>
+                          <g>
+                          </g>
+                          <g>
+                          </g>
+                        </svg>
+                      {%- endfor %}
+                    </div>
+                  {% endif %}
+
+                  <div class="blocksy-testimonial-block-content">{{ block.settings['testimonial-block-quote'] }}</div>
+                  <div class="blocksy-testimonial-author-name">
+                    {% if block.settings['testimonial-block-author_name'] != blank %}
+                      <span class="blocksy-testimonial-author-name-strong">
+                        {{- block.settings['testimonial-block-author_name'] -}}
+                      </span>
+                    {% endif %}
+
+                    {% if block.settings['testimonial-block-author_location'] %}
+                      <span class="blocksy-testimonial-author-location">
+                        {{- block.settings['testimonial-block-author_location'] }}
+                      </span>
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        {% if section.settings.show_arrows %}
+          <div class="swiper-button-prev testimonial-prev-btn-{{ section.id }}"></div>
+          <div class="swiper-button-next testimonial-next-btn-{{ section.id }}"></div>
+        {% endif %}
+        {% if section.settings.show_dots %}
+          <div class="swiper-pagination testimonial-pagination-{{ section.id }}"></div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Script Section -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+<script>
+  (function () {
+    if (typeof Swiper === 'undefined') return;
+
+    var swiperEl = document.querySelector('.swiper.testimonial-swiper-{{ section.id }}');
+    if (!swiperEl) return;
+
+    // Prevent duplicate initialization
+    if (swiperEl.classList.contains('swiper-initialized')) return;
+
+    new Swiper(swiperEl, {
+      spaceBetween: 0,
+      loop: {{ section.settings.enable_loop | default: false | json }},
+      speed: 600,
+      grabCursor: true,
+      {% if section.settings.enable_autoplay %}
+      autoplay: {
+        delay: {{ section.settings.autoplay_speed | default: 3000 }},
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true
+      },
+      {% endif %}
+
+      pagination: {
+        el: '.swiper-pagination.testimonial-pagination-{{ section.id }}',
+        clickable: true
+      },
+
+      navigation: {
+        nextEl: '.testimonial-next-btn-{{ section.id }}',
+        prevEl: '.testimonial-prev-btn-{{ section.id }}'
+      },
+
+      breakpoints: {
+        320: {
+          slidesPerView: {{ section.settings.testimonial_column_visible_mobile }},
+          spaceBetween: 0
+        },
+        600: {
+          slidesPerView: {{ section.settings.testimonial_column_visible_tablet }},
+          spaceBetween: 0
+        },
+        1280: {
+          slidesPerView: {{ section.settings.testimonial_column_visible_desktop }},
+          spaceBetween: 0
+        }
+      }
+    });
+  })();
+</script>
+
+<!-- Script Section End -->
+
+{% schema %}
+{
+  "name": "Blocksy • Testimonials",
+  "tag": "section",
+  "class": "blocksy-testimonial-section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#D3D3D3"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "Section width",
+      "default": "page",
+      "options": [
+        {
+          "value": "page",
+          "label": "Page width"
+        },
+        {
+          "value": "full",
+          "label": "Full width"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "section_max_width",
+      "label": "Section max width",
+      "info": "if you want to use page width then adjust the max-width",
+      "min": 600,
+      "max": 2000,
+      "step": 20,
+      "unit": "px",
+      "default": 1920
+    },
+    {
+      "type": "select",
+      "id": "testimonial-text-content-alignment",
+      "label": "Align Content",
+      "default": "center",
+      "options": [
+        {
+          "value": "start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "end",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "testimonials-heading",
+      "label": "Heading",
+      "default": "What They Say About Us"
+    },
+    {
+      "type": "color",
+      "id": "testimonial-heading_color",
+      "label": "Heading Color",
+      "default": "#000000"
+    },
+    {
+      "type": "number",
+      "id": "testimonial-heading_size",
+      "label": "Heading Font Size",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Block"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "testimonial_block_bg_color",
+      "label": "Block color",
+      "default": "#fff"
+    },
+    {
+      "type": "checkbox",
+      "id": "testimonial-block-show_stars",
+      "label": "Show Stars",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "testimonial-block-star_color",
+      "label": "Star Color",
+      "default": "#f6a800"
+    },
+    {
+      "type": "color",
+      "id": "testimonial-block-text-quote-color",
+      "label": "Text quote color",
+      "default": "#000000"
+    },
+    {
+      "type": "number",
+      "id": "testimonial-block-text-quote-size",
+      "label": "Text quote font size",
+      "default": 20
+    },
+    {
+      "type": "color",
+      "id": "testimonial-block-quote_color",
+      "label": "Quote color",
+      "default": "#000000"
+    },
+    {
+      "type": "number",
+      "id": "testimonial-block-quote_size",
+      "label": "Quote font size",
+      "default": 25
+    },
+    {
+      "type": "color",
+      "id": "testimonial-block-author_name_color",
+      "label": "Author Name Color",
+      "default": "#000000"
+    },
+    {
+      "type": "number",
+      "id": "testimonial-block-author_name_size",
+      "label": "Author Name Size",
+      "default": 27
+    },
+    {
+      "type": "range",
+      "id": "gap_bwtween_auth_loc",
+      "label": "Gap between author & location",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "testimonial-block-author_location_color",
+      "label": "Location Color",
+      "default": "#000000"
+    },
+    {
+      "type": "number",
+      "id": "testimonial-block-author_location_size",
+      "label": "Location Font Size",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Slider Setting"
+    },
+    {
+      "type": "range",
+      "id": "testimonial_column_visible_desktop",
+      "label": "Slides Visible (Desktop)",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "testimonial_column_visible_tablet",
+      "label": "Slides Visible (Tablet)",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "testimonial_column_visible_mobile",
+      "label": "Slides Visible (Mobile)",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 1,
+      "info": "Recommended to be 1 for better UI"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_autoplay",
+      "label": "Enable autoplay",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "label": "Autoplay speed (ms)",
+      "min": 1000,
+      "max": 8000,
+      "step": 500,
+      "default": 3000
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_loop",
+      "label": "Enable loop",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "Show Arrows",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "testimonials-arrows-color",
+      "label": "Arrow Color"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dots",
+      "label": "Show Dots Pagination",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "dot_color",
+      "label": "Dot Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "testimonial-padding-right",
+      "label": "Padding right",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "testimonial-padding-left",
+      "label": "Padding left",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "testimonials_padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "testimonials_padding_bottom",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "testimonials_margin_bottom",
+      "label": "Margin Bottom",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "testimonials_margin_top",
+      "label": "Margin top",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "default": 20,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial Block",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Stars"
+        },
+        {
+          "type": "range",
+          "id": "testimonial-block-star_count",
+          "label": "Star Count",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "header",
+          "content": "Quote"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "testimonial-block-text-quote",
+          "label": "Text",
+          "default": "Lorem ipsum"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "testimonial-block-quote",
+          "label": "Testimonial Text",
+          "default": "Lorem ipsum dolor sit amet..."
+        },
+        {
+          "type": "header",
+          "content": "Author"
+        },
+        {
+          "type": "image_picker",
+          "id": "testimonial-block-author_image",
+          "label": "Author Image"
+        },
+        {
+          "type": "text",
+          "id": "testimonial-block-author_name",
+          "label": "Author Name"
+        },
+        {
+          "type": "header",
+          "content": "Author Location"
+        },
+        {
+          "type": "text",
+          "id": "testimonial-block-author_location",
+          "label": "Author Subtitle (Location)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blocksy (H) • Testimonial",
+      "category": "Blocksy",
+      "blocks": [
+        { "type": "testimonial" },
+        { "type": "testimonial" },
+        { "type": "testimonial" },
+        { "type": "testimonial" }
+      ]
+    }
+  ]
+}
+{% endschema %}

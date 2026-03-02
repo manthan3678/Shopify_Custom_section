@@ -1,0 +1,453 @@
+<div
+  class="blocksy_banner_section blocksy_banner_section-{{ section.id }}"
+  style="--section-bg: {{ section.settings.bg }}"
+>
+  <div class="blocksy_banner_container blocksy_banner_container-{{ section.id }}">
+    <div class="blocksy_banner_row">
+      {% for block in section.blocks %}
+        {% assign collection_url = block.settings.collection.url %}
+
+        <div
+          class="blocksy_banner_card"
+          style="border-radius: {{ block.settings.card_br }}px; background-color: {{ block.settings.card_bg }};"
+        >
+          <div class="blocksy_banner_image_wrap">
+            {% if block.settings.image %}
+              {{ block.settings.image | image_url: width: 1200 | image_tag: class: 'blocksy_our_services_image' }}
+            {% else %}
+              {{ 'collection-6' | placeholder_svg_tag }}
+            {% endif %}
+          </div>
+
+          <div
+            class="blocksy_banner_overlay"
+            style="
+              text-align: {{ block.settings.content_hori_alignment }};
+              --content-align:
+              {% if block.settings.content_hori_alignment == 'left' %}flex-start
+              {% elsif block.settings.content_hori_alignment == 'right' %}flex-end
+              {% else %}center{% endif %};
+            "
+          >
+            <h3 class="blocksy_banner_title" style="color: {{ block.settings.title_color }};">
+              {{ block.settings.title }}
+            </h3>
+            <p class="blocksy_banner_text" style="color: {{ block.settings.content_color }};">
+              {{ block.settings.text }}
+            </p>
+            {% if block.settings.show_shop_button %}
+              <a href="{{ collection_url }}">SHOP</a>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% style %}
+  .blocksy_banner_section {
+    background: var(--section-bg);
+  }
+
+  .os_headings_alignment-{{ section.id }} {
+    text-align: {{ section.settings.head_alignment }};
+  }
+
+  .blocksy_banner_row {
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+    border-top: 1px solid;
+    border-bottom: 1px solid;
+  }
+
+  .blocksy_banner_card {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    outline: 1px solid transparent;
+  }
+  .blocksy_banner_image_wrap {
+    height: 100%;
+    transition: 0.8s ease;
+  }
+
+  .blocksy_our_services_image {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+
+  .blocksy_banner_image_wrap svg {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+
+  .blocksy_banner_overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: auto;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2.5rem;
+    color: #000;
+    transition: opacity 0.35s ease, transform 0.45s ease;
+    contain: layout;
+    z-index: 3;
+    align-items: var(--content-align, flex-start);
+  }
+  .blocksy_banner_overlay a {
+    pointer-events: auto;
+    position: relative;
+    z-index: 2;
+    color:#fff;
+    font-weight:600;
+    font-size:14px;
+    text-decoration:none;
+    border-bottom:1px solid #fff;
+    text-transform:uppercase;
+  }
+
+  .blocksy_banner_title {
+    margin: 0;
+    font-weight: {{ section.settings.card_title_fw }};
+    font-size: {{ section.settings.card_title_fs }}px;
+    font-family:inherit;
+    line-height: 100%;
+    letter-spacing: 0;
+    margin-bottom: 10px;
+  }
+
+  .blocksy_banner_text {
+    margin: 0;
+    font-family:inherit;
+    font-weight: {{ section.settings.card_content_fw }};
+    font-size: {{ section.settings.card_content_fs }}px;
+    line-height: normal;
+    letter-spacing: 0;
+  }
+
+  /* ================= DESKTOP ================= */
+    @media screen and (min-width: 1000px) {
+
+        .blocksy_banner_card {
+        flex: 1;
+        transition: flex 0.8s ease-in-out;
+        will-change: flex;
+        contain: layout;
+        min-height: 850px;
+        max-height: 850px;
+        }
+
+        .blocksy_banner_card:hover {
+        flex: 1.5;
+        }
+        .blocksy_banner_text {
+        display: none;
+        }
+
+        .blocksy_banner_title {
+        /* transition: transform 0.9s cubic-bezier(.22,.61,.36,1); */
+        transition: transform 0.9s cubic-bezier(0.4, 0, 1, 1)
+        }
+
+        .blocksy_banner_card:hover .blocksy_banner_title {
+        transform: translateY(-12px);
+        }
+
+        .blocksy_banner_card:hover .blocksy_banner_text {
+        display: block;
+        max-width:350px;
+        animation: servicesTextUp 1s cubic-bezier(.22,.61,.36,1) forwards;
+        }
+
+        @keyframes servicesTextUp {
+
+        0% {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+        70% {
+            opacity: 1;
+            transform: translateY(4px);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        }
+
+    }
+  /* ================= BELOW 1000px : HORIZONTAL SCROLL ================= */
+    @media screen and (max-width: 999px) {
+
+      .blocksy_banner_row {
+          overflow-x: auto;
+          overflow-y: hidden;
+          flex-wrap: nowrap;
+          scroll-snap-type: x mandatory;
+          -webkit-overflow-scrolling: touch;
+          padding-bottom: 0px;
+      }
+
+      .blocksy_banner_row::-webkit-scrollbar {
+          display: none;
+      }
+
+      .blocksy_banner_card {
+          flex: 0 0 80%;
+          max-width: 80%;
+          min-width: 80%;
+          scroll-snap-align: start;
+      }
+
+      /* Overlay always visible */
+      .blocksy_banner_overlay {
+          position: absolute;
+          opacity: 1 !important;
+          transform: none !important;
+      }
+
+      /* Text always visible */
+      .blocksy_banner_text {
+          display: block !important;
+          opacity: 1 !important;
+          transform: none !important;
+          animation: none !important;
+      }
+
+      /* Disable hover effects completely */
+      .blocksy_banner_card:hover {
+          flex: 0 0 80%;
+      }
+
+      .blocksy_banner_card:hover .blocksy_banner_title {
+          transform: none;
+      }
+
+    }
+    @media screen and (max-width:500px){
+      .blocksy_banner_title {
+        font-size: {{ section.settings.card_title_fs_mob }}px
+      }
+
+      .blocksy_banner_text {
+        font-size: {{ section.settings.card_content_fs_mob }}px;
+      }
+    }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Banner",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Color settings"
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Section background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Font settings"
+    },
+    {
+      "type": "range",
+      "id": "card_title_fs",
+      "min": 10,
+      "max": 50,
+      "unit": "px",
+      "label": "Card title size",
+      "default": 26
+    },
+    {
+      "type": "range",
+      "id": "card_title_fs_mob",
+      "min": 10,
+      "max": 50,
+      "unit": "px",
+      "label": "Card title size (Mobile)",
+      "default": 26
+    },
+    {
+      "type": "range",
+      "id": "card_content_fs",
+      "min": 8,
+      "max": 30,
+      "unit": "px",
+      "label": "Card content size",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "card_content_fs_mob",
+      "min": 8,
+      "max": 30,
+      "unit": "px",
+      "label": "Card content size (Mobile)",
+      "default": 18
+    },
+    {
+      "type": "header",
+      "content": "Font weight settings"
+    },
+    {
+      "type": "range",
+      "id": "card_title_fw",
+      "min": 100,
+      "max": 900,
+      "step": 100,
+      "label": "Card title weight",
+      "default": 700
+    },
+    {
+      "type": "range",
+      "id": "card_content_fw",
+      "min": 100,
+      "max": 900,
+      "step": 100,
+      "label": "Card content weight",
+      "default": 400
+    },
+    {
+      "type": "header",
+      "content": "Section spacing"
+    },
+    {
+      "type": "range",
+      "id": "pad_top",
+      "min": 0,
+      "max": 100,
+      "unit": "px",
+      "label": "Top spacing",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "pad_bottom",
+      "min": 0,
+      "max": 100,
+      "unit": "px",
+      "label": "Bottom spacing",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "service",
+      "name": "Service Card",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Select collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Card image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Technical Support"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Content",
+          "default": "We provide ongoing support and maintenance to keep your systems running smoothly and resolve issues quickly."
+        },
+        {
+          "type": "color",
+          "id": "card_bg",
+          "label": "Card background color",
+          "default": "#808080"
+        },
+        {
+          "type": "color",
+          "id": "title_color",
+          "label": "Card title color",
+          "default": "#fff"
+        },
+        {
+          "type": "color",
+          "id": "content_color",
+          "label": "Card content color",
+          "default": "#fff"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_shop_button",
+          "label": "Show Shop Button",
+          "default": true
+        },
+
+        {
+          "type": "range",
+          "id": "card_br",
+          "min": 0,
+          "max": 100,
+          "default": 0,
+          "unit": "px",
+          "label": "Card border radius"
+        },
+        {
+          "type": "select",
+          "id": "content_hori_alignment",
+          "label": "Inner content horizontal alignment",
+          "default": "left",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    {
+      "name": "Blocksy (H) • Banner",
+      "category": "Blocksy",
+      "blocks": [
+        {
+          "type": "service"
+        },
+        {
+          "type": "service"
+        },
+        {
+          "type": "service"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
