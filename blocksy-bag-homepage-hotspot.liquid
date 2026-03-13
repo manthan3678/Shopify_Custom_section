@@ -1,0 +1,628 @@
+<section class="interactive-image-hotspot-{{section.id}} layout-{{ section.settings.layout }}">
+  {% if section.settings.layout == 'hotspot' %}
+    {% comment %} HOTSPOT LAYOUT {% endcomment %}
+    <div class="hotspot-wrapper-{{section.id}}">
+      <picture class="hotspot-image-wrapper">
+        {% if section.settings.mobile_image != blank %}
+          <source media="(max-width: 768px)" srcset="{{ section.settings.mobile_image | image_url: width: 900 }}">
+        {% endif %}
+        {% if section.settings.desktop_image != blank %}
+          <img src="{{ section.settings.desktop_image | image_url: width: 1800 }}" alt="" class="hotspot-image">
+        {% endif %}
+      </picture>
+
+      {% for block in section.blocks %}
+        <div
+          class="image-hotspot-item"
+          style="
+            --desktop-top: {{ block.settings.desktop_top }}%;
+            --desktop-left: {{ block.settings.desktop_left }}%;
+            --mobile-top: {{ block.settings.mobile_top }}%;
+            --mobile-left: {{ block.settings.mobile_left }}%;
+          "
+          {{ block.shopify_attributes }}
+        >
+          <button class="hotspot-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <path d="M10.9453 4.94531H7.05469V1.05469C7.05469 0.472195 6.58249 0 6 0C5.41751 0 4.94531 0.472195 4.94531 1.05469V4.94531H1.05469C0.472195 4.94531 0 5.41751 0 6C0 6.58249 0.472195 7.05469 1.05469 7.05469H4.94531V10.9453C4.94531 11.5278 5.41751 12 6 12C6.58249 12 7.05469 11.5278 7.05469 10.9453V7.05469H10.9453C11.5278 7.05469 12 6.58249 12 6C12 5.41751 11.5278 4.94531 10.9453 4.94531Z" fill="black"/>
+            </svg>
+          </button>
+
+          {% comment %} Item Content {% endcomment %}
+          <div class="hotspot-tooltip">
+            <div class="image-hotspot-tooltip-inner">
+              {% if block.settings.media_type == 'image' and block.settings.media_image != blank %}
+                {{ block.settings.media_image | image_url: width: 200 | image_tag }}
+              {% elsif block.settings.media_type == 'svg' and block.settings.media_svg_code != blank %}
+                <div class="image-hotspot-tooltip-media image-hotspot-svg-wrapper">
+                  {{ block.settings.media_svg_code }}
+                </div>
+              {% endif %}
+
+              <div>
+                <h4 class="image-hotspot-tooltip-heading">{{ block.settings.heading }}</h4>
+                <p class="image-hotspot-tool-description">{{ block.settings.description }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+  {% else %}
+    {% comment %} IMAGE WITH {% endcomment %}
+    <div class="image-hotspot-split-layout blocksy-container-{{ section.id }}">
+      <div class="image-hotspot-split-image">
+        <picture class="image-hotspot-slpit-image-wrapper">
+          {% if section.settings.mobile_image != blank %}
+            <source media="(max-width: 768px)" srcset="{{ section.settings.mobile_image | image_url: width: 900 }}">
+          {% endif %}
+          {% if section.settings.desktop_image != blank %}
+            {{ section.settings.desktop_image | image_url: width: 1200 | image_tag }}
+          {% else %}
+            {{ 'lifestyle-2' | placeholder_svg_tag: 'placholder-svg' }}
+          {% endif %}
+        </picture>
+      </div>
+
+      <div class="image-hotspot-split-features">
+        {% for block in section.blocks %}
+          <div class="image-hotspot-feature-item" {{ block.shopify_attributes }}>
+            {% if block.settings.media_type == 'image' and block.settings.media_image != blank %}
+              {{ block.settings.media_image | image_url: width: 100 | image_tag }}
+            {% elsif block.settings.media_type == 'svg' and block.settings.media_svg_code != blank %}
+              <div class="image-hotspot-tooltip-media image-hotspot-svg-wrapper">
+                {{ block.settings.media_svg_code }}
+              </div>
+            {% endif %}
+
+            <div>
+              <h4 class="image-hotspot-tooltip-heading">{{ block.settings.heading }}</h4>
+              <p class="image-hotspot-tool-description">{{ block.settings.description }}</p>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+</section>
+
+<style>
+   .interactive-image-hotspot-{{section.id}} {
+     width: 100%;
+     padding-top:{{section.settings.padding_top }}px;
+     padding-bottom:{{section.settings.padding_bottom }}px;
+   }
+
+   /* HOTSPOT LAYOUT */
+   .hotspot-wrapper-{{section.id}} {
+     position: relative;
+     width: 100%;
+   }
+
+   .hotspot-wrapper-{{section.id}} .hotspot-image {
+     height:100%;
+     width: 100%;
+     display: block;
+     object-fit:cover;
+   }
+
+   .hotspot-wrapper-{{section.id}} .image-hotspot-item {
+     position: absolute;
+     top: var(--desktop-top);
+     left: var(--desktop-left);
+     transform: translate(-50%, -50%);
+   }
+
+   @media(max-width: 768px) {
+     .hotspot-wrapper-{{section.id}} .image-hotspot-item {
+       top: var(--mobile-top);
+       left: var(--mobile-left);
+     }
+   }
+
+   .hotspot-wrapper-{{section.id}} .image-hotspot-item .hotspot-btn {
+     width: 32px;
+     height: 32px;
+     border-radius: 50%;
+     background: #fff;
+     border: none;
+     font-size: 20px;
+     cursor: pointer;
+     box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+   }
+
+   .hotspot-wrapper-{{section.id}} .image-hotspot-item .hotspot-tooltip {
+     position: absolute;
+     top: 120%;
+     left: 50%;
+     transform: translateX(-50%);
+     width: 400px;
+     background: #fff;
+     padding: 15px;
+     border-radius: 10px;
+     box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+     opacity: 0;
+     pointer-events: none;
+     transition: 0.3s ease;
+     z-index: 5;
+   }
+
+   .hotspot-wrapper-{{section.id}} .image-hotspot-item.active .hotspot-tooltip {
+     opacity: 1;
+     pointer-events: auto;
+   }
+   .image-hotspot-tooltip-inner img{
+     height:{{section.settings.svg_height}}px;
+     width:{{section.settings.svg_width}}px;
+     object-fit:cover;
+     display:block;
+  }
+
+   .image-hotspot-tooltip-media.image-hotspot-svg-wrapper {
+     margin-bottom: 10px;
+   }
+   .image-hotspot-tooltip-media.image-hotspot-svg-wrapper svg{
+     height:{{section.settings.svg_height}}px;
+     width: {{section.settings.svg_width}}px;
+     fill: #F2C429;
+   }
+
+   .image-hotspot-tooltip-inner h4.image-hotspot-tooltip-heading, .image-hotspot-feature-item h4.image-hotspot-tooltip-heading{
+     font-size: {{section.settings.heading_font_size}}px;
+     font-weight:{{ section.settings.heading_font_weight }};
+     color:{{section.settings.heading_color }};
+     margin: 0 0 5px;
+   }
+
+   .image-hotspot-tooltip-inner p.image-hotspot-tool-description, .image-hotspot-feature-item p.image-hotspot-tool-description {
+     font-size: {{section.settings.description_font_size}}px;
+     font-weight:{{ section.settings.description_font_weight }};
+     color: {{section.settings.description_color}};
+   }
+
+   /* SPLIT LAYOUT */
+   .image-hotspot-split-layout {
+     display: grid;
+     grid-template-columns: 1fr 1fr;
+     gap: 0px;
+     align-items: center;
+     background-color:#f5f5f5;
+   }
+   .image-hotspot-split-layout.blocksy-container-{{ section.id }}{
+     max-width: {{section.settings.section_max_width}}px;
+     margin: auto;
+     padding-left:{{ section.settings.padding_left }}px;
+     padding-right:{{  section.settings.padding_right}}px;
+   }
+   .image-hotspot-split-image {
+     width: 100%;
+     height:100%;
+   }
+   .image-hotspot-split-image img {
+     width: 100%;
+     height:100%;
+     object-fit:cover;
+     display:block;
+   }
+   .image-hotspot-split-image .placholder-svg{
+     width: 100%;
+     height:100%;
+     object-fit:cover;
+     display:block;
+   }
+   .image-hotspot-split-features {
+     margin-inline: {{section.settings.feature_margin_block}}px;
+   }
+   .image-hotspot-feature-item {
+     display: flex;
+     justify-content: center;
+     align-items: start;
+     gap: 4rem;
+     margin-bottom: 30px;
+   }
+   @media (max-width:1280px){
+      .image-hotspot-split-features {
+        margin:30px !important;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+      }
+   }
+   @media(max-width: 992px) {
+      .image-hotspot-split-layout {
+        grid-template-columns: 1fr;
+      }
+   }
+   @media (max-width:768px){
+      .interactive-image-hotspot-{{section.id}} {
+        padding-top:{{section.settings.padding_top_mobile }}px;
+        padding-bottom:{{section.settings.padding_bottom_mobile }}px;
+      }
+      .image-hotspot-split-features {
+        margin:30px 15px !important;
+      }
+      .image-hotspot-tooltip-inner img{
+        height:{{section.settings.svg_height_mobile}}px;
+        width:{{section.settings.svg_width_mobile}}px;
+      }
+      .image-hotspot-tooltip-media.image-hotspot-svg-wrapper svg{
+        height:{{section.settings.svg_height_mobile}}px;
+        width: {{section.settings.svg_width_mobile}}px;
+      }
+      .image-hotspot-tooltip-inner h4.image-hotspot-tooltip-heading, .image-hotspot-feature-item h4.image-hotspot-tooltip-heading{
+        font-size: {{section.settings.heading_font_size_mobile}}px;
+      }
+      .image-hotspot-tooltip-inner p.image-hotspot-tool-description, .image-hotspot-feature-item p.image-hotspot-tool-description {
+        font-size: {{section.settings.description_font_size_mobile}}px;
+      }
+      .image-hotspot-feature-item {
+        gap: 3rem;
+      }
+   }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const hotspots = document.querySelectorAll('.image-hotspot-item');
+
+    hotspots.forEach((item) => {
+      const btn = item.querySelector('.hotspot-btn');
+
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+
+        hotspots.forEach((i) => i.classList.remove('active'));
+        item.classList.toggle('active');
+      });
+    });
+
+    document.addEventListener('click', function () {
+      hotspots.forEach((i) => i.classList.remove('active'));
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Image Hostpot",
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout Style",
+      "options": [
+        { "value": "hotspot", "label": "Hotspot Full Width" },
+        { "value": "split", "label": "Split Layout" }
+      ],
+      "default": "hotspot"
+    },
+    {
+      "type": "range",
+      "id": "section_max_width",
+      "label": "Section Max Width (px)",
+      "min": 1000,
+      "max": 2000,
+      "step": 50,
+      "default": 1300
+    },
+    {
+      "type": "image_picker",
+      "id": "desktop_image",
+      "label": "Desktop Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile Image"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Feature Heading"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size",
+      "label": "Heading Font Size (Desktop)",
+      "min": 12,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_mobile",
+      "label": "Heading Font Size (Mobile)",
+      "min": 12,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "select",
+      "id": "heading_font_weight",
+      "label": "Heading Font Weight",
+      "options": [
+        { "value": "400", "label": "Regular (400)" },
+        { "value": "500", "label": "Medium (500)" },
+        { "value": "600", "label": "Semi Bold (600)" },
+        { "value": "700", "label": "Bold (700)" }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Feature Description"
+    },
+    {
+      "type": "range",
+      "id": "description_font_size",
+      "label": "Description Font Size (Desktop)",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "description_font_size_mobile",
+      "label": "Description Font Size (Mobile)",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 13
+    },
+    {
+      "type": "select",
+      "id": "description_font_weight",
+      "label": "Description Font Weight",
+      "options": [
+        { "value": "300", "label": "Light (300)" },
+        { "value": "400", "label": "Regular (400)" },
+        { "value": "500", "label": "Medium (500)" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description Color",
+      "default": "#666666"
+    },
+
+    {
+      "type": "header",
+      "content": "Icon Settings"
+    },
+    {
+      "type": "color",
+      "id": "svg_color",
+      "label": "SVG/Icon Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "svg_width",
+      "label": "SVG Width (Desktop)",
+      "min": 10,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "svg_height",
+      "label": "SVG Height (Desktop)",
+      "min": 10,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "svg_width_mobile",
+      "label": "SVG Width (Mobile)",
+      "min": 10,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "svg_height_mobile",
+      "label": "SVG Height (Mobile)",
+      "min": 10,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Feature Spacing"
+    },
+    {
+      "type": "range",
+      "id": "feature_margin_block",
+      "label": "Feature Block Margin",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "info": "Margin left And Right",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Desktop Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top (Desktop)",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom (Desktop)",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_left",
+      "label": "Padding Left",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_right",
+      "label": "Padding Right",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Mobile Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding Top (Mobile)",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding Bottom (Mobile)",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 50
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature Item",
+      "settings": [
+        {
+          "type": "select",
+          "id": "media_type",
+          "label": "Media Type",
+          "options": [
+            { "value": "image", "label": "Image" },
+            { "value": "svg", "label": "SVG Upload" }
+          ],
+          "info": "It is recommended to use SVG Code so the icon color can be easily customized.",
+          "default": "image"
+        },
+        {
+          "type": "image_picker",
+          "id": "media_image",
+          "label": "Feature Image"
+        },
+        {
+          "type": "textarea",
+          "id": "media_svg_code",
+          "label": "SVG Code",
+          "info": "Paste full <svg>...</svg> code"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Feature Heading"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "range",
+          "id": "desktop_top",
+          "label": "Desktop Top (%)",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "desktop_left",
+          "label": "Desktop Left (%)",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "mobile_top",
+          "label": "Mobile Top (%)",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "mobile_left",
+          "label": "Mobile Left (%)",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 50
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blocksy (H) • Image Hostpot",
+      "category": "Blocksy"
+    }
+  ]
+}
+{% endschema %}

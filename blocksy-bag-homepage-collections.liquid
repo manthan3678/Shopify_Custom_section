@@ -1,0 +1,658 @@
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"
+>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+<style>
+  .travel-type-section-{{section.id}} {
+    padding-top:{{ section.settings.padding_top }}px;
+    padding-bottom:{{ section.settings.padding_bottom }}px;
+    overflow-x:hidden;
+  }
+  .blocksy-full-width{
+    width:100%;
+    max-width:100%;
+  }
+  .blocksy-container-{{ section.id }}{
+     max-width:{{section.settings.section_max_width }}px;
+     margin:auto;
+     padding-left:{{ section.settings.padding_left }}px;
+     padding-right:{{ section.settings.padding_right }}px;
+     box-sizing:border-box;
+     overflow:hidden;
+  }
+
+  .travel-collection-header {
+    text-align: center;
+    margin: 0 auto 65px;
+  }
+  .travel-collection-header .travel-collection-heading,
+  .travel-collection-header .travel-collection-heading p {
+    font-size:{{section.settings.heading_size_desktop }}px;
+    font-weight:{{ section.settings.heading_weight }};
+    color:{{ section.settings.heading_color }};
+    margin:0 0 2.8rem;
+  }
+  .travel-collection-header .travel-collection-description{
+    font-size:{{section.settings.description_size_desktop }}px;
+    font-weight:{{ section.settings.description_weight }};
+    color:{{ section.settings.description_color }};
+    margin:0;
+  }
+  .travel-collection-swiper-{{ section.id }} {
+    width: 100%;
+    max-width: 100%;
+    overflow:hidden;
+  }
+
+  .travel-collection-swiper-{{ section.id }} .swiper-wrapper {
+    box-sizing: border-box;
+  }
+  .travel-collection-swiper-{{section.id}} .swiper-wrapper{
+    padding-bottom:5rem;
+  }
+
+  .travel-collection-card {
+    text-align: center;
+  }
+
+  .travel-collection-card-title {
+    font-size: {{ section.settings.collection_title_size_desktop }}px;
+    color: {{ section.settings.collection_title_color }};
+    font-weight: {{ section.settings.collection_title_weight }};
+    padding: 20px;
+    margin:0;
+    text-transform: uppercase;
+  }
+
+  /* Odd slides */
+  .travel-collection-swiper-{{section.id}} .swiper-slide:nth-child(odd)
+  .travel-collection-card-bg {
+    background: {{section.settings.odd_bg_color}};
+  }
+
+  /* Even slides */
+  .travel-collection-swiper-{{section.id}} .swiper-slide:nth-child(even)
+  .travel-collection-card-bg {
+    background: {{section.settings.even_bg_color}};
+  }
+  .travel-collection-card-bg {
+    aspect-ratio: 1 / 1;
+    background: #f2f2f2;
+    position: relative;
+    overflow: visible;
+    text-align:center;
+  }
+
+  .travel-collection-image-wrapper {
+    position: absolute;
+    bottom: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .travel-collection-image-wrapper img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+  }
+  .travel-collection-image-wrapper .placeholder-svg{
+    height:100%;
+    width:100%;
+    object-fit:cover;
+    background:#ffff;
+  }
+
+  /* Swiper spacing */
+  .travel-collection-swiper-{{section.id}} {
+    overflow: visible;
+  }
+
+  .travel-collection-swiper-{{section.id}} .swiper-slide {
+    height: auto;
+  }
+  .travel-collection-swiper-{{section.id}} .swiper-button-next,
+  .travel-collection-swiper-{{section.id}} .swiper-button-prev {
+    color: {{section.settings.arrow_color}};
+    height: 30px;
+    z-index: 3;
+  }
+  .travel-collection-swiper-{{section.id}} .swiper-button-next::after,
+  .travel-collection-swiper-{{section.id}} .swiper-button-prev::after {
+    display: none !important;
+  }
+  .travel-collection-swiper-{{section.id}} .swiper-pagination-bullet-active {
+    background: {{section.settings.pagination_bg_color}};
+  }
+
+  /*  Scroll Reveal */
+
+  .travel-type-section-{{section.id}} .reveal-header,
+  .travel-type-section-{{section.id}} .reveal-card {
+    opacity: 0;
+    transform: translate3d(0, 60px, 0) scale(0.95) rotate(1.5deg);
+    transition:
+      opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+
+  .travel-type-section-{{section.id}} .reveal-image {
+    opacity: 0;
+    transform: translate3d(-50%, 40px, 0) scale(0.9);
+    transition:
+      opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+
+  /* When section is visible */
+
+  .travel-type-section-{{section.id}}.in-view .reveal-header {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+
+  .travel-type-section-{{section.id}}.in-view .reveal-card {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+
+  .travel-type-section-{{section.id}}.in-view .reveal-image {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+
+  /* Stagger for unlimited cards */
+  .travel-type-section-{{section.id}}.in-view
+  .swiper-slide .reveal-card {
+    transition-delay: calc(var(--stagger-index) * 120ms);
+  }
+
+  .travel-type-section-{{section.id}}.in-view
+  .swiper-slide .reveal-image {
+    transition-delay: calc(var(--stagger-index) * 140ms);
+  }
+  /* Responsive */
+  @media (max-width: 768px) {
+    .travel-type-section-{{section.id}} {
+      padding-top:{{ section.settings.padding_top | divided_by: 2 }}px;
+      padding-bottom:{{ section.settings.padding_bottom | divided_by: 2 }}px;
+    }
+    .travel-collection-header .travel-collection-heading,
+    .travel-collection-header .travel-collection-heading p {
+      font-size:{{section.settings.heading_size_mobile }}px;
+    }
+    .travel-collection-header .travel-collection-description{
+      font-size:{{section.settings.description_size_mobile }}px;
+    }
+    .travel-collection-card-title {
+      font-size: {{ section.settings.collection_title_size_mobile }}px;
+    }
+  }
+</style>
+<section class="travel-type-section-{{section.id}}">
+  <div class="{% if section.settings.layout_width == "full" %} blocksy-full-width {% else %} blocksy-container-{{ section.id }} {% endif %}">
+    <!-- Header -->
+    <div class="travel-collection-header reveal-header">
+      {% if section.settings.heading != blank %}
+        <h2 class="travel-collection-heading">{{ section.settings.heading }}</h2>
+      {% endif %}
+
+      {% if section.settings.description != blank %}
+        <p class="travel-collection-description">{{ section.settings.description }}</p>
+      {% endif %}
+    </div>
+
+    <!-- Swiper -->
+    <div class="swiper travel-collection-swiper-{{section.id}}">
+      <div class="swiper-wrapper">
+        {% for block in section.blocks %}
+          {% assign collection = block.settings.collection %}
+          <div class="swiper-slide">
+            <a href="{{ collection.url }}" class="" style="text-decoration:none;">
+              <div class="travel-collection-card-bg reveal-card">
+                {% if collection != blank %}
+                  <h3 class="travel-collection-card-title">
+                    {{ collection.title }}
+                  </h3>
+                {% else %}
+                  <h3 class="travel-collection-card-title">Collection Title</h3>
+                {% endif %}
+                <div class="travel-collection-image-wrapper reveal-image">
+                  {% if block.settings.custom_image != blank %}
+                    {{ block.settings.custom_image | image_url: width: 233 | image_tag }}
+
+                  {% elsif collection.featured_image != blank %}
+                    {{ collection.featured_image | image_url: width: 233 | image_tag }}
+                  {% else %}
+                    {% assign placeholder_index = forloop.index0 | modulo: 6 | plus: 1 %}
+                    {{ 'collection-' | append: placeholder_index | placeholder_svg_tag: 'placeholder-svg' }}
+                  {% endif %}
+                </div>
+              </div>
+            </a>
+          </div>
+        {% endfor %}
+      </div>
+
+      {% if section.settings.show_arrows %}
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+      {% endif %}
+
+      {% if section.settings.show_pagination %}
+        <div class="swiper-pagination"></div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const swiperEl = document.querySelector('.travel-collection-swiper-{{section.id}}');
+
+    if (swiperEl) {
+      new Swiper(swiperEl, {
+        slidesPerView: 4,
+        spaceBetween: 0,
+        loop: {{ section.settings.enable_loop }},
+        grabCursor: true,
+
+        breakpoints: {
+          320: {
+            slidesPerView: {{ section.settings.mobile_slides_per_view }},
+            spaceBetween: 0,
+          },
+          768: {
+            slidesPerView: {{ section.settings.slides_tablet }},
+            spaceBetween: 0,
+          },
+          1024: {
+            slidesPerView: {{ section.settings.slides_desktop }},
+            spaceBetween: 0,
+          },
+        },
+
+        {% if section.settings.autoplay_enable %}
+        autoplay: {
+          delay: {{ section.settings.autoplay_delay }},
+          disableOnInteraction: false
+        },
+        {% endif %}
+
+        navigation: {
+          nextEl: swiperEl.querySelector('.swiper-button-next'),
+          prevEl: swiperEl.querySelector('.swiper-button-prev')
+        },
+
+        pagination: {
+          el: swiperEl.querySelector('.swiper-pagination'),
+          clickable: true
+        }
+      });
+    }
+  });
+</script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const section = document.querySelector('.travel-type-section-{{section.id}}');
+    if (!section) return;
+
+    const slides = section.querySelectorAll('.swiper-slide');
+
+    slides.forEach((slide, index) => {
+      slide.style.setProperty('--stagger-index', index);
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            section.classList.add('in-view');
+            observer.unobserve(section);
+          }
+        });
+      },
+      {
+        threshold: 0.25,
+      }
+    );
+
+    observer.observe(section);
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Travel Collection Slider",
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout_width",
+      "label": "Section Width",
+      "default": "page",
+      "options": [
+        {
+          "value": "page",
+          "label": "Page Width"
+        },
+        {
+          "value": "full",
+          "label": "Full Width"
+        }
+      ]
+    },
+
+    {
+      "type": "range",
+      "id": "section_max_width",
+      "label": "Section Max Width ",
+      "min": 1000,
+      "max": 2000,
+      "unit": "px",
+      "step": 20,
+      "default": 1600,
+      "info": "if using page-width then use this"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "label": "Heading Font Size (Desktop)",
+      "min": 16,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading Font Size (Mobile)",
+      "min": 14,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 22
+    },
+    {
+      "type": "select",
+      "id": "heading_weight",
+      "label": "Heading Font Weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi Bold" },
+        { "value": "700", "label": "Bold" },
+        { "value": "800", "label": "Extra Bold" }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#000000"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "Save More And Travel In Style With Perfectly Matched Luggage Sets Designed For Seamless Trips."
+    },
+    {
+      "type": "range",
+      "id": "description_size_desktop",
+      "label": "Description Font Size (Desktop)",
+      "min": 12,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "description_size_mobile",
+      "label": "Description Font Size (Mobile)",
+      "min": 12,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "select",
+      "id": "description_weight",
+      "label": "Description Font Weight",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi Bold" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description Color",
+      "default": "#666666"
+    },
+    {
+      "type": "header",
+      "content": "Collection Title"
+    },
+    {
+      "type": "range",
+      "id": "collection_title_size_desktop",
+      "label": "Collection Title Font Size (Desktop)",
+      "min": 12,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "collection_title_size_mobile",
+      "label": "Collection Title Font Size (Mobile)",
+      "min": 10,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "collection_title_color",
+      "label": "Collection Title Color",
+      "default": "#000000"
+    },
+    {
+      "type": "select",
+      "id": "collection_title_weight",
+      "label": "Collection Title Font Weight",
+      "default": "600",
+      "options": [
+        { "value": "400", "label": "Regular (400)" },
+        { "value": "500", "label": "Medium (500)" },
+        { "value": "600", "label": "Semi Bold (600)" },
+        { "value": "700", "label": "Bold (700)" }
+      ]
+    },
+
+    {
+      "type": "header",
+      "content": "Slider Settings"
+    },
+    {
+      "type": "color",
+      "id": "odd_bg_color",
+      "label": "Odd Slide Background",
+      "default": "#e9e9e9"
+    },
+    {
+      "type": "color",
+      "id": "even_bg_color",
+      "label": "Even Slide Background",
+      "default": "#dcdcdc"
+    },
+
+    {
+      "type": "range",
+      "id": "slides_desktop",
+      "label": "Slides Per View (Desktop)",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "slides_tablet",
+      "label": "Slides Per View (Tablet)",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "select",
+      "id": "mobile_slides_per_view",
+      "label": "Mobile Slides Per View",
+      "default": "1",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "1.1", "label": "1.1" },
+        { "value": "1.2", "label": "1.2" },
+        { "value": "1.3", "label": "1.3" },
+        { "value": "1.5", "label": "1.5" }
+      ]
+    },
+
+    {
+      "type": "checkbox",
+      "id": "enable_loop",
+      "label": "Enable Loop",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay_enable",
+      "label": "Enable Autoplay",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "autoplay_delay",
+      "label": "Autoplay Delay",
+      "min": 1000,
+      "max": 9000,
+      "step": 500,
+      "unit": "ms",
+      "default": 3000
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "Show Navigation Arrows",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pagination",
+      "label": "Show Pagination Dots",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "arrow_color",
+      "label": "Arrow Icon Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "pagination_bg_color",
+      "label": "Pagination Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 120
+    },
+    {
+      "type": "range",
+      "id": "padding_left",
+      "label": "Padding Left",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_right",
+      "label": "Padding Right",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection Slide",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Select Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_image",
+          "label": "Custom Image (Optional Override)"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Blocksy (H) • Collection Slider",
+      "category": "Blocksy",
+      "blocks": [{ "type": "collection" }, { "type": "collection" }, { "type": "collection" }, { "type": "collection" }]
+    }
+  ]
+}
+{% endschema %}

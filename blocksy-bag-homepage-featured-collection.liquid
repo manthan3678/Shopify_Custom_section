@@ -1,0 +1,746 @@
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"
+>
+<style>
+  .featured-collection-section-{{ section.id }}{
+    padding-top:{{ section.settings.padding_top }}px;
+    padding-bottom:{{ section.settings.padding_bottom }}px;
+  }
+  .blocksy-container-{{ section.id }}{
+    max-width:{{ section.settings.section_max_width }}px;
+    margin:auto;
+    padding-left:{{ section.settings.padding_left }}px;
+    padding-right:{{ section.settings.padding_right }}px;
+  }
+  .featured-collection-section-{{ section.id }} .featured-collection-header-div{
+    margin:2rem 0;
+  }
+  .featured-collection-section-{{ section.id }} .featured-collection-header-div .section-heading {
+    text-align: center;
+    font-size: {{section.settings.heading_size_desktop}}px;
+    color:{{section.settings.heading_color }};
+    font-weight:{{ section.settings.heading_weight }};
+    margin:0rem;
+  }
+  .featured-collection-section-{{ section.id }} .featured-collection-header-div p{
+    text-align:center;
+    font-size: {{section.settings.desc_size_desktop}}px;
+    color:{{section.settings.desc_color }};
+    font-weight:{{ section.settings.desc_weight }};
+    margin: 2rem 0 0;
+  }
+  .featured-collection-slider-{{section.id}} .featured-collection-slide {
+    height: auto;
+    display: flex;
+  }
+  .featured-collection-slider-{{section.id}} .featured-collection-slide .featured-collection-product-card {
+    background: #fff;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    position:relative;
+  }
+
+  .featured-collection-product-card .product-badge {
+    position: absolute;
+    top: 1.7rem;
+    left: 1.7rem;
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
+
+  .featured-collection-product-card .product-badge span {
+    font-size: 14px;
+    font-weight: 400;
+    color: #fff;
+    text-transform: uppercase;
+  }
+  /* Odd slides */
+  .featured-collection-slider-{{section.id}}
+  .swiper-slide:nth-child(odd)
+  .featured-collection-product-card .product-badge {
+    background-color: #353535;
+  }
+
+  /* Even slides */
+  .featured-collection-slider-{{section.id}}
+  .swiper-slide:nth-child(even)
+  .featured-collection-product-card .product-badge {
+    background-color: #E9C23C;
+  }
+
+  .featured-collection-slider-{{section.id}} .featured-collection-slide .featured-collection-product-card .product-image-wrapper {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio:{{ section.settings.image_ratio }};
+  }
+  .featured-collection-slider-{{section.id}} .featured-collection-slide .featured-collection-product-card .product-image-wrapper .product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    transition: opacity 0.6s ease-in-out;
+  }
+  .product-image-wrapper .product-placholder-svg{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    background:#f6f6f6;
+  }
+
+  .featured-collection-slider-{{section.id}} .featured-collection-slide .featured-collection-product-card .product-image-wrapper .product-image.secondary-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+  }
+
+  {% comment %} .has-hover:hover .secondary-image {
+    opacity: 1;
+  }
+
+  .has-hover:hover .primary-image {
+    opacity: 0;
+  } {% endcomment %}
+  /* Default state */
+
+  /* Hover ONLY if wrapper has second image */
+  .featured-collection-product-card:hover
+  .product-image-wrapper.has-hover
+  .product-image.secondary-image {
+    opacity: 1;
+  }
+
+  .featured-collection-product-card:hover
+  .product-image-wrapper.has-hover
+  .product-image.primary-image {
+    opacity: 0;
+  }
+
+  .featured-collection-slider-{{section.id}} .featured-collection-slide .featured-collection-product-card .featured-collection-product-info {
+    width: 100%;
+    {% comment %} overflow: hidden; {% endcomment %}
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+  .featured-collection-slider-{{section.id}} .featured-collection-slide .featured-collection-product-card .featured-collection-product-title {
+    font-size: {{section.settings.product_title_font_size_desktop}}px;
+    font-weight:{{ section.settings.product_title_font_weight }};
+    margin:2rem 0;
+  }
+
+  .featured-collection-slider-{{section.id}} .featured-collection-slide .featured-collection-product-card .featured-collection-product-title a {
+    text-decoration: none;
+    color: {{section.settings.product_title_color}};
+  }
+
+  .featured-collection-slider-{{section.id}} .featured-collection-slide .featured-collection-product-card .featured-collection-product-info .featured-collection-cart-btn {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px 0px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+
+    border: 1px solid {{section.settings.atc_border_color}};
+    background: {{section.settings.atc_bg_color}};
+    color: {{section.settings.atc_text_color}};
+    cursor: pointer;
+    transition: 0.3s ease;
+    margin-top: auto;
+
+    font-size: {{section.settings.atc_font_size_desktop}}px;
+    margin-bottom:1rem;
+  }
+
+  .featured-collection-slider-{{section.id}} .featured-collection-slide .featured-collection-product-card .featured-collection-product-info .featured-collection-cart-btn:hover {
+    background: {{section.settings.atc_bg_hover_color}};
+    color: {{section.settings.atc_text_hover_color}};
+  }
+  /* Swiper Arrows */
+  .featured-collection-slider-{{section.id}} .swiper-button-next,
+  .featured-collection-slider-{{section.id}} .swiper-button-prev {
+    color: transparent;
+    height: 10px;
+  }
+  .featured-collection-slider-{{section.id}} .swiper-button-next::after,
+  .featured-collection-slider-{{section.id}} .swiper-button-prev::after {
+    display: none !important;
+    content: none !important;
+  }
+  /* Scroll Reveal Animation */
+  .featured-collection-section-{{ section.id }} .reveal-item {
+    opacity: 0;
+    transform: translate3d(0, 40px, 0);
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+
+  .featured-collection-section-{{ section.id }}.in-view .reveal-item {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* Stagger only cards */
+  .featured-collection-section-{{ section.id }}.in-view
+  .featured-collection-slide:nth-child(1) .featured-collection-product-card { transition-delay: 0.1s; }
+
+  .featured-collection-section-{{ section.id }}.in-view
+  .featured-collection-slide:nth-child(2) .featured-collection-product-card { transition-delay: 0.2s; }
+
+  .featured-collection-section-{{ section.id }}.in-view
+  .featured-collection-slide:nth-child(3) .featured-collection-product-card { transition-delay: 0.3s; }
+
+  .featured-collection-section-{{ section.id }}.in-view
+  .featured-collection-slide:nth-child(4) .featured-collection-product-card { transition-delay: 0.4s; }
+  @media screen and (max-width:1024px){
+    .blocksy-container-{{ section.id }}{
+      padding:0 3rem !important;
+    }
+    .featured-collection-product-card .product-badge {
+      width: 65px;
+      height: 65px;
+    }
+  }
+  @media screen and (max-width:768px){
+    .blocksy-container-{{ section.id }}{
+      padding:0 1.5rem !important;
+    }
+    .featured-collection-section-{{ section.id }} .featured-collection-header-div .section-heading {
+      font-size: {{section.settings.heading_size_mobile}}px;
+    }
+    .featured-collection-section-{{ section.id }} .featured-collection-header-div p{
+      font-size: {{section.settings.desc_size_mobile}}px;
+    }
+    .featured-collection-product-card .product-badge {
+      position: absolute;
+      top: 1.3rem;
+      left: 1.3rem;
+      width: 55px;
+      height: 55px;
+    }
+    .featured-collection-product-card .product-badge span {
+      font-size: 12px;
+    }
+    .featured-collection-slider-{{section.id}} .featured-collection-slide .featured-collection-product-card .featured-collection-product-title {
+      font-size: {{section.settings.product_title_font_size_mobile}}px;
+    }
+    .featured-collection-slider-{{section.id}} .featured-collection-slide .featured-collection-product-card .featured-collection-product-info .featured-collection-cart-btn {
+      font-size: {{section.settings.atc_font_size_mobile}}px;
+    }
+  }
+  @media screen and (max-width:400px){
+    .featured-collection-slider-{{section.id}} .featured-collection-slide .featured-collection-product-card .featured-collection-product-title {
+      margin:2rem 0 0;
+    }
+  }
+</style>
+
+<section class="featured-collection-section-{{ section.id }}">
+  <div class="blocksy-container-{{ section.id }}">
+    <div class="featured-collection-header-div reveal-item">
+      {% if section.settings.heading != blank %}
+        <h2 class="section-heading">{{ section.settings.heading }}</h2>
+      {% endif %}
+      {% if section.settings.description != blank %}
+        <p>{{ section.settings.description }}</p>
+      {% endif %}
+    </div>
+
+    {% assign collection = collections[section.settings.collection] %}
+
+    {% if collection != blank %}
+      <div class="swiper featured-collection-slider-{{section.id}}">
+        <div class="swiper-wrapper">
+          {% for product in collection.products limit: section.settings.products_to_show %}
+            <div class="featured-collection-slide swiper-slide">
+              <div class="featured-collection-product-card reveal-item">
+                <div class="product-badge">
+                  <span>Best</span>
+                </div>
+
+                <!-- Product Image -->
+                {% assign first_image = product.featured_image %}
+                {% assign second_image = product.images[1] %}
+                <a
+                  href="{{ product.url }}"
+                  class="product-image-wrapper {% if second_image != blank %}has-hover{% endif %}"
+                >
+                  {% if first_image %}
+                    {{
+                      first_image
+                      | image_url: width: 600
+                      | image_tag: class: 'product-image primary-image', alt: first_image.alt, loading: 'lazy'
+                    }}
+                  {% endif %}
+
+                  {% if second_image != blank %}
+                    {{
+                      second_image
+                      | image_url: width: 600
+                      | image_tag: class: 'product-image secondary-image', alt: second_image.alt, loading: 'lazy'
+                    }}
+                  {% endif %}
+                </a>
+
+                <!-- Product Info -->
+                <div class="featured-collection-product-info">
+                  <h3 class="featured-collection-product-title">
+                    <a href="{{ product.url }}">{{ product.title }}</a>
+                  </h3>
+
+                  <!-- Add to Cart -->
+                  <button
+                    type="button"
+                    class="featured-collection-cart-btn"
+                    data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+                  >
+                    <span class="price">{{ product.price | money }}</span>
+                    -
+                    <span class="btn-text">Add to Cart</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <!-- Navigation -->
+        <div class="swiper-button-prev">
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="9" viewBox="0 0 12 9" fill="none">
+            <path d="M4.5013 0.5L0.501302 4.5L4.5013 8.5M1.16797 4.5H11.168" stroke="#1B253F" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="swiper-button-next">
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="9" viewBox="0 0 12 9" fill="none">
+            <path d="M7.16667 0.5L11.1667 4.5L7.16667 8.5M10.5 4.5H0.5" stroke="#1B253F" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+
+    {% else %}
+      <div class="swiper featured-collection-slider-{{section.id}}">
+        <div class="swiper-wrapper">
+          {% for i in (1..6) %}
+            <div class="featured-collection-slide swiper-slide">
+              <div class="featured-collection-product-card reveal-item">
+                <div class="product-badge">
+                  <span>Best</span>
+                </div>
+                <a
+                  href="{{ product.url }}"
+                  class="product-image-wrapper {% if second_image != blank %}has-hover{% endif %}"
+                >
+                  {{ 'product-' | append: i | placeholder_svg_tag: 'product-placholder-svg' }}
+                </a>
+
+                <!-- Product Info -->
+                <div class="featured-collection-product-info">
+                  <h3 class="featured-collection-product-title">
+                    <a href="{{ product.url }}">Product Title</a>
+                  </h3>
+
+                  <!-- Add to Cart -->
+                  <button
+                    type="button"
+                    class="featured-collection-cart-btn"
+                  >
+                    <span class="price">$ 99.99</span>
+                    -
+                    <span class="btn-text">Add to Cart</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <!-- Navigation -->
+        <div class="swiper-button-prev">
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="9" viewBox="0 0 12 9" fill="none">
+            <path d="M4.5013 0.5L0.501302 4.5L4.5013 8.5M1.16797 4.5H11.168" stroke="#1B253F" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="swiper-button-next">
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="9" viewBox="0 0 12 9" fill="none">
+            <path d="M7.16667 0.5L11.1667 4.5L7.16667 8.5M10.5 4.5H0.5" stroke="#1B253F" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const section = document.querySelector('.featured-collection-section-{{ section.id }}');
+
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            section.classList.add('in-view');
+            observer.unobserve(section); // Trigger once
+          }
+        });
+      },
+      {
+        threshold: 0.2,
+      }
+    );
+
+    observer.observe(section);
+  });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+<script>
+  new Swiper('.featured-collection-slider-{{section.id}}', {
+    slidesPerView: 4,
+    spaceBetween: 40,
+    loop: false,
+    grabCursor: true,
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+    },
+    breakpoints: {
+      320: {
+        slidesPerView: 1.2,
+      },
+      768: {
+        slidesPerView: 2,
+      },
+      1024: {
+        slidesPerView: 4,
+      },
+    },
+  });
+
+  // AJAX Add to Cart
+  document.querySelectorAll('.featured-collection-cart-btn').forEach((button) => {
+    button.addEventListener('click', function () {
+      const variantId = this.dataset.variantId;
+
+      fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: variantId,
+          quantity: 1,
+        }),
+      })
+        .then((res) => res.json())
+        .then(() => {
+          window.location.href = '/cart';
+        })
+        .catch((err) => {
+          console.error(err);
+        });
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Featured Collection",
+  "settings": [
+    {
+      "type": "range",
+      "id": "section_max_width",
+      "label": "Section Max Width",
+      "min": 1000,
+      "max": 2000,
+      "step": 50,
+      "unit": "px",
+      "default": 1600
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Select Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 4,
+      "max": 20,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "Image Settings"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image aspect ratio",
+      "default": "1/1",
+      "options": [
+        {
+          "value": "3/4",
+          "label": "Portrait"
+        },
+        {
+          "value": "1/1",
+          "label": "Square"
+        }
+      ]
+    },
+
+    {
+      "type": "header",
+      "content": "Section Heading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Featured Collection"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "label": "Heading Font Size (Desktop)",
+      "min": 16,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading Font Size (Mobile)",
+      "min": 14,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#000000"
+    },
+    {
+      "type": "select",
+      "id": "heading_weight",
+      "label": "Heading Font Weight",
+      "options": [
+        { "value": "400", "label": "Normal (400)" },
+        { "value": "500", "label": "Medium (500)" },
+        { "value": "600", "label": "Semi Bold (600)" },
+        { "value": "700", "label": "Bold (700)" }
+      ],
+      "default": "600"
+    },
+
+    {
+      "type": "header",
+      "content": "Section Description"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "range",
+      "id": "desc_size_desktop",
+      "label": "Description Font Size (Desktop)",
+      "min": 12,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "desc_size_mobile",
+      "label": "Description Font Size (Mobile)",
+      "min": 12,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "desc_color",
+      "label": "Description Color",
+      "default": "#666666"
+    },
+    {
+      "type": "select",
+      "id": "desc_weight",
+      "label": "Description Font Weight",
+      "options": [
+        { "value": "400", "label": "Normal (400)" },
+        { "value": "500", "label": "Medium (500)" },
+        { "value": "600", "label": "Semi Bold (600)" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "header",
+      "content": "Product Title"
+    },
+    {
+      "type": "range",
+      "id": "product_title_font_size_desktop",
+      "label": "Font size (Desktop)",
+      "min": 12,
+      "max": 60,
+      "step": 1,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "product_title_font_size_mobile",
+      "label": "Font size (Mobile)",
+      "min": 10,
+      "max": 40,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "product_title_font_weight",
+      "label": "Font weight",
+      "min": 300,
+      "max": 900,
+      "step": 100,
+      "default": 600
+    },
+    {
+      "type": "color",
+      "id": "product_title_color",
+      "label": "Text color",
+      "default": "#000000"
+    },
+
+    {
+      "type": "header",
+      "content": "Add To Cart Button"
+    },
+    {
+      "type": "range",
+      "id": "atc_font_size_desktop",
+      "label": "Font size (Desktop)",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "atc_font_size_mobile",
+      "label": "Font size (Mobile)",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "atc_text_color",
+      "label": "Button text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "atc_bg_color",
+      "label": "Button background color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "atc_text_hover_color",
+      "label": "Button hover text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "atc_bg_hover_color",
+      "label": "Button hover background color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "atc_border_color",
+      "label": "Button border color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_left",
+      "label": "Padding Left",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_right",
+      "label": "Padding Right",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blocksy (H) • Featured Collection",
+      "category": "Blocksy"
+    }
+  ]
+}
+{% endschema %}

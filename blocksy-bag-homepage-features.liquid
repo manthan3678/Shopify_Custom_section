@@ -1,0 +1,644 @@
+<style>
+  .blocksy-radial-features-{{ section.id }} {
+    background: #fff;
+    padding-block: {{section.settings.section_padding_tb}}px;
+  }
+
+  .blocksy-radial-container {
+    max-width: {{section.settings.section_max_width}}px;
+    margin: 0 auto;
+    text-align: center;
+    padding-inline:{{section.settings.section_padding_lr }}px;
+  }
+
+  .blocksy-radial-header {
+    margin-bottom: 10rem;
+  }
+
+  .blocksy-radial-header h2.radial-heading {
+    font-size: {{section.settings.heading_font_size_desktop}}px;
+    font-weight: {{section.settings.heading_font_weight}};
+    color:{{ section.settings.heading_color }};
+    margin: 0 0 23px;
+  }
+
+  .blocksy-radial-header .radial-description {
+    font-size: {{section.settings.description_font_size_desktop}}px;
+    color: {{section.settings.description_color}};
+    font-weight:{{section.settings.description_font_weight }};
+    margin: 0;
+  }
+
+  .blocksy-radial-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: {{ section.settings.wrapper_min_height }}px;
+  }
+
+  /* Center Product */
+  .blocksy-radial-center-product {
+    position: absolute;
+    z-index: 2;
+    top: -6%;
+    width: 100%;
+    max-width: 350px;
+  }
+
+  .blocksy-radial-center-product img {
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+  }
+
+  /* Concentric Rings */
+  .blocksy-radial-rings {
+    display: block !important;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: {{ section.settings.ring_size }}%;
+    height: {{ section.settings.ring_size }}%;
+    max-width: {{ section.settings.ring_max_width }}px;
+    aspect-ratio: 1 / 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+  }
+
+  .blocksy-radial-rings::before,
+  .blocksy-radial-rings::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+  }
+
+  .blocksy-radial-rings::before {
+    width: {{ section.settings.middle_ring_size }}%;
+    height: {{ section.settings.middle_ring_size }}%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .blocksy-radial-rings::after {
+    width: {{ section.settings.inner_ring_size }}%;
+    height: {{ section.settings.inner_ring_size }}%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  /* Feature Blocks */
+  .radial-feature {
+    position: absolute;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    transform: translateY(0px);
+  }
+
+  .blocksy-radial-feature-inner {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .blocksy-radial-feature-circle {
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 15px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .blocksy-radial-feature-circle img {
+    height: 100%;
+    width: 100%;
+    border-radius: 50%;
+    padding: 1rem;
+    box-shadow: 0 0 20px 0 #0000001A;
+  }
+
+  .radial-feature h4.radial-features-heading {
+    font-size: {{section.settings.feature_heading_font_size_desktop}}px;
+    font-weight: {{section.settings.feature_heading_font_weight}}px;
+    color:{{ section.settings.feature_heading_color }};
+    margin: 0;
+  }
+
+  .radial-feature p.radial-features-description {
+    font-size: {{section.settings.feature_description_font_size_desktop}}px;
+    font-weight: {{section.settings.feature_description_font_weight}};
+    line-height: 30px;
+    margin: 30px 0 0;
+    color: {{section.settings.feature_description_color}};
+  }
+
+  /* Feature Positions */
+  .radial-feature.top-left {
+    top: 4%;
+    left: 2%;
+  }
+
+  .radial-feature.top-right {
+    top: 4%;
+    right: 2%;
+  }
+
+  .radial-feature.middle-left {
+    top: 50%;
+    left: 0%;
+    transform: translateY(-50%);
+  }
+
+  .radial-feature.middle-right {
+    top: 50%;
+    right: 0%;
+    transform: translateY(-50%);
+  }
+
+  .radial-feature.bottom-left {
+    bottom: 2%;
+    left: 0%;
+  }
+
+  .radial-feature.bottom-right {
+    bottom: 2%;
+    right: 0%;
+  }
+
+  @keyframes float {
+    0% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+    100% {
+      transform: translateY(0px);
+    }
+  }
+
+  /* Tablet */
+  @media (max-width: 1024px) {
+    .radial-feature.top-left {
+      top: 4%;
+      left: 0%;
+    }
+
+    .radial-feature.top-right {
+      top: 4%;
+      right: 0%;
+    }
+
+    .blocksy-radial-center-product {
+      position: absolute;
+      z-index: 2;
+      top: auto !important;
+      max-width: 300px;
+      width: 100%;
+    }
+
+    .radial-feature {
+      max-width: 300px;
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    .blocksy-radial-features-{{ section.id }} {
+      padding-inline: 15px;
+    }
+    .blocksy-radial-header h2.radial-heading {
+      font-size: {{section.settings.heading_font_size_mobile}}px;
+    }
+
+    .blocksy-radial-header .radial-description {
+      font-size: {{section.settings.description_font_size_mobile}}px;
+    }
+    .blocksy-radial-wrapper {
+      flex-direction: column;
+      min-height: auto;
+    }
+
+    /* Center image becomes normal flow */
+    .blocksy-radial-center-product {
+      position: relative !important;
+      top: auto !important;
+      left: auto !important;
+      transform: none !important;
+      margin-bottom: 40px;
+    }
+
+    /* Hide rings */
+    .blocksy-radial-rings {
+      display: none !important;
+    }
+
+    /* Horizontal Scroll System */
+    .blocksy-radial-features-slider {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      width: 100%;
+      padding: 20px 10px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Hide scrollbar */
+    .blocksy-radial-features-slider::-webkit-scrollbar {
+      display: none;
+    }
+
+    .radial-feature {
+      position: relative !important;
+      flex: 0 0 85%;
+      max-width: 85%;
+      top: auto !important;
+      left: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      transform: none !important;
+      scroll-snap-align: center;
+    }
+    .blocksy-radial-feature-inner {
+      animation: none !important;
+    }
+    .radial-feature h4.radial-features-heading {
+      font-size: {{section.settings.feature_heading_font_size_mobile}}px;
+    }
+    .radial-feature p.radial-features-description {
+      font-size: {{section.settings.feature_description_font_size_mobile}}px;
+    }
+  }
+</style>
+<section class="blocksy-radial-features-{{ section.id }}">
+  <div class="blocksy-radial-container">
+    <!-- Section Header -->
+    <div class="blocksy-radial-header">
+      {% if section.settings.heading != blank %}
+        <h2 class="radial-heading">{{ section.settings.heading }}</h2>
+      {% endif %}
+      {% if section.settings.subheading != blank %}
+        <p class="radial-description">{{ section.settings.subheading }}</p>
+      {% endif %}
+    </div>
+
+    <div class="blocksy-radial-wrapper">
+      <!-- Center Product -->
+      <div class="blocksy-radial-center-product">
+        {% if section.settings.center_image != blank %}
+          {{ section.settings.center_image | image_url: width: 800 | image_tag }}
+        {% endif %}
+      </div>
+      <div class="blocksy-radial-rings"></div>
+
+      <!-- Feature Blocks -->
+      <div class="blocksy-radial-features-slider">
+        {% for block in section.blocks %}
+          <div class="radial-feature {{ block.settings.position }} feature-{{ forloop.index }}">
+            <div class="blocksy-radial-feature-inner">
+              <div class="blocksy-radial-feature-circle">
+                {% if block.settings.feature_image != blank %}
+                  {{ block.settings.feature_image | image_url: width: 300 | image_tag }}
+                {% else %}
+                  {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                {% endif %}
+              </div>
+
+              {% if block.settings.title != blank %}
+                <h4 class="radial-features-heading">{{ block.settings.title }}</h4>
+              {% endif %}
+
+              {% if block.settings.text != blank %}
+                <p class="radial-features-description">{{ block.settings.text }}</p>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Radial Product Features",
+  "settings": [
+    {
+      "type": "range",
+      "id": "section_max_width",
+      "label": "Section Max Width",
+      "min": 500,
+      "max": 2000,
+      "step": 50,
+      "default": 1200,
+      "unit": "px"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Why Our Suitcases Go The Extra Mile"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_desktop",
+      "label": "Heading Font Size (Desktop)",
+      "min": 16,
+      "max": 80,
+      "step": 2,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_mobile",
+      "label": "Heading Font Size (Mobile)",
+      "min": 14,
+      "max": 50,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#000000"
+    },
+    {
+      "type": "select",
+      "id": "heading_font_weight",
+      "label": "Heading Font Weight",
+      "default": "600",
+      "options": [
+        { "value": "400", "label": "Regular (400)" },
+        { "value": "500", "label": "Medium (500)" },
+        { "value": "600", "label": "Semi Bold (600)" },
+        { "value": "700", "label": "Bold (700)" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Description",
+      "default": "Designed For Every Kind Of Journey"
+    },
+    {
+      "type": "range",
+      "id": "description_font_size_desktop",
+      "label": "Description Font Size (Desktop)",
+      "min": 12,
+      "max": 40,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "description_font_size_mobile",
+      "label": "Description Font Size (Mobile)",
+      "min": 12,
+      "max": 30,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description Color",
+      "default": "#777777"
+    },
+    {
+      "type": "select",
+      "id": "description_font_weight",
+      "label": "Description Font Weight",
+      "default": "400",
+      "options": [
+        { "value": "400", "label": "Regular (400)" },
+        { "value": "500", "label": "Medium (500)" },
+        { "value": "600", "label": "Semi Bold (600)" }
+      ]
+    },
+
+    {
+      "type": "image_picker",
+      "id": "center_image",
+      "label": "Center Product Image"
+    },
+    {
+      "type": "range",
+      "id": "wrapper_min_height",
+      "label": "Wrapper Minimum Height",
+      "min": 600,
+      "max": 1400,
+      "step": 50,
+      "default": 1000,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "ring_max_width",
+      "label": "Ring Max Width",
+      "min": 600,
+      "max": 1400,
+      "step": 50,
+      "default": 1000,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "ring_size",
+      "label": "Outer Ring Size ",
+      "min": 60,
+      "max": 100,
+      "step": 5,
+      "default": 90,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "middle_ring_size",
+      "label": "Middle Ring Size",
+      "min": 40,
+      "max": 90,
+      "step": 5,
+      "default": 75,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "inner_ring_size",
+      "label": "Inner Ring Size",
+      "min": 20,
+      "max": 70,
+      "step": 5,
+      "default": 50,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Feature Heading"
+    },
+    {
+      "type": "range",
+      "id": "feature_heading_font_size_desktop",
+      "label": "Feature Heading Font Size (Desktop)",
+      "min": 14,
+      "max": 60,
+      "step": 2,
+      "default": 30,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "feature_heading_font_size_mobile",
+      "label": "Feature Heading Font Size (Mobile)",
+      "min": 12,
+      "max": 40,
+      "step": 2,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "feature_heading_color",
+      "label": "Feature Heading Color",
+      "default": "#000000"
+    },
+    {
+      "type": "select",
+      "id": "feature_heading_font_weight",
+      "label": "Feature Heading Font Weight",
+      "default": "500",
+      "options": [
+        { "value": "400", "label": "Regular (400)" },
+        { "value": "500", "label": "Medium (500)" },
+        { "value": "600", "label": "Semi Bold (600)" },
+        { "value": "700", "label": "Bold (700)" }
+      ]
+    },
+
+    {
+      "type": "header",
+      "content": "Feature Description"
+    },
+    {
+      "type": "range",
+      "id": "feature_description_font_size_desktop",
+      "label": "Feature Description Font Size (Desktop)",
+      "min": 12,
+      "max": 30,
+      "step": 1,
+      "default": 18,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "feature_description_font_size_mobile",
+      "label": "Feature Description Font Size (Mobile)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "feature_description_color",
+      "label": "Feature Description Color",
+      "default": "#777777"
+    },
+    {
+      "type": "select",
+      "id": "feature_description_font_weight",
+      "label": "Feature Description Font Weight",
+      "default": "400",
+      "options": [
+        { "value": "400", "label": "Regular (400)" },
+        { "value": "500", "label": "Medium (500)" },
+        { "value": "600", "label": "Semi Bold (600)" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_lr",
+      "label": "Section Left / Right Padding",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_tb",
+      "label": "Section Top / Bottom padding",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "default": 80,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature Block",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "feature_image",
+          "label": "Feature Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Feature Title",
+          "default": "Feature Title"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Feature Description",
+          "default": "Feature description goes here."
+        },
+        {
+          "type": "select",
+          "id": "position",
+          "label": "Block Position",
+          "options": [
+            { "value": "top-left", "label": "Top Left" },
+            { "value": "top-right", "label": "Top Right" },
+            { "value": "middle-left", "label": "Middle Left" },
+            { "value": "middle-right", "label": "Middle Right" },
+            { "value": "bottom-left", "label": "Bottom Left" },
+            { "value": "bottom-right", "label": "Bottom Right" }
+          ],
+          "default": "top-left"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blocksy (H) • Radial Product Features",
+      "category": "Blocksy"
+    }
+  ]
+}
+{% endschema %}

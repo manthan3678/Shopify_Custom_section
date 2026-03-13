@@ -1,0 +1,746 @@
+{% style %}
+  .blocksy-video-banner-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    min-height: var(--video-banner-height);
+    margin-top:{{ section.settings.blocksy-video-one-margin-top }}px;
+    margin-bottom:{{ section.settings.blocksy-video-one-margin-bottom }}px;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+  }
+  .blocksy-container-{{section.id}}{
+    max-width:{{section.settings.section_max_width }}px;
+    margin:auto;
+    padding-left:{{section.settings.padding_left }}px;
+    padding-right:{{section.settings.padding_right }}px;
+  }
+
+  .blocksy-video-banner-{{ section.id }} .video-wrapper {
+    position: relative;
+    width: 100%;
+    height: var(--video-banner-height);
+    min-height: var(--video-banner-height);
+  }
+  .blocksy-video-banner-{{ section.id }} .video-wrapper::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--video-banner-overlay-color, #000); /* fallback: black */
+    opacity: var(--video-banner-overlay-opacity, 0.4); /* fallback: 40% */
+    pointer-events: none;
+    z-index: 2;
+    transition: opacity 1.5s ease;
+  }
+  .blocksy-video-banner-{{ section.id }} .video-element,
+  .blocksy-video-banner-{{ section.id }} .video-poster,
+  .blocksy-video-banner-{{ section.id }} .placeholder-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: scale(1.15);
+    filter: blur(8px);
+    transition: transform 1.8s cubic-bezier(.19,1,.22,1),
+                filter 1.5s ease;
+    will-change: transform, filter;
+  }
+  .blocksy-video-banner-{{ section.id }} .placeholder-img{
+    background-color:#f8f8f8;
+  }
+  .blocksy-video-banner-{{ section.id }} .video-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    pointer-events: none;
+  }
+
+  .blocksy-video-banner-{{ section.id }} .blocksy-container-{{section.id}} {
+    width: 100%;
+    box-sizing: border-box;
+    height: 100%;
+    display: flex;
+  }
+
+  .blocksy-video-banner-{{ section.id }} .video-overlay-inner {
+    pointer-events: auto;
+    max-width: var(--video-banner-inner-max-width, 600px);
+    padding:60px 0px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .blocksy-video-banner-{{ section.id }} .video-overlay-inner > * {
+    opacity: 0;
+    transform: translateY(60px);
+    clip-path: inset(0 0 100% 0);
+    transition:
+      opacity 0.9s ease,
+      transform 1s cubic-bezier(.19,1,.22,1),
+      clip-path 1s cubic-bezier(.19,1,.22,1);
+  }
+  /* Visible state */
+  .blocksy-video-banner-{{ section.id }}.is-visible {
+    opacity: 1;
+  }
+  /* Background animation in */
+  .blocksy-video-banner-{{ section.id }}.is-visible .video-element,
+  .blocksy-video-banner-{{ section.id }}.is-visible .video-poster,
+  .blocksy-video-banner-{{ section.id }}.is-visible .placeholder-img {
+    transform: scale(1);
+    filter: blur(0);
+  }
+
+  /* Overlay fades in smoothly */
+  .blocksy-video-banner-{{ section.id }}.is-visible .video-wrapper::after {
+    opacity: var(--video-banner-overlay-opacity);
+  }
+
+  /* Text reveal active */
+  .blocksy-video-banner-{{ section.id }}.is-visible .video-overlay-inner > * {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0 0 0 0);
+  }
+
+  /* Luxury stagger timing */
+  .blocksy-video-banner-{{ section.id }}.is-visible .video-overlay-inner > *:nth-child(1) {
+    transition-delay: 0.4s;
+  }
+  .blocksy-video-banner-{{ section.id }}.is-visible .video-overlay-inner > *:nth-child(2) {
+    transition-delay: 0.6s;
+  }
+  .blocksy-video-banner-{{ section.id }}.is-visible .video-overlay-inner > *:nth-child(3) {
+    transition-delay: 0.8s;
+  }
+  .blocksy-video-banner-{{ section.id }}.is-visible .video-overlay-inner > *:nth-child(4) {
+    transition-delay: 1s;
+  }
+  .blocksy-video-banner-{{ section.id }} .video-banner-subheading {
+    color: var(--video-banner-subheading-color);
+    font-size: var(--video-banner-subheading-size);
+    font-weight: 400;
+    display:block;
+    margin-bottom: .25rem;
+  }
+
+  .blocksy-video-banner-{{ section.id }} .video-banner-heading {
+    color: var(--video-banner-heading-color);
+    font-size: var(--video-banner-heading-size);
+    font-weight:var(--video-banner-heading-font-weight);
+    margin: 1.6rem 0rem;
+    line-height: var(--video-banner-heading-line-height);
+  }
+
+  .blocksy-video-banner-{{ section.id }} .video-banner-description {
+    color: var(--video-banner-description-color);
+    font-size: var(--video-banner-description-size);
+    margin-bottom: 1.6rem;
+  }
+
+  .blocksy-video-banner-{{ section.id }} .video-banner-description p,
+  .blocksy-video-banner-{{ section.id }} .video-banner-description strong {
+    color: var(--video-banner-description-color);
+    font-size: var(--video-banner-description-size);
+    margin-bottom: 1rem;
+  }
+
+
+  .blocksy-video-banner-{{ section.id }} .btn {
+    background-color: var(--video-banner-btn-bg-color);
+    color: var(--video-banner-btn-txt-color);
+    padding: 10px 26px;
+    border: 1px solid #fff;
+    border-radius: var(--video-banner-btn-border-radius);
+    font-size: var(--video-banner-btn-font-size);
+    font-weight:400;
+    text-decoration: none;
+    transition: background-color 0.4s ease-in-out, color 0.4s ease-in-out;
+    display: inline-block;
+  }
+
+  .blocksy-video-banner-{{ section.id }} .btn:hover {
+    background-color: var(--video-banner-btn-hover-bg-color);
+    color: var(--video-banner-btn-hover-txt-color);
+  }
+
+
+    /* -------- Desktop Positions -------- */
+  .blocksy-video-banner-{{ section.id }} .blocksy-container-{{section.id}}.video-banner-position-top_left {
+    justify-content: flex-start;
+    align-items: flex-start;
+  }
+  .blocksy-video-banner-{{ section.id }} .blocksy-container-{{section.id}}.video-banner-position-top_center {
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .blocksy-video-banner-{{ section.id }} .blocksy-container-{{section.id}}.video-banner-position-top_right {
+    justify-content: flex-end;
+    align-items: flex-start;
+  }
+
+  .blocksy-video-banner-{{ section.id }} .blocksy-container-{{section.id}}.video-banner-position-middle_left {
+    justify-content: flex-start;
+    align-items: center;
+  }
+  .blocksy-video-banner-{{ section.id }} .blocksy-container-{{section.id}}.video-banner-position-middle_center {
+    justify-content: center;
+    align-items: center;
+  }
+  .blocksy-video-banner-{{ section.id }} .blocksy-container-{{section.id}}.video-banner-position-middle_right {
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  .blocksy-video-banner-{{ section.id }} .blocksy-container-{{section.id}}.video-banner-position-bottom_left {
+    justify-content: flex-start;
+    align-items: flex-end;
+  }
+  .blocksy-video-banner-{{ section.id }} .blocksy-container-{{section.id}}.video-banner-position-bottom_center {
+    justify-content: center;
+    align-items: flex-end;
+  }
+  .blocksy-video-banner-{{ section.id }} .blocksy-container-{{section.id}}.video-banner-position-bottom_right {
+    justify-content: flex-end;
+    align-items: flex-end;
+  }
+
+  /* -------- Desktop Text Alignment -------- */
+  .blocksy-video-banner-{{ section.id }} .video-overlay-inner.video-banner-text-align-start {
+    text-align: left;
+  }
+  .blocksy-video-banner-{{ section.id }} .video-overlay-inner.video-banner-text-align-center {
+    text-align: center;
+  }
+  .blocksy-video-banner-{{ section.id }} .video-overlay-inner.video-banner-text-align-end {
+    text-align: right;
+  }
+
+  /* -------- Tablet Styles -------- */
+  @media screen and (max-width: 1024px) {
+    .blocksy-video-banner-{{ section.id }} .video-banner-heading {
+      font-size: var(--video-banner-heading-tab-size);
+    }
+    .blocksy-video-banner-{{ section.id }} .video-banner-subheading {
+      font-size: var(--video-banner-subheading-tab-size);
+    }
+    .blocksy-video-banner-{{ section.id }} .video-banner-description {
+      font-size: var(--video-banner-description-tab-size);
+    }
+    .blocksy-video-banner-{{ section.id }} .btn {
+      font-size: var(--video-banner-btn-tab-font-size);
+    }
+  }
+
+
+
+  @media screen and (max-width:768px) {
+    .blocksy-video-banner-{{ section.id }} {
+      min-height: var(--video-banner-mobile-height);
+      max-height: var(--video-banner-mobile-height);
+    }
+    .blocksy-video-banner-{{ section.id }} .video-wrapper {
+      min-height: var(--video-banner-mobile-height);
+      max-height: var(--video-banner-mobile-height);
+    }
+    .blocksy-video-banner-{{ section.id }} .video-banner-heading {
+      font-size: var(--video-banner-heading-mob-size);
+    }
+    .blocksy-video-banner-{{ section.id }} .video-banner-subheading {
+      font-size: var(--video-banner-subheading-mob-size);
+    }
+    .blocksy-video-banner-{{ section.id }} .video-banner-description p {
+      font-size: var(--video-banner-description-mob-size);
+    }
+    .blocksy-video-banner-{{ section.id }} .btn {
+      font-size: var(--video-banner-btn-mob-font-size);
+      padding: 0.9rem 2.3rem;
+    }
+    .blocksy-video-banner-{{ section.id }} .video-overlay-inner {
+      max-width: 100%;
+    }
+
+    .blocksy-video-banner-{{ section.id }} .blocksy-container-{{section.id}}.video-banner-position-mob-top_left    { justify-content: flex-start; align-items: flex-start; }
+    .blocksy-video-banner-{{ section.id }} .blocksy-container-{{section.id}}.video-banner-position-mob-top_center  { justify-content: center;     align-items: flex-start; }
+    .blocksy-video-banner-{{ section.id }} .blocksy-container-{{section.id}}.video-banner-position-mob-top_right   { justify-content: flex-end;   align-items: flex-start; }
+
+    .blocksy-video-banner-{{ section.id }} .blocksy-container-{{section.id}}.video-banner-position-mob-middle_left { justify-content: flex-start; align-items: center; }
+    .blocksy-video-banner-{{ section.id }} .blocksy-container-{{section.id}}.video-banner-position-mob-middle_center { justify-content: center;  align-items: center; }
+    .blocksy-video-banner-{{ section.id }} .blocksy-container-{{section.id}}.video-banner-position-mob-middle_right { justify-content: flex-end; align-items: center; }
+
+    .blocksy-video-banner-{{ section.id }} .blocksy-container-{{section.id}}.video-banner-position-mob-bottom_left  { justify-content: flex-start; align-items: flex-end; }
+    .blocksy-video-banner-{{ section.id }} .blocksy-container-{{section.id}}.video-banner-position-mob-bottom_center{ justify-content: center;     align-items: flex-end; }
+    .blocksy-video-banner-{{ section.id }} .blocksy-container-{{section.id}}.video-banner-position-mob-bottom_right { justify-content: flex-end;   align-items: flex-end; }
+
+    /* ---- Mobile Text Alignments ---- */
+    .blocksy-video-banner-{{ section.id }} .video-overlay-inner.video-banner-text-align-mob-start  { text-align: left; }
+    .blocksy-video-banner-{{ section.id }} .video-overlay-inner.video-banner-text-align-mob-center { text-align: center; }
+    .blocksy-video-banner-{{ section.id }} .video-overlay-inner.video-banner-text-align-mob-end    { text-align: right; }
+
+  }
+{% endstyle %}
+
+<div
+  class="blocksy-video-banner-{{ section.id }}"
+  data-video-banner
+  style="
+    --video-banner-height: {{ section.settings.blocksy-video-height }}px;
+    --video-banner-mobile-height: {{ section.settings.blocksy-video-mobile-height }}px;
+    --video-banner-heading-color: {{ section.settings.video-heading-color }};
+    --video-banner-heading-font-weight:{{ section.settings.video_banner_heading_weight}};
+    --video-banner-heading-line-height:{{ section.settings.video_heading_line_height }};
+    --video-banner-heading-size: {{ section.settings.video-heading-desktop-size }}px;
+    --video-banner-heading-tab-size: {{ section.settings.video-heading-tab-size }}px;
+    --video-banner-heading-mob-size: {{ section.settings.video-heading-mob-size }}px;
+    --video-banner-subheading-color: {{ section.settings.video-subheading-color }};
+    --video-banner-subheading-size: {{ section.settings.video-subheading-desktop-size }}px;
+    --video-banner-subheading-tab-size: {{ section.settings.video-subheading-tab-size }}px;
+    --video-banner-subheading-mob-size: {{ section.settings.video-subheading-mob-size }}px;
+    --video-banner-description-color: {{ section.settings.video-description-color }};
+    --video-banner-description-size: {{ section.settings.video-description-desktop-size }}px;
+    --video-banner-description-tab-size: {{ section.settings.video-description-tab-size }}px;
+    --video-banner-description-mob-size: {{ section.settings.video-description-mob-size }}px;
+    --video-banner-btn-txt-color: {{ section.settings.video-button-txt-color }};
+    --video-banner-btn-bg-color: {{ section.settings.video-button-bg-color | default: 'transparent' }};
+    --video-banner-btn-hover-bg-color: {{ section.settings.video-button-bg-hover-color }};
+    --video-banner-btn-hover-txt-color: {{ section.settings.video-button-hover-txt-color }};
+    --video-banner-btn-font-size: {{ section.settings.video-btn-font-size }}px;
+    --video-banner-btn-tab-font-size: {{ section.settings.video-btn-tab-font-size }}px;
+    --video-banner-btn-mob-font-size: {{ section.settings.video-btn-mob-font-size }}px;
+    --video-banner-btn-border-radius: {{ section.settings.video-btn-border-radius }}px;
+    --video-banner-inner-max-width: 400px;
+    --video-banner-overlay-color: {{ section.settings.video-overlay-opacity-color }};
+    --video-banner-overlay-opacity: {{ section.settings.blocksy-video-overlay-opacity | divided_by: 100.0 }};
+  "
+>
+  <div class="video-wrapper">
+    {% if section.settings.shopify_video != blank %}
+      {{
+        section.settings.shopify_video
+        | video_tag: autoplay: true, loop: true, controls: false, muted: true, playsinline: true, class: 'video-element'
+      }}
+    {% elsif section.settings['blocksy-video_poster'] != blank %}
+      {{
+        section.settings['blocksy-video_poster']
+        | image_url: width: 1920
+        | image_tag: loading: 'lazy', alt: section.settings['blocksy-video_poster'].alt, class: 'video-poster'
+      }}
+    {% else %}
+      {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-img' }}
+    {% endif %}
+
+    <!-- Overlay -->
+    <div class="video-overlay">
+      <div class="blocksy-container-{{section.id}} video-banner-position-{{ section.settings.video-banner-content_position }} video-banner-position-mob-{{ section.settings.video-banner-content_position_mob }} ">
+        <div
+          class="video-overlay-inner video-banner-text-align-{{ section.settings.video-banner-text-align }} video-banner-text-align-mob-{{ section.settings.video-banner-text-align-mob }}"
+          style="max-width: var(--video-banner-inner-max-width);"
+        >
+          {% if section.settings['video-subheading'] != blank %}
+            <span class="video-banner-subheading">{{ section.settings['video-subheading'] }}</span>
+          {% endif %}
+          {% if section.settings.heading != blank %}
+            <h2 class="video-banner-heading">{{ section.settings.heading }}</h2>
+          {% endif %}
+          {% if section.settings.text != blank %}
+            <div class="video-banner-description">{{ section.settings.text }}</div>
+          {% endif %}
+          {% if section.settings.button_label != blank %}
+            <a href="{{ section.settings.button_link }}" class="btn">{{ section.settings.button_label }}</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const section = document.querySelector('.blocksy-video-banner-{{ section.id }}');
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            section.classList.add('is-visible');
+            observer.disconnect();
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(section);
+  });
+</script>
+{% schema %}
+{
+  "name": "Video Banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "blocksy-video_poster",
+      "label": "Poster image",
+      "info": "if video is not available then fallback image will be shown "
+    },
+    {
+      "type": "video",
+      "id": "shopify_video",
+      "label": "Shopify-hosted Video"
+    },
+    {
+      "type": "range",
+      "id": "blocksy-video-height",
+      "label": "Height",
+      "min": 300,
+      "max": 1000,
+      "unit": "px",
+      "step": 10,
+      "default": 750
+    },
+    {
+      "type": "range",
+      "id": "blocksy-video-mobile-height",
+      "label": "Mobile Height",
+      "min": 200,
+      "max": 750,
+      "unit": "px",
+      "step": 10,
+      "default": 500
+    },
+    {
+      "type": "color",
+      "id": "video-overlay-opacity-color",
+      "label": "Opacity Color",
+      "default": "#000"
+    },
+    {
+      "type": "range",
+      "id": "blocksy-video-overlay-opacity",
+      "label": "Opacity",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "%",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "section_max_width",
+      "label": "Section Max Width",
+      "min": 600,
+      "max": 2000,
+      "step": 50,
+      "default": 1200,
+      "unit": "px",
+      "info": "Page Width For Inner Text"
+    },
+    {
+      "type": "select",
+      "id": "video-banner-text-align",
+      "label": "Text Alignment",
+      "options": [
+        { "value": "start", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "end", "label": "Right" }
+      ],
+      "default": "start"
+    },
+    {
+      "type": "select",
+      "id": "video-banner-content_position",
+      "label": "Text Position",
+      "default": "top_left",
+      "options": [
+        { "value": "top_left", "label": "Top Left" },
+        { "value": "top_center", "label": "Top Center" },
+        { "value": "top_right", "label": "Top Right" },
+        { "value": "middle_left", "label": "Middle Left" },
+        { "value": "middle_center", "label": "Middle Center" },
+        { "value": "middle_right", "label": "Middle Right" },
+        { "value": "bottom_left", "label": "Bottom Left" },
+        { "value": "bottom_center", "label": "Bottom Center" },
+        { "value": "bottom_right", "label": "Bottom Right" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "video-banner-text-align-mob",
+      "label": "Mobile Text Alignment",
+      "options": [
+        { "value": "start", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "end", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "video-banner-content_position_mob",
+      "label": "Mobile Text Position",
+      "default": "middle_center",
+      "options": [
+        { "value": "top_left", "label": "Top Left" },
+        { "value": "top_center", "label": "Top Center" },
+        { "value": "top_right", "label": "Top Right" },
+        { "value": "middle_left", "label": "Middle Left" },
+        { "value": "middle_center", "label": "Middle Center" },
+        { "value": "middle_right", "label": "Middle Right" },
+        { "value": "bottom_left", "label": "Bottom Left" },
+        { "value": "bottom_center", "label": "Bottom Center" },
+        { "value": "bottom_right", "label": "Bottom Right" }
+      ]
+    },
+
+    {
+      "type": "header",
+      "content": "Sub Heading"
+    },
+    {
+      "type": "text",
+      "id": "video-subheading",
+      "label": "Sub heading",
+      "default": "SUB HEADING"
+    },
+    {
+      "type": "color",
+      "id": "video-subheading-color",
+      "label": "Sub heading color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "number",
+      "id": "video-subheading-desktop-size",
+      "label": "Sub heading font size",
+      "default": 16
+    },
+    {
+      "type": "number",
+      "id": "video-subheading-tab-size",
+      "label": "Sub heading tablet font size",
+      "default": 14
+    },
+    {
+      "type": "number",
+      "id": "video-subheading-mob-size",
+      "label": "Sub heading mobile font size",
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Main Heading"
+    },
+    {
+      "type": "color",
+      "id": "video-heading-color",
+      "label": "Heading color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "select",
+      "id": "video_banner_heading_weight",
+      "label": "Heading font weight",
+      "default": "400",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-Bold" },
+        { "value": "700", "label": "Bold" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "video_heading_line_height",
+      "label": "Heading line height",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "1.2", "label": "1.2" },
+        { "value": "1.4", "label": "1.4" },
+        { "value": "1.6", "label": "1.6" },
+        { "value": "1.8", "label": "1.8" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "1.2"
+    },
+    {
+      "type": "number",
+      "id": "video-heading-desktop-size",
+      "label": "Heading font size",
+      "default": 42
+    },
+    {
+      "type": "number",
+      "id": "video-heading-tab-size",
+      "label": "Heading tablet font size",
+      "default": 32
+    },
+    {
+      "type": "number",
+      "id": "video-heading-mob-size",
+      "label": "Heading mobile font size",
+      "default": 22
+    },
+    {
+      "type": "header",
+      "content": "Description"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Description",
+      "default": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>"
+    },
+    {
+      "type": "color",
+      "id": "video-description-color",
+      "label": "Description color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "number",
+      "id": "video-description-desktop-size",
+      "label": "Description font size",
+      "default": 18
+    },
+    {
+      "type": "number",
+      "id": "video-description-tab-size",
+      "label": "Description tablet font size",
+      "default": 15
+    },
+    {
+      "type": "number",
+      "id": "video-description-mob-size",
+      "label": "Description mobile font size",
+      "default": 13
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "number",
+      "id": "video-btn-font-size",
+      "label": "Button font size",
+      "default": 16
+    },
+    {
+      "type": "number",
+      "id": "video-btn-tab-font-size",
+      "label": "Button tablet font size",
+      "default": 14
+    },
+    {
+      "type": "number",
+      "id": "video-btn-mob-font-size",
+      "label": "Button mobile font size",
+      "default": 12
+    },
+    {
+      "type": "color",
+      "id": "video-button-txt-color",
+      "label": "Button text color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "video-button-bg-color",
+      "label": "Button background color"
+    },
+    {
+      "type": "color",
+      "id": "video-button-bg-hover-color",
+      "label": "Button hover background color",
+      "default": "#fff"
+    },
+    {
+      "type": "color",
+      "id": "video-button-hover-txt-color",
+      "label": "Button hover text color",
+      "default": "#2E2B29"
+    },
+    {
+      "type": "range",
+      "id": "video-btn-border-radius",
+      "label": "Button Border Radius",
+      "min": 0,
+      "max": 100,
+      "unit": "px",
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_left",
+      "label": "Padding Left",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_right",
+      "label": "Padding Right",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "blocksy-video-one-margin-top",
+      "label": "Margin Top",
+      "min": 0,
+      "max": 100,
+      "unit": "px",
+      "step": 2,
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "blocksy-video-one-margin-bottom",
+      "label": "Margin Bottom",
+      "min": 0,
+      "max": 100,
+      "unit": "px",
+      "step": 2,
+      "default": 30
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blocksy (H) • Video Banner",
+      "category": "Blocksy"
+    }
+  ]
+}
+{% endschema %}

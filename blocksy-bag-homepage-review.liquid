@@ -1,0 +1,665 @@
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"
+>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+
+<style>
+  /* SECTION LAYOUT */
+  .dual_sync_testimonials-{{section.id}} {
+    background: {{section.settings.background_color}};
+    overflow: hidden;
+    margin-top:{{section.settings.margin_top }}px;
+    margin-bottom:{{ section.settings.margin_bottom }}px;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+    /* When visible */
+  .dual_sync_testimonials-{{section.id}}.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .dual_sync_testimonials__wrapper {
+    display: flex;
+    flex-direction:row-reverse;
+  }
+
+  /* IMAGE SIDE */
+  .dual_sync_testimonials__media {
+    width: 50%;
+    position: relative;
+  }
+
+  .dual_sync_testimonials__media .swiper {
+    height: 100%;
+  }
+
+  .dual_sync_testimonials__media .swiper-slide {
+    height: auto;
+  }
+
+  .dual_sync_testimonials__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 1.2s ease;
+  }
+  .dual_sync_testimonials-{{section.id}}.is-visible
+  .dual_sync_testimonials__media img {
+    transform: scale(1.05);
+  }
+  .dual_sync_testimonials__media .placeholder-svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  /* CONTENT SIDE */
+  .dual_sync_testimonials__content {
+    width: 50%;
+    padding: 5rem 8rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .text-swiper-{{section.id}} .swiper-slide {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .text-swiper-{{section.id}} .swiper-slide.swiper-slide-active {
+      opacity: 1;
+      transform: translateY(0);
+  }
+
+  .dual_sync_testimonials__content h2 {
+    font-size: {{section.settings.heading_size_desktop}}px;
+    line-height: 1.4;
+    margin-bottom: 40px;
+    font-weight: {{section.settings.heading_weight}};
+    color: {{section.settings.heading_color}};
+  }
+  .dual_sync_testimonials__content h2 p{
+    margin:0;
+  }
+  /* TEXT SLIDES */
+  .dual_sync_testimonials__content .swiper.text-swiper-{{section.id}}{
+    position: relative;
+    width:100%;
+    max-width:80%;
+    margin:0;
+    display: flex;
+    flex-direction: column;
+    gap:10rem;
+  }
+  .text-swiper-{{section.id}} div.block-quote-div {
+    font-size: {{section.settings.quote_size_desktop}}px;
+    line-height: 1.6;
+    color: {{section.settings.quote_color}};
+    margin: 0;
+    padding:0;
+    border:none;
+  }
+
+  .text-swiper-{{section.id}} .author {
+    font-size: {{section.settings.author_size_desktop}}px;
+    font-weight: 500;
+    color: {{section.settings.author_color}};
+  }
+  .section-testimonial-footer{
+    display:flex;
+    align-items: center;
+    justify-content: space-between;
+    }
+  /* PROGRESS BAR */
+  .dual_sync_autoplay-progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color:rgba(27,37,63, .1);
+  }
+
+  .dual_sync_autoplay-progress svg {
+    width: 120px;
+    height: 4px;
+    --progress: 1;
+  }
+
+  .dual_sync_autoplay-progress line {
+    stroke: {{section.settings.progress_color}};
+    stroke-width: 4;
+    transform-origin: left;
+    transform: scaleX(var(--progress));
+    transition: transform 0.1s linear;
+  }
+
+  .dual_sync_autoplay-progress span {
+    font-size: 14px;
+    color: #666;
+  }
+  /* NAVIGATION BUTTONS */
+  .dual_sync_swiper-buttons {
+    display: flex;
+    align-items:center;
+    gap: 20px;
+  }
+
+  .dual_sync_swiper-buttons .swiper-button-prev,
+  .dual_sync_swiper-buttons .swiper-button-next {
+    width: 18px;
+    height: 18px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+    color:{{section.settings.arrow_color }};
+  }
+  .dual_sync_swiper-buttons .swiper-button-prev svg,
+  .dual_sync_swiper-buttons .swiper-button-next svg{
+    fill:none;
+  }
+
+  .swiper-button-prev::after,
+  .swiper-button-next::after {
+    display:none !important;
+  }
+  .button_div{
+    margin-top:auto;
+  }
+  .button_div a{
+    display:inline-block;
+    padding:16px 25px;
+    font-size: {{ section.settings.button_font_size_desktop }}px;
+    background-color: {{ section.settings.button_bg_color }};
+    color: {{ section.settings.button_text_color }};
+    font-weight: 400;
+    line-height: 14px;
+    letter-spacing: 0%;
+    text-align: center;
+    text-decoration:none;
+    text-transform: uppercase;
+    transition: all 0.5s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .button_div a:hover {
+    background-color: {{ section.settings.button_hover_bg_color }};
+    color: {{ section.settings.button_hover_text_color }};
+  }
+
+  @media (max-width: 1024px) {
+
+      .dual_sync_testimonials__wrapper {
+      flex-direction: column;
+      }
+
+      .dual_sync_testimonials__media,
+      .dual_sync_testimonials__content {
+      width: 100%;
+      }
+
+      .dual_sync_testimonials__content {
+      padding: 40px 20px;
+      display: block;
+      }
+
+      .dual_sync_testimonials__content .swiper.text-swiper-{{ section.id }} {
+      display: block;
+      max-width: 100%;
+      gap: 0;
+      }
+
+      .text-swiper-{{ section.id }} .swiper-slide {
+      display: block;
+      }
+
+      .section-testimonial-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 25px;
+      }
+
+      .dual_sync_swiper-buttons {
+      flex-shrink: 0;
+      }
+
+      .button_div {
+      margin-top: 30px;
+      }
+
+  }
+  @media (max-width: 767px){
+    .dual_sync_testimonials-{{section.id}} {
+        margin-top:{{section.settings.margin_top | divided_by:2}}px;
+        margin-bottom:{{ section.settings.margin_bottom | divided_by:2}}px;
+    }
+    .dual_sync_testimonials__content {
+        text-align:center;
+    }
+    .dual_sync_testimonials__content h2 {
+        font-size: {{section.settings.heading_size_mobile}}px;
+    }
+    .text-swiper-{{section.id}} div.block-quote-div {
+        font-size: {{section.settings.quote_size_mobile}}px;
+    }
+
+    .text-swiper-{{section.id}} .author {
+        font-size: {{section.settings.author_size_mobile}}px;
+    }
+    .button_div a{
+        font-size: {{ section.settings.button_font_size_mobile }}px;
+    }
+  }
+</style>
+
+<section class="dual_sync_testimonials-{{section.id}}">
+  <div class="dual_sync_testimonials__wrapper">
+    <!-- IMAGE SLIDER -->
+    <div class="dual_sync_testimonials__media">
+      <div class="swiper dual_sync_image-swiper">
+        <div class="swiper-wrapper">
+          {% for block in section.blocks %}
+            <div class="swiper-slide">
+              {% if block.settings.image != blank %}
+                {{ block.settings.image | image_url: width: 1600 | image_tag }}
+              {% else %}
+                {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <!-- TEXT SLIDER -->
+    <div class="dual_sync_testimonials__content">
+      <h2 class="left-side-static-heading">{{ section.settings.heading }}</h2>
+
+      <div class="swiper text-swiper-{{section.id}}">
+        <div class="swiper-wrapper">
+          {% for block in section.blocks %}
+            <div class="swiper-slide">
+              <div class="block-quote-div">{{ block.settings.review }}</div>
+              <p class="author">{{ block.settings.author }}</p>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="section-testimonial-footer">
+          <!-- Progress -->
+          <div class="dual_sync_autoplay-progress">
+            <svg viewBox="0 0 100 2">
+              <line x1="0" y1="2" x2="100" y2="2"></line>
+            </svg>
+          </div>
+
+          <!-- Arrows -->
+          <div class="dual_sync_swiper-buttons">
+            <button class="swiper-button-prev">
+              <svg xmlns="http://www.w3.org/2000/svg" width="6" height="10" viewBox="0 0 6 10" fill="none">
+                <path d="M4.85938 0.416504L0.416042 4.85984L4.85938 9.30317" stroke="#1B253F" stroke-width="0.833125" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button class="swiper-button-next">
+              <svg xmlns="http://www.w3.org/2000/svg" width="6" height="10" viewBox="0 0 6 10" fill="none">
+                <path d="M0.417969 0.416504L4.8613 4.85984L0.417969 9.30317" stroke="#1B253F" stroke-width="0.833125" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {% comment %}  {% endcomment %}
+      <div class="button_div">
+        <a href="#" class="">Read All Reviews</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const sections = document.querySelectorAll('.dual_sync_testimonials-{{section.id}}');
+
+    sections.forEach(function (section) {
+      const imageSwiperEl = section.querySelector('.dual_sync_image-swiper');
+      const textSwiperEl = section.querySelector('.text-swiper-{{section.id}}');
+      const progressCircle = section.querySelector('.dual_sync_autoplay-progress svg');
+      const nextBtn = section.querySelector('.swiper-button-next');
+      const prevBtn = section.querySelector('.swiper-button-prev');
+
+      if (!imageSwiperEl || !textSwiperEl) return;
+
+
+       {% comment %} IMAGE SWIPER (SLAVE) {% endcomment %}
+
+
+      const imageSwiper = new Swiper(imageSwiperEl, {
+        slidesPerView: 1,
+        loop: true,
+        speed: 800,
+        allowTouchMove: false,
+        effect: 'fade',
+        fadeEffect: { crossFade: true },
+      });
+
+
+       {% comment %} TEXT SWIPER (MASTER) {% endcomment %}
+
+
+      const textSwiper = new Swiper(textSwiperEl, {
+        slidesPerView: 1,
+        loop: true,
+        speed: 800,
+        autoplay: {{ section.settings.enable_autoplay | json }} ? {
+              delay: {{ section.settings.autoplay_speed }} * 1000,
+              disableOnInteraction: false,
+          } : false,
+        navigation: {
+          nextEl: nextBtn,
+          prevEl: prevBtn,
+        },
+
+        on: {
+          slideChange: function () {
+            imageSwiper.slideToLoop(this.realIndex);
+          },
+
+          autoplayTimeLeft(s, time, progress) {
+            if (progressCircle) {
+              progressCircle.style.setProperty('--progress', 1 - progress);
+            }
+          },
+        },
+      });
+    });
+  });
+</script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const section = document.querySelector('.dual_sync_testimonials-{{section.id}}');
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            section.classList.add('is-visible');
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(section);
+  });
+</script>
+{% schema %}
+{
+  "name": "Review's Sync Slider",
+  "tag": "section",
+  "class": "section-dual_sync_testimonials",
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#f5f5f5"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Section Heading"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "label": "Heading Size Desktop",
+      "min": 16,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading Size Mobile",
+      "min": 14,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "default": 26
+    },
+    {
+      "type": "select",
+      "id": "heading_weight",
+      "label": "Heading Font Weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi Bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "quote_size_desktop",
+      "label": "Quote Size Desktop",
+      "min": 14,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "quote_size_mobile",
+      "label": "Quote Size Mobile",
+      "min": 12,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "quote_color",
+      "label": "Quote Color",
+      "default": "#333333"
+    },
+
+    {
+      "type": "range",
+      "id": "author_size_desktop",
+      "label": "Author Size Desktop",
+      "min": 12,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "author_size_mobile",
+      "label": "Author Size Mobile",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "author_color",
+      "label": "Author Color",
+      "default": "#777777"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_autoplay",
+      "label": "Enable Autoplay",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "label": "Autoplay Speed (seconds)",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "color",
+      "id": "progress_color",
+      "label": "Progress Bar Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "arrow_color",
+      "label": "Arrow Color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Button Settings"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Read All Reviews"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "range",
+      "id": "button_font_size_desktop",
+      "label": "Button Font Size (Desktop)",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "button_font_size_mobile",
+      "label": "Button Font Size (Mobile)",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Button Background Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_bg_color",
+      "label": "Button Hover Background Color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_text_color",
+      "label": "Button Hover Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Section Margin Top",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Section Margin Bottom",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Slide Image"
+        },
+        {
+          "type": "textarea",
+          "id": "review",
+          "label": "Review Text",
+          "default": "This product completely transformed my experience. I would absolutely recommend it to anyone looking for real results."
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author Name",
+          "default": "John Doe"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blocksy (H) • Review's Sync Slider",
+      "category": "Blocksy",
+      "blocks": [
+        {
+          "type": "testimonial"
+        },
+        {
+          "type": "testimonial"
+        },
+        {
+          "type": "testimonial"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

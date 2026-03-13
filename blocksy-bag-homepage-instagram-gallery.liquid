@@ -1,0 +1,303 @@
+<style>
+  .insta-gallery {
+    background: #ffffff;
+    overflow: hidden;
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+
+  .insta-header {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  .insta-heading {
+    font-size: {{ section.settings.heading_size_desktop }}px;
+    font-weight: {{ section.settings.heading_weight }};
+    color: {{ section.settings.heading_color }};
+    letter-spacing: 2px;
+  }
+
+  @media (max-width: 768px) {
+    .insta-heading {
+        font-size: {{ section.settings.heading_size_mobile }}px;
+    }
+  }
+
+  .insta-header h2 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 2px;
+  }
+
+  .insta-slider {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .insta-track {
+    display: flex;
+    width: max-content;
+    gap: {{ section.settings.gap }}px;
+    animation: scroll {{ section.settings.speed }}s linear infinite;
+    animation-direction: {% if section.settings.direction == 'rtl' %}reverse{% else %}normal{% endif %};
+    will-change: transform;
+  }
+
+  .insta-item {
+    flex: 0 0 {{ section.settings.image_size_desktop }}px;
+    height: {{ section.settings.image_size_desktop }}px;
+    position: relative;
+  }
+
+  .insta-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .insta-item .placeholder-svg{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background:#f6f6f6;
+  }
+
+  @keyframes scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  {% if section.settings.pause_on_hover %}
+      @media (hover: hover) {
+          .insta-slider:hover .insta-track {
+          animation-play-state: paused;
+          }
+      }
+  {% endif %}
+
+  @media (max-width: 1024px) {
+    .insta-item {
+        flex: 0 0 {{ section.settings.image_size_tablet }}px;
+        height: {{ section.settings.image_size_tablet }}px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .insta-item {
+        flex: 0 0 {{ section.settings.image_size_mobile }}px;
+        height: {{ section.settings.image_size_mobile }}px;
+    }
+  }
+</style>
+
+<section class="insta-gallery {% if section.settings.direction == 'rtl' %}rtl{% endif %}">
+  <div class="insta-header">
+    {% if section.settings.username != blank %}
+      <h2 class="insta-heading">@{{ section.settings.username }}</h2>
+    {% endif %}
+  </div>
+
+  <div class="insta-slider">
+    <div class="insta-track">
+      {% for block in section.blocks %}
+        <a href="{{ block.settings.link }}" class="insta-item" target="_blank">
+          {% if block.settings.image != blank %}
+            {{ block.settings.image | image_url: width: 465 | image_tag }}
+          {% else %}
+            {% assign placeholder_index = forloop.index0 | modulo: 6 | plus: 1 %}
+            {{ 'collection-' | append: placeholder_index | placeholder_svg_tag: 'placeholder-svg' }}
+          {% endif %}
+        </a>
+      {% endfor %}
+
+      {%- comment -%}
+        Duplicate for seamless infinite loop
+      {%- endcomment -%}
+
+      {% for block in section.blocks %}
+        <a href="{{ block.settings.link }}" class="insta-item" target="_blank">
+          {% if block.settings.image != blank %}
+            {{ block.settings.image | image_url: width: 465 | image_tag }}
+          {% else %}
+            {% assign placeholder_index = forloop.index0 | modulo: 6 | plus: 1 %}
+            {{ 'collection-' | append: placeholder_index | placeholder_svg_tag: 'placeholder-svg' }}
+          {% endif %}
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Instagram Gallery Scroll",
+  "settings": [
+    {
+      "type": "text",
+      "id": "username",
+      "label": "Instagram Username",
+      "default": "SUITCASE.STORE"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "label": "Heading Size (Desktop)",
+      "min": 16,
+      "max": 60,
+      "step": 1,
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading Size (Mobile)",
+      "min": 14,
+      "max": 40,
+      "step": 1,
+      "default": 18
+    },
+    {
+      "type": "select",
+      "id": "heading_weight",
+      "label": "Heading Font Weight",
+      "options": [
+        { "value": "400", "label": "Regular (400)" },
+        { "value": "500", "label": "Medium (500)" },
+        { "value": "600", "label": "Semi Bold (600)" },
+        { "value": "700", "label": "Bold (700)" }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Scroll Settings"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Scroll Speed (seconds)",
+      "min": 5,
+      "max": 60,
+      "step": 1,
+      "default": 25
+    },
+    {
+      "type": "select",
+      "id": "direction",
+      "label": "Scroll Direction",
+      "options": [
+        { "value": "ltr", "label": "Left to Right" },
+        { "value": "rtl", "label": "Right to Left" }
+      ],
+      "default": "ltr"
+    },
+    {
+      "type": "checkbox",
+      "id": "pause_on_hover",
+      "label": "Pause on Hover",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Image Size Settings"
+    },
+    {
+      "type": "range",
+      "id": "image_size_desktop",
+      "label": "Image Size (Desktop px)",
+      "min": 150,
+      "max": 750,
+      "step": 10,
+      "default": 400,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "image_size_tablet",
+      "label": "Image Size (Tablet px)",
+      "min": 120,
+      "max": 600,
+      "step": 10,
+      "default": 300,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "image_size_mobile",
+      "label": "Image Size (Mobile px)",
+      "min": 100,
+      "max": 500,
+      "step": 10,
+      "default": 200,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Gap Between Images (px)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Instagram Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Instagram Post Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [
+    {
+      "name": "Blocksy (H) • Instagram Gallery Scroll",
+      "category": "Blocksy"
+    }
+  ]
+}
+{% endschema %}
